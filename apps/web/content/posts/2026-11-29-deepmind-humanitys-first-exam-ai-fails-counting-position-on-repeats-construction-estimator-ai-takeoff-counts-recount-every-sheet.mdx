@@ -1,0 +1,67 @@
+---
+title: "Google DeepMind's new test found AI models still miscount and misplace things in images when asked again. An estimator using AI for takeoff counts should recount, not trust one clean run"
+date: "2026-11-29"
+excerpt: "Google DeepMind's Humanity's First Exam tests whether AI models answer simple questions the same way every time. Top models scored 96% to 98% on a single try but dropped to about 80% to 92% when every variation had to be right, and about 73% of wrong answers involved visual perception, including counting and position. Here is what that means for AI-assisted takeoff."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"
+  - "https://www.techrepublic.com/article/news-google-humanitys-first-exam-ai-benchmark/"
+  - "https://www.iclarified.com/103788/googles-new-ai-benchmark-shows-where-top-models-still-stumble"
+  - "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/"
+faqs:
+  - q: "Can AI accurately count fixtures or devices on construction drawings?"
+    a: "Not reliably enough to skip a check. In Google DeepMind's Humanity's First Exam, released in November 2026, about 73% of wrong answers from 18 tested models involved visual perception, and object counting accounted for about 23% of wrong answers. Treat an AI count from a drawing image as a first pass that a person verifies."
+  - q: "What is Humanity's First Exam?"
+    a: "It is a Google DeepMind benchmark of 544 simple text and image prompts across 20 basic skills, grouped into 136 families of four close variations. It measures whether a model gets the same easy task right every time, not whether it can solve it once."
+  - q: "How reliable are the best AI models on simple visual tasks?"
+    a: "TechRepublic reported that the top five models scored between 95.6% and 97.8% on a single answer, but between 80.5% and 92.4% when they had to get all four variations right across four attempts each. Even the best model lost 5.4 points when consistency was required."
+  - q: "Does giving an AI model more thinking time fix counting mistakes?"
+    a: "Not much. iClarified reported that extra reasoning time helped less on the benchmark's visual questions than on text and symbolic tasks. For takeoff, a better check is to recount with a different method, not to ask the same model to think longer."
+---
+
+Google DeepMind's new reliability test found that top AI models get simple picture questions right almost every time on a single try, but slip when they have to repeat the answer across small variations, and most of those misses involve seeing: counting objects and reading where things are. For an estimator using AI to count fixtures, devices or openings off a drawing, that means a count that comes back clean once is not yet a number to bid on.
+
+## What did DeepMind test?
+
+DeepMind [published Humanity's First Exam](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/) on November 24. It is the opposite of the hard-question benchmarks labs usually cite. Instead of asking whether a model can solve an expert problem once, it asks "whether models can consistently solve tasks (and slight variations) every single time." The sample question asks for the color of the third letter in each word on a neon sign.
+
+Per [TechRepublic's summary of the technical report](https://www.techrepublic.com/article/news-google-humanitys-first-exam-ai-benchmark/):
+
+| Item | Detail |
+|---|---|
+| Prompts | 544 text and image prompts, 20 basic skills |
+| Structure | 136 families: one original plus three variations that change wording, objects or layout |
+| Scoring | A family counts as solved only if all 16 answers are right (four questions, four attempts each) |
+| Models | 18 tested |
+| Top single-answer scores | 95.6% to 97.8% |
+| Top family reliability | 80.5% (Gemini 4 Carbon) to 92.4% (GPT-6.2 Astra) |
+| Wrong answers involving visual perception | About 73% |
+| Position, direction or path errors | About 31% of wrong answers |
+| Object counting errors | About 23% of wrong answers |
+
+[iClarified also reported](https://www.iclarified.com/103788/googles-new-ai-benchmark-shows-where-top-models-still-stumble) that extra reasoning time helped less on visual questions than on text and symbolic ones.
+
+## Why does this matter for estimators?
+
+Counting and position are the core of a takeoff. Receptacles per room, sprinkler heads per zone, diffusers on a reflected ceiling plan, doors off a hardware schedule, which side of a wall a run is on. Those are the two error types that showed up most in this test.
+
+The pattern matters more than the headline score. TechRepublic reported that for the top 12 models, 61% to 85% of failing families had an error in only one of the four variations. In takeoff terms: the tool counts sheet E-201 right, then miscounts E-202, which is drawn the same way with a slightly different layout. A spot check of the first sheet won't catch that.
+
+## Should an estimator stop using AI for counts?
+
+No. A first-pass count that's right most of the time can still save hours on a big job, as long as someone checks it. What changes is how you check it:
+
+- **Don't take one run as proof.** Run the same sheet twice, or run it once as an image and once from the vector PDF if your tool supports it. Where the two counts disagree, look at those rooms.
+- **Check across sheets, not just within one.** The test's failures clustered in single variations. Spot-check a different floor, not the same one again.
+- **Reconcile against a schedule.** Fixture, door and equipment schedules give you a total to compare against. If the AI count and the schedule differ, someone opens the drawing.
+- **Be most careful with location.** "Which side," "which room" and "which run" questions are where position errors land. A correct count in the wrong room still breaks your takeoff by area or by phase.
+- **Ask the vendor how they test consistency.** One demo on their sample drawings is a sample of one. Ask for repeat-run results on drawings like yours.
+
+We made a similar point about office agents in our piece on [ShellBench and running a trial three times before trusting it](/posts/2026-11-25-shellbench-ai-agents-fail-four-in-ten-everyday-office-tasks-construction-trade-sub-office-manager-invoice-matching-run-three-times). This test shows the same problem on visual tasks.
+
+## What are the limits of this test?
+
+DeepMind picked the questions to expose weaknesses, so the scores aren't typical failure rates. TechRepublic notes the tests were single-turn, with no tools, custom prompts or multi-step workflows. Dedicated takeoff products often read vector data and symbol libraries rather than just looking at a picture, and this benchmark didn't test any of them. The error breakdown came from AI-assisted classification with manual spot-checks, so treat it as approximate. What carries over is the general point: general-purpose models still slip on counting and position, and they slip inconsistently.
+
+**Takeaway:** On your next bid, pick one sheet you've already counted by hand and run it through your AI tool twice. If the counts don't match each other and yours, count with the tool as a first pass only, and budget review time in your takeoff hours.
