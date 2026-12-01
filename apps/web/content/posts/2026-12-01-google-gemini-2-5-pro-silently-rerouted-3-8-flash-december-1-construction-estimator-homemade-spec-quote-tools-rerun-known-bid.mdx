@@ -1,0 +1,73 @@
+---
+title: "Google now answers Gemini 2.5 Pro requests with a Flash model. Estimators running homemade spec or quote tools on it should rerun one old bid today"
+date: "2026-12-01"
+excerpt: "As of December 1, every Gemini API call that names gemini-2.5-pro is served and billed as Gemini 3.8 Flash, and 2.5 Flash calls go to 3.5 Flash-Lite. A precon tool built on those model names keeps running, but on a different model. Rerun a past bid through it and compare before the next deadline."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://aistudio.google.com/docs/changelog"
+  - "https://www.datastudios.org/post/gemini-api-reroutes-gemini-2-5-pro-2-5-flash-december-1-3-8-flash-3-5-flash-lite"
+  - "https://tokencost.app/blog/gemini-2-5-pro-flash-reroute-december-1-cost"
+faqs:
+  - q: "What happened to Gemini 2.5 Pro on December 1, 2026?"
+    a: "Google's Gemini API changelog says that effective December 1, 2026, all API requests to gemini-2.5-pro automatically route to Gemini 3.8 Flash and are billed at Gemini 3.8 Flash rates. Requests to gemini-2.5-flash route to Gemini 3.5 Flash-Lite. The notice covers the Gemini Developer API, not Vertex AI."
+  - q: "Will my construction AI tool built on Gemini 2.5 Pro stop working?"
+    a: "Most calls will keep returning answers, just from a different model. Google lists breaking changes in function calling and thought_signature validation, thinking_level replacing thinking_budget, and removed sampling parameters and prefilled model turns, so tools that rely on those can error or behave differently. Test with a job whose correct answer you already know."
+  - q: "Is Gemini 3.8 Flash cheaper than Gemini 2.5 Pro?"
+    a: "For December, yes. Published comparisons put 2.5 Pro at $1.25 input and $10 output per million tokens for prompts up to 200K, versus an introductory $0.75 and $3.75 for 3.8 Flash. That introductory price is reported to end January 1, 2027, when 3.8 Flash rises to $1.50 and $7.50."
+  - q: "Can I keep using Gemini 2.5 Pro after the reroute?"
+    a: "On the Gemini Developer API, the reports we reviewed found no opt-out or way to pin the old model. The practical step is to change the model name in your tool on purpose and test it, rather than let the reroute choose for you."
+  - q: "Does the Gemini 2.5 reroute affect Vertex AI?"
+    a: "Google's December 1 notice covers the Gemini Developer API. Vertex AI model lifecycles are documented separately, so a firm running Gemini through Google Cloud should check its Cloud console rather than assume the same date applies."
+---
+
+If your precon team built a spec extractor, quote leveler, or scope checker on Google's Gemini API and pointed it at `gemini-2.5-pro`, that tool is no longer talking to Gemini 2.5 Pro. Since December 1, Google answers those calls with Gemini 3.8 Flash and bills them at Flash rates. Calls to `gemini-2.5-flash` now go to Gemini 3.5 Flash-Lite. The tool will mostly keep working, which is the problem: nothing tells the estimator the model changed. Rerun one past bid through it today and check the output against what you already know is right.
+
+## What did Google change?
+
+Google posted the change in its [Gemini API changelog](https://aistudio.google.com/docs/changelog) on November 2. The entry says that "effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically route to" Gemini 3.8 Flash and "be billed at Gemini 3.8 Flash rates." The same entry covers `gemini-2.5-flash`, which routes to Gemini 3.5 Flash-Lite.
+
+Google also lists breaking changes. Reports from [DataStudios](https://www.datastudios.org/post/gemini-api-reroutes-gemini-2-5-pro-2-5-flash-december-1-3-8-flash-3-5-flash-lite) and [TokenCost](https://tokencost.app/blog/gemini-2-5-pro-flash-reroute-december-1-cost) describe them the same way:
+
+- **Function calling:** stricter `thought_signature` validation. Tools that call your own functions, such as "look up this spec section," are the most likely to break.
+- **Thinking settings:** `thinking_level` replaces `thinking_budget`.
+- **Sampling settings removed:** DataStudios lists `temperature`, `top_p`, `top_k` and `candidate_count`. If you set temperature to zero so the tool gave the same answer every run, that setting no longer applies.
+- **Prefilled turns:** reported to return an HTTP 400 error.
+
+Neither report found a way to opt out or pin the old model on the Developer API. Google's notice does not cover Vertex AI, which follows its own schedule.
+
+## Why does this matter to an estimator?
+
+A homemade AI tool in precon usually does one narrow job: pull equipment schedules out of a spec, line up three supplier quotes, or flag exclusions in a sub's proposal. Someone tested it once on a real bid, it got the right answer, and the team started trusting it.
+
+That test was on 2.5 Pro. A Flash model is built to be faster and cheaper, and it can read a dense spec section or a messy quote differently. The tool still returns a clean-looking table. Whether every line item, exclusion, and alternate is still there is something only a check will tell you.
+
+## What happens to the bill?
+
+For December, it drops. According to TokenCost and DataStudios, standard paid-tier prices per million tokens compare like this:
+
+| Model | Input (up to 200K) | Output (up to 200K) |
+|---|---|---|
+| Gemini 2.5 Pro, through Nov 30 | $1.25 | $10.00 |
+| Gemini 3.8 Flash, December | $0.75 | $3.75 |
+| Gemini 3.8 Flash, from Jan 1, 2027 | $1.50 | $7.50 |
+
+So input costs end up higher in January than they were on 2.5 Pro, and output is a quarter lower. Your real cost depends on how many tokens the new model uses thinking, which nobody can tell you until you run your own jobs. The 2.5 Flash to 3.5 Flash-Lite move is roughly flat on text pricing, per DataStudios.
+
+## What should a precon team do this week?
+
+1. **Find the tools.** Ask whoever built your in-house AI tools which model name each one calls. Look for `gemini-2.5-pro` and `gemini-2.5-flash`.
+2. **Rerun a known job.** Pick a past bid where you know the right answer, such as a spec section with a known equipment list or three quotes you already leveled by hand. Compare line by line.
+3. **Check for errors, not just output.** Function-calling and prefill errors show up as failures. Missing items do not.
+4. **Change the model name on purpose.** Pick the replacement yourself, test it, and write down which model each tool uses.
+5. **Budget for January.** Expect the price to change again on January 1.
+
+We made the same point when [Anthropic rebuilt its own API and checked the new version against live traffic](/posts/2026-11-27-anthropic-messages-api-rust-rewrite-agents-checked-against-live-traffic-construction-estimator-rebuild-bid-spreadsheet-run-old-and-new-side-by-side): when the engine under a tool changes, run old and new side by side before you trust it.
+
+## What's still unclear?
+
+The reports we reviewed couldn't say whether a response tells you which model served it, what happens to cached context built on 2.5 models, or how the router treats old settings it no longer supports. Firms running Gemini through Vertex AI should check the Cloud console, not this date.
+
+**Takeaway:** Before your next bid, run one past job you already know the answer to through every Gemini-based tool in precon. If the output doesn't match, don't use the tool on a live bid until someone fixes it.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever built your precon tools.*
