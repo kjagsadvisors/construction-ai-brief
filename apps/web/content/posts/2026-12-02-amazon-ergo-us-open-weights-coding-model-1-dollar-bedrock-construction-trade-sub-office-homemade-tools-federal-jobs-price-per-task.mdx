@@ -1,0 +1,71 @@
+---
+title: "Amazon released a free, US-built AI model for coding and agents. A sub building its own office tools should price it per job, not per token"
+date: "2026-12-02"
+excerpt: "Amazon's Ergo is an open-weights model aimed at coding and agent work, priced at $1 per million input tokens and $3 per million output on Bedrock. For a trade sub's office, it is a cheaper, US-made engine for homemade tools, but the per-token price is not the cost of a job, and it still trails the best closed models."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html"
+  - "https://www.testingcatalog.com/amazon-releases-ergo-open-weights-model-for-coding-agents/"
+  - "https://atomicagent.io/blog/amazon-ergo/"
+  - "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky"
+faqs:
+  - q: "What is Amazon Ergo?"
+    a: "Ergo is an open-weights AI model Amazon announced at AWS re:Invent on December 1, 2026. It is built for coding and agent work, has a context window of up to 1 million tokens, and is available on Amazon Bedrock and as downloadable weights on Hugging Face."
+  - q: "How much does Amazon Ergo cost?"
+    a: "On Amazon Bedrock, Ergo costs $1 per million input tokens and $3 per million output tokens. The weights themselves are free to download under Amazon's Ergo license, which allows commercial use and fine-tuning."
+  - q: "Can a construction company run Amazon Ergo on its own server?"
+    a: "Not practically. Ergo has 1.1 trillion total parameters, and the smallest published weight file is reported at about 626GB. A contractor would use it through Bedrock or a hosting provider, not on an office machine."
+  - q: "Is Amazon Ergo better than Claude or GPT for building construction tools?"
+    a: "Not across the board. Amazon's own model card says Ergo trails the strongest closed models on first-attempt accuracy. Its main advantages are price and the fact that it is a US-built model with open weights."
+  - q: "Does using a Chinese AI model matter on federal construction work?"
+    a: "It may. CNBC reports the administration has considered requiring US companies to disclose whether they use Chinese AI models, and an earlier report said Commerce considered putting Chinese AI labs on the entity list. Ergo gives firms a US-built open-weights option if those rules arrive."
+---
+
+Amazon released Ergo on December 1, an open-weights AI model built for coding and agent work, at $1 per million input tokens and $3 per million output tokens on its Bedrock service. For a trade sub whose office manager or estimator is building small tools in-house, such as a quote leveler, a submittal log checker, or a certified payroll cross-check, it is a cheaper engine made in the US. The catch: a low price per token doesn't tell you what a job costs, and Amazon's own model card says it still trails the best closed models.
+
+## What did Amazon release?
+
+According to [CNBC](https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html) and [TestingCatalog](https://www.testingcatalog.com/amazon-releases-ergo-open-weights-model-for-coding-agents/), Ergo was announced at AWS re:Invent. Both report the same core facts:
+
+- **Price on Bedrock:** $1 per million input tokens, $3 per million output.
+- **Open weights:** downloadable from Hugging Face under a free license that allows commercial use and modification.
+- **Built for:** software engineering and agent workflows. TestingCatalog reports a 1.1 trillion parameter mixture-of-experts design, 55 billion parameters active per token, a context window of up to 1 million tokens, and text only.
+- **Where it runs:** Bedrock, Amazon's Kiro coding tool, and self-hosted servers. Amazon says it works with coding tools like Claude Code and Codex.
+- **Data:** TestingCatalog reports zero data retention on Bedrock.
+
+AWS's Peter DeSantis told CNBC customers were asking whether they would "even have access" to non-US open-weight models in three or six months. That is the other half of this launch.
+
+## How does it compare on price?
+
+Bedrock list prices per million tokens, as reported by [AtomicAgent](https://atomicagent.io/blog/amazon-ergo/):
+
+| Model | Input | Output |
+|---|---|---|
+| Amazon Ergo | $1 | $3 |
+| Claude Opus 5.5 | $4 | $20 |
+| GPT-6 Astra | $12 | $60 |
+
+That gap is large. It is also not the whole bill. Reasoning models spend output tokens thinking before they answer, and a model that thinks longer can cost more per job than its sticker price suggests. Amazon's own figure for its internal coding test is $1.41 and 14.3 minutes per task, per AtomicAgent and TestingCatalog. [Latent Space](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky) flagged that Ergo used far more output tokens per task than a comparable closed model on one independent index.
+
+## What does this mean for a sub's office?
+
+Three things, in order of how soon they matter:
+
+1. **Cheaper homemade tools.** If your office runs a quote leveler or an invoice-to-PO matcher through an AI API, a model at a fraction of the price is worth a test. Run the same 20 past jobs through your current model and through Ergo, and record cost per job and errors per job, not price per token.
+2. **A US-built option for federal work.** CNBC reports the administration has considered making companies disclose whether they use Chinese AI models. Many low-cost open models today come from Chinese labs. We covered the push to keep them out of federal contract work in [our piece on the House report](/posts/2026-11-23-house-report-bar-prc-open-weight-ai-models-federal-contract-work-construction-gc-ops-federal-jobs-ask-vendors-base-model). If a vendor's tool runs on one, Ergo is an alternative to ask about.
+3. **Not a server in the trailer.** Latent Space cites a smallest weight file of about 626GB. "Open weights" here means you can choose your host, not run it on the office PC.
+
+## What are the limits?
+
+- **Accuracy:** TestingCatalog says the model card admits Ergo trails the strongest closed models on first-attempt accuracy. For a tool that pulls scope exclusions out of a sub's proposal, a miss costs more than the tokens saved.
+- **Amazon's numbers:** most benchmark scores are Amazon's own runs. Treat them as claims until independent results pile up.
+- **Turbo mode:** the 2,200 tokens-per-second version is a limited preview with no announced price.
+
+## Should a trade sub switch now?
+
+No. Test first. Pick one tool your office already uses, run a batch of finished jobs where you know the right answer, and compare cost per job and mistakes per job against your current model. If Ergo matches on accuracy and costs less per job, move that one tool. If it misses items, the savings aren't real.
+
+**Takeaway:** Ergo makes a cheap, US-built model available for the tools a sub's office builds itself. Judge it on cost and errors per finished job, on your own past work, before it touches a live bid or pay app.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever runs the tools in your office.*
