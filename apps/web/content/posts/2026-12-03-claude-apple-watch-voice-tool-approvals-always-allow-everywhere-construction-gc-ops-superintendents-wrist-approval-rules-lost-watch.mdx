@@ -1,0 +1,73 @@
+---
+title: "Claude now runs on the Apple Watch and can ask for tool approvals on your wrist. A GC should decide what a superintendent may approve there before Enterprise admins switch it on"
+date: "2026-12-03"
+excerpt: "Anthropic released a Claude app for Apple Watch on December 1 that takes voice questions and shows approval cards when Claude wants to use a connected tool, such as sending a message. It's off by default on Enterprise plans. Before turning it on for field staff, a GC should set rules for what gets approved on a two-inch screen, and for 'Always allow', which applies everywhere that person uses Claude."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+  - "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
+  - "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+faqs:
+  - q: "Is there an official Claude app for Apple Watch?"
+    a: "Yes. Anthropic released Claude for Apple Watch on December 1, 2026. It works by voice, is available on all Claude plans including Free, and requires watchOS 26 or later plus a paired iPhone running the latest Claude app."
+  - q: "Can Claude on Apple Watch send messages or take actions?"
+    a: "It can ask to. When Claude wants to use a connected tool, for example to send a message, an approval card appears on the watch with Allow once, Always allow or Decline. In English, Claude may also ask aloud and accept a spoken yes or no for connected tools."
+  - q: "Does 'Always allow' on Apple Watch only apply to the watch?"
+    a: "No. Anthropic's help page says choosing Always allow for a connected tool on the watch applies everywhere you use Claude, not just on the watch. Chats set to Auto can also run some actions without asking."
+  - q: "Is Claude for Apple Watch turned on for Claude Enterprise accounts?"
+    a: "Not at launch. Anthropic says it is off by default on Enterprise plans and an owner has to turn it on. It is not available for organizations with HIPAA enabled, customer-managed encryption keys, or Claude Mobile blocked."
+  - q: "What should a company do if an employee loses an Apple Watch signed into Claude?"
+    a: "Anthropic says to go to claude.ai, Settings, Account, find the Apple Watch under active sessions and select Terminate, then mark the watch lost in Apple's Find My. The watch otherwise stays signed in and only needs the paired iPhone nearby about every 14 days."
+---
+
+Anthropic released a Claude app for the Apple Watch on December 1. You talk to it, and when Claude wants to use a connected tool, such as sending a message, an approval card shows up on your wrist. For a general contractor, that puts a voice assistant with real actions on the superintendent's arm, where there's no laptop and no time to read the fine print. If you run Claude Enterprise, it's off until an owner turns it on. Use that window to decide what field staff should approve from a watch.
+
+## What did Anthropic ship?
+
+The app, per [Anthropic's help page](https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch) and launch coverage from [MacRumors](https://www.macrumors.com/2026/12/01/claude-app-apple-watch/) and [TechCrunch](https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/):
+
+| Item | What Anthropic says |
+|---|---|
+| Plans | All plans, including Free; off by default on Enterprise until an owner enables it |
+| Requirements | watchOS 26 or later, paired iPhone with the latest Claude app |
+| Input | Voice; new session or continue a recent chat |
+| Tool approvals | Card with Allow once, Always allow or Decline; spoken yes/no accepted for connected tools in English |
+| "Always allow" | Applies everywhere the user uses Claude, not just the watch |
+| Auto chats | Some actions can run without asking |
+| Phone needed? | No, on Wi-Fi or cellular; re-sign-in near the iPhone about every 14 days |
+| Calendar and reminders | Read only; can't create or change events or reminders |
+| Location | Not available on Team and Enterprise plans |
+| Blocked for | Orgs with HIPAA, customer-managed encryption keys, FERPA, Chat turned off, or Claude Mobile blocked |
+
+## Why should a GC care about a watch app?
+
+The people with the least screen time on a project are the ones who generate the most loose ends: the super walking a deck, the foreman at the hoist, the PE in the middle of a pour. A voice assistant they can reach without pulling out a phone is a real convenience for quick questions, like looking up a requirement in documents the company has already connected to Claude.
+
+The risk is in the approvals. A watch card is a small screen read in a few seconds, often with gloves on and noise around. If a super has connected Claude to email, Slack or Teams, the watch is now a place where a message to a sub, owner rep or inspector gets the go-ahead. And one tap on "Always allow" for a connected tool turns off the prompt for that tool everywhere that person uses Claude, including at their desk.
+
+## What should a superintendent approve from a watch?
+
+A simple split works for most GCs:
+
+1. **OK from the wrist:** reading things back. Questions about connected project documents, schedule lookups, today's calendar.
+2. **Allow once only:** internal messages to your own team, like asking the PE to pull a submittal or reminding the office about a delivery.
+3. **Never from the watch:** anything leaving the company. Messages to owners, architects, inspectors or subs, and anything that reads like a commitment on schedule, price or scope. Those wait for a phone or laptop where the full text is visible.
+4. **Never "Always allow" from the watch.** If a tool deserves standing approval, set it on purpose at a desk.
+
+We made a similar point when Anthropic previewed [Claude Duet's proactive agent](/posts/2026-10-22-anthropic-claude-duet-proactive-agent-construction-pm-morning-brief-approval-rules): write the approval rules before people get used to clicking yes.
+
+## What should the admin check before turning it on?
+
+- **Who gets it.** Enterprise owners can enable it. Start with a few supers, not the whole field staff.
+- **Which connectors those users have.** The watch inherits whatever tools the account can reach.
+- **Auto mode.** Decide whether field users should use chats where actions run without asking.
+- **Lost watches.** Anthropic says to terminate the watch session at claude.ai under Settings, Account, then mark it lost in Find My. Put that in the same checklist as a lost phone or badge. Anthropic also sends an email when a new watch is added, so tell staff not to ignore it.
+
+## What it doesn't do
+
+It isn't a daily-log tool. It can't create calendar events or reminders, location is off for Team and Enterprise, and it still needs an iPhone nearby every couple of weeks. Treat it as a quick-question device with an approve button attached, not a field reporting system.
+
+**Takeaway:** Before anyone enables Claude for Apple Watch on your Enterprise account, write a short rule for field staff: read anything, approve internal messages one at a time, send nothing outside the company from the wrist, and never tap "Always allow" there.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever runs your Claude admin settings.*
