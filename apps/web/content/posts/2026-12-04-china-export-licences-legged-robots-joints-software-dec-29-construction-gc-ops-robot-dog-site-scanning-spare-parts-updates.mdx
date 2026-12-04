@@ -1,0 +1,65 @@
+---
+title: "China will require export licences for robot dogs, their joints and their software from December 29. A GC scanning jobsites with a Chinese quadruped should line up spare parts and ask about updates now"
+date: "2026-12-04"
+excerpt: "China's commerce ministry and customs agency put legged robots, high-torque robot joints, and all legged-robot software and technology on the dual-use export control list, effective December 29, 2026. New foreign-made robots were already cut off from US authorization by the FCC in July. This rule reaches the robots contractors already own: their replacement parts, and possibly their software."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://mlq.ai/news/china-puts-legged-robots-robot-software-under-export-controls-from-dec-29/"
+  - "https://roboticsdaily.robotshop.com/capsules/china-mofcom-legged-robot-export-controls-2026-11/"
+  - "https://analyticsindiamag.com/ai-news/china-imposes-export-controls-on-advanced-legged-robots-and-related-innovations"
+  - "https://spectrum.ieee.org/fcc-covered-list-mobile-robots"
+faqs:
+  - q: "What robots does China's December 29, 2026 export control cover?"
+    a: "Announcement No. 63 of 2026, issued November 30 by China's Ministry of Commerce and General Administration of Customs, requires export licences for legged and wheel-legged robots that meet any one of several thresholds. These include weight of 80 kg or more with battery, operation at 55°C or above or -30°C or below, radio or satellite communication, 20 km/h top speed, or 15 km range. It also covers integrated joints above 200 N·m peak torque and 100 N·m/kg torque density."
+  - q: "Is China banning exports of robot dogs?"
+    a: "No. The rule requires a licence, not a ban. China's commerce ministry said applications that meet the requirements will be approved. Customs can hold shipments while it reviews incomplete or doubtful declarations, so delays are the more likely effect."
+  - q: "Does China's legged robot export rule cover robot software?"
+    a: "Yes. The software and technology controls apply to all legged robot types, not only robots above the hardware thresholds. They list robot operating systems, simulation systems, cloud-edge-device platforms, and data-collection and model-training systems. Published coverage does not say how this applies to software updates delivered to robots already overseas."
+  - q: "Can a US contractor still buy a Chinese robot dog for site scanning?"
+    a: "New models are already restricted. On July 28, 2026, the FCC added foreign-produced mobile, communicating robots over 2 kg to its Covered List, which ends new equipment authorizations unless an exemption is granted. Robots already certified can still be sold and used. China's new rule adds an export licence on the Chinese side from December 29."
+  - q: "How does China's robot export rule affect construction site scanning?"
+    a: "Contractors using Chinese-made quadrupeds for reality capture, progress scans or site walks may see slower or uncertain shipments of replacement robots and high-torque joints after December 29. Ask the vendor how it will handle licences, repair parts and software updates, and stock critical spares before the date if the robot is part of a contract deliverable."
+---
+
+China will require government export licences for legged robots, their high-torque joints, and the software and technology behind them starting December 29. For a GC or reality-capture sub running a Chinese-made robot dog on site walks and progress scans, the effect isn't on buying a new one. The FCC already restricted that in July. It's on keeping the one you have running: repair parts, replacement units and possibly software.
+
+## What did China announce?
+
+China's Ministry of Commerce (MOFCOM) and General Administration of Customs issued Announcement No. 63 of 2026 on November 30, according to [MLQ](https://mlq.ai/news/china-puts-legged-robots-robot-software-under-export-controls-from-dec-29/) and [Robotics Daily](https://roboticsdaily.robotshop.com/capsules/china-mofcom-legged-robot-export-controls-2026-11/). It adds these items to China's dual-use export control list:
+
+| Item | Controlled if it meets any one of these | Source |
+|---|---|---|
+| Legged robots | 80 kg+ with battery (65 kg without); runs at 55°C+ or -30°C or below; radio or satellite communication; 20 km/h; 15 km range; 60 cm jump; 30 cm climb | MLQ, Robotics Daily |
+| Wheel-legged robots | Same weight, temperature and comms tests; 25 km/h, 25 km range, 100 cm jump, 80 cm climb | MLQ |
+| Integrated joints | Above 200 N·m peak torque and 100 N·m/kg torque density | MLQ, Robotics Daily |
+| Software and technology | All legged robot types: operating systems, simulation, cloud-edge-device platforms, data collection and model training, navigation, multi-robot coordination | MLQ, [Analytics India Magazine](https://analyticsindiamag.com/ai-news/china-imposes-export-controls-on-advanced-legged-robots-and-related-innovations) |
+
+Read the communication line closely. A robot is covered if it meets any one test, and "radio or satellite communication" is one of them. That likely sweeps in most commercial quadrupeds that report back over Wi-Fi or cellular. We haven't seen the primary MOFCOM text, so confirm with your vendor how its models are classified.
+
+It's a licence, not a ban. A MOFCOM spokesperson said applications that meet the rules will be approved. But customs can hold shipments while it reviews incomplete or doubtful declarations, per MLQ. Plan for delays, not a cutoff.
+
+## Why does this matter if the FCC already blocked new Chinese robots?
+
+On July 28, the FCC added foreign-produced mobile, communicating robots over 2 kg to its Covered List, ending new equipment authorizations unless the Defense Department grants an exemption, per [IEEE Spectrum](https://spectrum.ieee.org/fcc-covered-list-mobile-robots). Robots already certified can still be sold and used. We covered what that meant for purchasing [in July](/posts/2026-07-29-fcc-covered-list-chinese-robots-inverters-construction-procurement).
+
+That left a gap: approved models still in the supply chain, and the parts to fix the units already on your jobs. China's rule now puts a licence on that flow from the other side. High-torque joints, the drive modules in each leg, are on the list.
+
+## Who on a project does this touch?
+
+- **VDC and reality-capture leads** who scan weekly for progress tracking or as-built checks with a quadruped carrying a laser scanner or 360 camera.
+- **PMs** whose owner contract promises scheduled scans or digital twin deliverables. If the robot is down for weeks waiting on a joint, someone walks the scan by hand or the deliverable slips.
+- **Equipment and IT managers** who own the robot's fleet software. The software controls apply to all legged robots, and published coverage doesn't say whether that reaches routine updates to units already overseas.
+
+Robots built outside China aren't directly covered by China's rule. But Analytics India Magazine reports the controls could affect non-Chinese makers that buy actuators from Chinese suppliers. Ask where your robot's joints come from.
+
+## What should a GC do before December 29?
+
+1. **Find out what you run.** List every legged robot on your jobs or in the yard, its maker, and the scope or contract it supports.
+2. **Ask the vendor three questions in writing.** Is this model a controlled item under Announcement No. 63? Where are spare joints and replacement units stocked, in China or in the US? Will firmware and cloud platform updates continue after December 29?
+3. **Stock the critical spares.** If a robot supports a contract deliverable, buy spare joints and a battery set now, while shipments clear customs under the old rules.
+4. **Write the fallback into the scan plan.** Name who walks the scan with a handheld or tripod scanner if the robot is down, and how long that takes per floor.
+
+**The takeaway:** Treat a Chinese-made robot dog like any long-lead item with a single source. Before December 29, get the vendor's answer on parts and updates in writing, buy the spares that keep it running through your current jobs, and make sure the scan schedule survives without it.
+
+*Construction AI Brief covers what AI news means for commercial construction, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
