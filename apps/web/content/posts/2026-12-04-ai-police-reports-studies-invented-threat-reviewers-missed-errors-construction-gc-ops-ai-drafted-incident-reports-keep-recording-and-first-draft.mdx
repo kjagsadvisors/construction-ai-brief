@@ -1,0 +1,64 @@
+---
+title: "Studies of AI-written police reports found invented details and reviewers who didn't catch them. A GC letting AI draft incident reports and daily logs should keep the recording and the first draft"
+date: "2026-12-04"
+excerpt: "Two criminologists reviewed the research on AI tools that turn body-camera audio into police reports. Supervisors couldn't tell which reports AI had drafted but rated them less accurate, and one tool wrote down a threat the witness said never happened. The same kind of tool is now drafting jobsite incident reports and daily logs from voice notes and recordings."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.yahoo.com/news/us/articles/ai-writing-police-reports-studies-140418549.html"
+  - "https://www.popsci.com/technology/ai-is-writing-police-reports/"
+  - "https://www.abc.net.au/news/2026-10-23/ai-assisted-police-report-writing-dv-domestic-violence/107297138"
+  - "https://link.springer.com/article/10.1007/s11292-024-09644-7"
+  - "https://www.eff.org/deeplinks/2025/03/anchorage-police-department-ai-generated-police-reports-dont-save-time"
+faqs:
+  - q: "Do AI-drafted reports contain errors even after a person reviews them?"
+    a: "The police research says they can. In one study, 92 experienced supervisors reviewed 80 police reports, 20 of them drafted with Axon's Draft One. They could not tell which ones were AI-assisted but rated those reports significantly lower for accuracy, according to a December 2026 review by two Arizona State University criminologists."
+  - q: "Does AI save time writing reports from audio recordings?"
+    a: "The evidence is mixed. A 2024 trial of 85 officers and 755 reports found no significant reduction in writing time with Draft One, and Anchorage and Manchester, New Hampshire, dropped the tool citing no time savings. A Tasmania Police trial reported reports written and checked in 42 minutes, almost twice as fast as the usual method."
+  - q: "Can AI tools invent facts when transcribing jobsite or field recordings?"
+    a: "Yes, it has happened with similar tools. In a Tasmania Police trial, an AI tool wrote that a woman said a person had threatened her life, while the body-camera audio had her saying there were no threats. An officer suggested the AI misheard because two people spoke at once, which is common on a jobsite too."
+  - q: "What records should a contractor keep when AI drafts an incident report?"
+    a: "Keep the source recording, the unedited AI draft, the final signed report, and the name of the person who reviewed it. California already requires police agencies using these tools to disclose AI use, keep an audit trail of the user and source footage, and keep the original draft. That is a reasonable model for jobsite incident and safety records."
+---
+
+AI tools that turn a recording into a written report can save time, but the most detailed public research on them, from policing, says they also invent details and that people reviewing the drafts often miss it. For a GC whose superintendents now dictate daily logs or incident reports into an AI tool, the lesson is simple: keep the recording, keep the AI's first draft, and check the facts that carry liability against the source, not against the draft.
+
+## What did the police studies find?
+
+On December 1, Arizona State University criminologists Henry F. Fradella and Michael D. White published a review of the research on Axon's Draft One, which drafts police reports from body-camera audio for officers to edit and sign. It ran in [The Conversation and was republished widely](https://www.yahoo.com/news/us/articles/ai-writing-police-reports-studies-140418549.html), including by [Popular Science](https://www.popsci.com/technology/ai-is-writing-police-reports/). The findings that matter for anyone writing reports from field audio:
+
+| Finding | Detail |
+|---|---|
+| Reviewers missed accuracy problems | 92 experienced supervisors read 80 reports, 20 drafted with Draft One. They couldn't tell which were AI-assisted but rated those significantly lower for accuracy. |
+| Time savings didn't show up in one trial | A [2024 trial](https://link.springer.com/article/10.1007/s11292-024-09644-7) of 85 officers and 755 reports found no significant reduction in writing time. Anchorage and Manchester, New Hampshire, dropped the tool citing no time saved ([EFF](https://www.eff.org/deeplinks/2025/03/anchorage-police-department-ai-generated-police-reports-dont-save-time) covered Anchorage). |
+| AI help made people miss what it missed | In an older automation-bias study, people caught 97% of events needing attention without an aid. When an imperfect aid failed to flag an event, they caught 59%. |
+| A threat that was never made | In a Tasmania Police trial, the tool wrote that a woman said a person with a hidden firearm had threatened her life. On the footage she said there were "no threats or anything like that," per [ABC News](https://www.abc.net.au/news/2026-10-23/ai-assisted-police-report-writing-dv-domestic-violence/107297138). |
+
+The evidence isn't one-sided. The same Tasmania trial found reports were written and checked in 42 minutes, almost twice as fast as the usual method. It also found the tool sometimes confused names and roles and did worse in scenes with several people talking. The officer who caught the invented threat thought the AI misheard because two people spoke at once.
+
+## Why should a GC care about police reports?
+
+Because a jobsite incident report and a daily log do the same job as a police report: they are the record of what happened, written close to the event, that someone will rely on months later. Voice-to-report and video-to-report AI is already being sold to contractors for daily logs, safety observations and meeting notes. We tested one transcription model for this [in October](/posts/2026-10-30-nvidia-nemotron-3-5-transcribe-construction-oac-meeting-minutes-daily-logs-offline-test).
+
+The failure modes map directly:
+
+- **Crosstalk.** A super's voice note recorded next to a running saw, or an incident interview with the foreman and the injured worker talking over each other, is exactly where the Tasmania tool went wrong.
+- **Names and roles.** A report that swaps which sub's worker was on the lift, or who gave the instruction, can shift fault in a claim.
+- **Plausible additions.** A draft that says "guardrail was in place" or "worker was wearing fall protection" when nobody said it is the kind of detail a reviewer skims past because it sounds right.
+
+These records end up in OSHA files, insurance claims, delay claims and depositions. An error a supervisor signed is still the company's error.
+
+## What should a GC do before rolling this out?
+
+California already requires police agencies using these tools to disclose AI use, keep an audit trail naming the user and the source footage, and keep the original draft, per the ASU review. That is a workable model for a contractor:
+
+1. **Keep the source.** Store the audio or video with the report, for as long as you keep the report.
+2. **Keep the AI's first draft.** Save it unedited, so anyone can see what the person changed.
+3. **Mark AI-drafted reports.** A line on the form saying a tool drafted it and who reviewed it.
+4. **Check the facts that carry liability against the recording.** Names, companies, times, PPE, equipment, and anything said by the injured person. Don't check them against the draft.
+5. **Write serious incidents by hand.** Recordable injuries and anything likely to become a claim get a human-written narrative, with AI used for transcription at most.
+6. **Measure the time.** Track how long reports take for a month before and after. The police trials disagree on time saved, so your own number is the one that counts.
+
+**The takeaway:** AI can draft a daily log you'd otherwise skip writing. For incident reports, treat the AI draft as a transcript to check, not a report to sign. Keep the recording and the first draft so you can show what happened and who wrote what.
+
+*Construction AI Brief covers what AI news means for commercial construction, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
