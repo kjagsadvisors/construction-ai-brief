@@ -1,0 +1,65 @@
+---
+title: "The NSA and eight tech firms told organizations to speed up the move to post-quantum encryption. A GC's job is to list the old VPNs, firewalls and jobsite gear that can't make the switch"
+date: "2026-12-04"
+excerpt: "After Anthropic published AI-generated research on the math behind new encryption standards, the NSA urged government network operators to move to post-quantum encryption immediately, and Amazon, Apple, Google, Microsoft, OpenAI and others backed it. Nothing a contractor uses is broken today. The practical work is an inventory of the gear and software you'd have to replace, and a short list of vendor questions."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html"
+  - "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
+  - "https://blog.cloudflare.com/pq-is-still-safe/"
+faqs:
+  - q: "Did AI break the encryption contractors use?"
+    a: "No. Anthropic's papers, published November 30, 2026, describe a theoretical quantum attack on the math behind newer post-quantum standards. Cloudflare says it does not affect the security of deployed systems, and the NSA, CISA and the Office of the National Cyber Director said they did not see an immediate and widespread threat."
+  - q: "What did the NSA tell organizations to do?"
+    a: "The NSA called on operators of government networks to adopt post-quantum encryption immediately. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing that guidance and urging organizations to move to NIST post-quantum algorithms as soon as possible."
+  - q: "What is post-quantum encryption?"
+    a: "It is encryption built on math that is expected to hold up against future quantum computers. NIST finalized three post-quantum standards in 2024: ML-KEM for setting up encrypted connections, and ML-DSA and SLH-DSA for digital signatures."
+  - q: "What should a construction company do about the post-quantum warning?"
+    a: "Mostly, keep software and hardware updated and ask vendors when they will support post-quantum encryption. The real risk sits in older VPN appliances, firewalls, routers, cameras and on-site servers that no longer get updates, because those are the devices that won't be able to switch."
+---
+
+The NSA this week urged operators of government networks to move to post-quantum encryption "immediately," and eight of the biggest tech companies publicly backed it. Nothing a contractor uses has been broken. But the switch to new encryption will happen through software and hardware updates, and the devices that stop getting updates are the ones that get left behind. For a GC, the useful work right now is a list of that gear and five questions for vendors.
+
+## What actually happened?
+
+On November 30, Anthropic published four math papers on lattice cryptography, the math under the newer encryption standards NIST finalized in 2024. An internal Claude model produced the central result, [according to CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html): new quantum strategies aimed at the problems behind ML-KEM and ML-DSA. [Cloudflare calls it](https://blog.cloudflare.com/pq-is-still-safe/) "purely theoretical," and Anthropic said it poses no immediate threat to today's systems.
+
+Cloudflare's own analysis is blunt about why. The attack would need at least billions of logical qubits, while today's quantum computers have on the order of thousands. At the key sizes actually in use, it would take more resources than exist in the galaxy.
+
+On Wednesday, the NSA called on operators of government networks to speed up the move to post-quantum encryption, [Al Jazeera reported](https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning). It said disclosures from AI companies affect older encryption and present a "significant threat" to networks holding sensitive information. In a separate statement, the NSA, CISA and the Office of the National Cyber Director said they did not see an "immediate and widespread threat."
+
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a [joint statement](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html) backing the guidance and urging organizations to move to NIST post-quantum algorithms "as soon as possible." Cloudflare CEO Matthew Prince: "Do not ignore this. Do not underestimate it." Cloudflare also pulled its own goal of being fully post-quantum forward from 2029 to 2027.
+
+## Why should a GC care if nothing is broken?
+
+Because the fix arrives through vendors, and a contractor's network is full of equipment vendors stopped updating years ago. Cloudflare already encrypts 73% of human traffic it handles with post-quantum methods. Your browser and your cloud project management platform will mostly move without you doing anything. The gaps are elsewhere:
+
+| What you run | Who moves it | Your exposure |
+|---|---|---|
+| Cloud PM, accounting, email (Microsoft 365, Google) | The vendor | Low. Ask for their timeline. |
+| Office VPN and firewall appliances | You or your IT provider | Medium to high if the model is past end of support |
+| Jobsite trailer routers and cellular gateways | You, often nobody | High. Often installed once and forgotten |
+| Jobsite cameras and access control | Camera vendor or sub | High if firmware updates have stopped |
+| On-site file server or old ERP server | You | High if the operating system is out of support |
+| Bank and payment portals | The bank | Low. Ask anyway. |
+
+The table is our read. The NSA advisory was aimed at government networks, so federal owners and the companies that serve them will feel this first. If you build for federal agencies, defense or utilities, we expect the requirement to show up in contracts and prequalification forms before it shows up anywhere else.
+
+## Which jobs carry the most risk?
+
+Drawings and models for secure facilities, government buildings, utilities and data centers stay sensitive for decades. Files you send today over an older encrypted connection could be copied now and read later if that encryption falls. That is the argument behind the NSA's urgency. For most commercial work, the risk is low. For a GC holding a federal or critical-infrastructure set, it deserves a line in the project security plan.
+
+## What should a GC do this month?
+
+1. **Pull a device list.** Every VPN appliance, firewall, router, camera system and on-site server, with model and support end date. Your IT provider can produce this in a day.
+2. **Flag anything past end of support** for the next equipment budget. These are the devices that won't get post-quantum updates.
+3. **Ask your top five software vendors one question:** when will your product support NIST post-quantum encryption (ML-KEM), and is it on now?
+4. **On federal and critical-infrastructure jobs,** ask the owner whether post-quantum requirements are coming and how project files should be shared.
+5. **Don't buy anything sold as a "quantum-proof" add-on** because of this week's headlines. The standards are published, and the switch should come through normal updates.
+
+We covered the other half of this security picture when [the FBI opened a 90-day push to help companies prepare for AI-assisted attacks](/posts/2026-12-01-fbi-countershift-90-day-ai-cyberattack-campaign-55-field-offices-construction-gc-ops-vendor-access-who-pulls-the-plug-jobsite-offline). That one was about attacks happening now. This one is about the equipment that won't keep up.
+
+**Takeaway:** Ask your IT provider for a list of every network device and server across the office and active jobsites, with its support end date. Anything already out of support goes on next year's replacement budget, before an owner's contract or prequalification form asks you about it.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever runs your IT.*
