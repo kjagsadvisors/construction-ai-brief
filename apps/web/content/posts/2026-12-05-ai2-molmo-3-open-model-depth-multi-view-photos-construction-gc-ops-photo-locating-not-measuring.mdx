@@ -1,0 +1,79 @@
+---
+title: "Ai2 released a free AI model that judges depth and finds the same spot across photos. A GC can use it to locate things in site photos, not to measure them"
+date: "2026-12-05"
+excerpt: "Ai2's open Molmo 3 models estimate depth, read surface angles and match the same point across camera views from ordinary photos. That could help a project team find and compare items in progress photos. Ai2 counts a depth guess as correct if it lands within a factor of 1.25 of the real value, which is far too loose for clearances or quantities."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://allenai.org/blog/molmo3"
+  - "https://huggingface.co/blog/allenai/molmo3"
+faqs:
+  - q: "What is Ai2 Molmo 3?"
+    a: "Molmo 3 is a family of open vision-language models released by the Allen Institute for AI (Ai2) on December 3, 2026, in 4-billion and 8-billion parameter sizes. It can estimate depth, predict which way a surface faces, find the same point across different camera views and outline objects described in plain English. Ai2 released the weights, training data and code."
+  - q: "Can Molmo 3 measure distances in jobsite photos?"
+    a: "Not to construction tolerances. Ai2's depth test counts an estimate as correct if it falls within a factor of 1.25 of the reference, so a point that is really 10 feet away passes anywhere from 8 to 12.5 feet. That is useful for rough locating, not for checking clearances, layout or quantities."
+  - q: "Could Molmo 3 help compare progress photos taken from different angles?"
+    a: "That is one of its stated skills. Ai2 says it can find the same point across camera views and recognize when that point is hidden. A GC would still need a developer to build a tool around it and should test it on its own jobsite photos, since Ai2 does not mention construction scenes in its training or testing."
+  - q: "Is Molmo 3 free for commercial use?"
+    a: "Ai2 describes the weights, data and code as open, but its announcement does not name a license. Check the license on the Hugging Face model card before building anything a business depends on."
+  - q: "Does Molmo 3 beat Google and OpenAI models at 3D tasks?"
+    a: "On Ai2's own tests it scored higher on several depth and multi-view tasks, for example 83.0 versus 62.0 for Gemini 4 Argon on Depth-Eval. Gemini 4 Argon still led on some pointing, segmentation and correspondence tests, and Meta's SAM 3 led on one segmentation benchmark. These are the developer's numbers, not independent results."
+---
+
+The Allen Institute for AI (Ai2) released Molmo 3 on December 3, a free, open AI model that looks at ordinary photos and estimates how far away things are, which way surfaces face, and where the same point shows up across different camera views. For a GC's project team, that is a possible building block for finding and comparing items in progress photos. It is not a measuring tool: Ai2 scores a depth guess as correct if it lands within 25% of the real value in either direction.
+
+## What did Ai2 release?
+
+Two models, at 4 billion and 8 billion parameters, plus the training data and code, according to [Ai2's announcement](https://allenai.org/blog/molmo3) and its [Hugging Face write-up](https://huggingface.co/blog/allenai/molmo3). What the model can do, per Ai2:
+
+- **Depth:** estimate how far away an object or point is from the camera.
+- **Surface orientation:** predict which way a surface faces.
+- **Multi-view matching:** find the same point across different camera views, and say when it is hidden.
+- **Grounding:** find objects from a plain-English description and mark them with points, outlines or 3D boxes.
+- **Depth maps as input:** take depth data from a sensor alongside the photo.
+- **No-match answers:** report that nothing matches, with a user-adjustable confidence threshold.
+
+## How good is it?
+
+On Ai2's own tests, the 8B model beat the large commercial models it compared against on depth and multi-view tasks. It did not win everything:
+
+| Test (Ai2's numbers) | Molmo 3 8B | Comparison |
+|---|---|---|
+| Depth-Eval (depth within factor of 1.25) | 83.0 | Gemini 4 Argon 62.0 |
+| Indoor surface orientation, NYUv2 (within 11.25°) | 67.8% | Gemini 4 Argon 55.9% |
+| 2D multi-view pointing | 83.0 | GPT-6 Astra 68.2 |
+| CrossPoint correspondence | 90.1% | Gemini 4 Argon 92.2% |
+| SACo/Gold segmentation | 84.0 mIoU | SAM 3 92.2 |
+
+Ai2 says it tuned prompts and thinking settings for the competing models. It also lists limits: long-video performance dropped slightly, and specialist models still lead on some tasks. These are the developer's results, not independent tests, and none of the test sets is a jobsite.
+
+## What does "within a factor of 1.25" mean on a jobsite?
+
+It is the scoring rule behind the 83.0 depth number. A point that is really 10 feet from the camera counts as correct if the model says anything from 8 to 12.5 feet. That is a fine answer to "which of these two pipes is closer?" It is a useless answer to "do we have 7 feet 6 inches of headroom under this duct?"
+
+So keep it away from:
+
+- Clearance and code checks
+- Layout verification or embed locations
+- Quantity takeoffs from photos
+- Pay-application backup for percent complete
+
+Those still need a tape, a total station or a laser scan.
+
+## Where could it actually help a project team?
+
+The multi-view and grounding skills fit a real problem. Progress photos are taken from wherever the super happened to stand. Comparing this week's shot of a mechanical room to last month's, from a different angle, is slow work for a project engineer. A tool built on a model like this could:
+
+1. **Match the same spot across dates and angles,** so a PE can line up "before cover" and "after cover" photos of the same wall section.
+2. **Find described items,** such as "every fire damper in this photo," as a first pass for a punch walk or a closeout photo check, with a person confirming each one.
+3. **Flag when something is hidden,** which is the question in most concealed-condition disputes.
+
+Because the weights are downloadable, photos can stay on company hardware. Ai2's announcement does not name a license or hardware requirements, so check the model card before building on it.
+
+## Should a GC act on this now?
+
+Not by itself. This is a component, not an app, and Ai2 says nothing about construction images. If you already pay for a photo or reality-capture platform, ask the vendor whether it plans to use open 3D models like this and how it will test them on jobsite photos. If you have a developer in house, a cheap test looks like the one we suggested for [Mistral's photo search model](/posts/2026-12-01-mistral-clipstral-free-model-search-photos-video-by-description-construction-gc-ops-jobsite-photo-archive-not-drawings): pick one closed job, choose ten photo pairs of the same area from different days, and count how often the model finds the matching point.
+
+**Takeaway:** Treat Molmo 3 as a way to find things in photos, never as a way to measure them. If a vendor pitches you photo-based dimensions built on models like this, ask for the error in inches on your own jobs.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever manages your project photos.*
