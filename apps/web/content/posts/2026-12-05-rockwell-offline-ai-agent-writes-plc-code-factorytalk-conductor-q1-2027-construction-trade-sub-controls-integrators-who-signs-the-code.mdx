@@ -1,0 +1,67 @@
+---
+title: "Rockwell showed an AI agent that writes PLC code with no internet connection. A controls sub should settle who reviews and signs that code before it reaches a jobsite"
+date: "2026-12-05"
+excerpt: "Rockwell Automation and Nvidia demonstrated an AI agent that generates PLC code inside Studio 5000 on a local industrial PC, without sending plant data or code to the cloud. The platform behind it, FactoryTalk Conductor, is expected to go on sale in Q1 2027. For electrical and controls subs on plant work, the open question is review, testing and liability, not capability."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.prnewswire.com/news-releases/rockwell-automation-demonstrates-secure-fully-offline-agentic-ai-for-industrial-automation-with-nvidia-302957286.html"
+  - "https://www.prnewswire.com/news-releases/rockwell-automation-introduces-factorytalk-conductor-an-ai-native-orchestration-platform-for-industrial-automation-302914710.html"
+  - "https://ai.info/news/rockwell-offline-industrial-ai-agent-nvidia"
+faqs:
+  - q: "Can AI write PLC code for Allen-Bradley controllers?"
+    a: "Rockwell Automation demonstrated an AI agent on December 3, 2026 that generates PLC code alongside Studio 5000 Logix Designer, running entirely offline on a local device. It was a demonstration, not a released product, and Rockwell has not published accuracy figures for the code it produces."
+  - q: "When will Rockwell FactoryTalk Conductor be available?"
+    a: "Rockwell says it expects commercial availability in the first quarter of 2027. At launch it is set to work with Studio 5000 Logix Designer, Logix Echo, Emulate3D and FactoryTalk Optix, with FactoryTalk Design Studio, FactoryTalk Historian, Plex and Fiix planned later. Pricing has not been announced."
+  - q: "Does Rockwell's AI agent send plant data or code to the cloud?"
+    a: "Not in the demonstrated setup. Rockwell says the agent runs on an Nvidia RTX Spark or a Rockwell ASEM GPU-powered industrial PC using a fine-tuned Nvidia Nemotron model, without sending plant data or code to an external cloud. These are vendor claims that have not been independently tested."
+  - q: "Who is responsible if AI-generated PLC code causes a problem on a project?"
+    a: "Nothing in Rockwell's announcements shifts that responsibility. The controls contractor or integrator who delivers the program remains responsible under its subcontract, so AI-generated logic should go through the same review, emulation testing and commissioning as code written by a person."
+---
+
+Rockwell Automation showed an AI agent on December 3 that writes programmable logic controller (PLC) code inside Studio 5000 Logix Designer while running completely offline on a local industrial PC. For electrical and controls subcontractors who program Allen-Bradley systems on plant, water and process jobs, the tool is not for sale yet, but the questions it raises are worth settling now: who reviews AI-written logic, how it gets tested before it touches equipment, and whether the owner's spec allows it at all.
+
+## What did Rockwell actually show?
+
+A demonstration, built with Nvidia and shown at Nvidia's GTC Washington, D.C. event, according to [Rockwell's press release](https://www.prnewswire.com/news-releases/rockwell-automation-demonstrates-secure-fully-offline-agentic-ai-for-industrial-automation-with-nvidia-302957286.html). The pieces:
+
+| Piece | What it is |
+|---|---|
+| FactoryTalk Conductor | Rockwell's software for running and coordinating AI agents across engineering tasks |
+| Model | An Nvidia Nemotron open model fine-tuned by Rockwell |
+| Hardware | An Nvidia RTX Spark or a Rockwell ASEM GPU-powered industrial PC |
+| Security layer | OpenShell, an open agent runtime that isolates each agent and controls its access to files, networks and credentials |
+| Where code goes | Nowhere outside the device. Rockwell says no plant data or code is sent to an external cloud |
+
+Rockwell says the agent runs deny-by-default: it gets only the access an approved task needs, and attempts to reach other files or systems can be blocked and logged. Those protections are enforced outside the agent, so the agent itself is not supposed to be able to turn them off.
+
+## When can a contractor buy it?
+
+Not yet. Rockwell [introduced FactoryTalk Conductor in October](https://www.prnewswire.com/news-releases/rockwell-automation-introduces-factorytalk-conductor-an-ai-native-orchestration-platform-for-industrial-automation-302914710.html) and says it expects commercial availability in Q1 2027. At launch it is set to connect to Studio 5000 Logix Designer, Logix Echo, Emulate3D and FactoryTalk Optix. No pricing has been published. Neither release reports how often the generated code is correct, and neither describes a human sign-off step.
+
+## Why does offline matter on a construction project?
+
+Two reasons a controls sub will recognize:
+
+1. **Owner restrictions.** Plant owners, utilities and federal facilities often bar project data from leaving their network. An agent that only works through a cloud service is a non-starter on those jobs. A local one at least gets past the first question.
+2. **Connectivity at startup.** Programming and loop checks often happen in an electrical room or MCC with no reliable internet. A tool that runs on the laptop or industrial PC you already carry fits how commissioning actually works.
+
+Offline does not mean safe. It means the code stays in the room. Whether the code is right is a separate question.
+
+## What should a controls sub do before Q1 2027?
+
+The capability is coming either way. The paperwork is what you can get ahead of:
+
+- **Read your spec sections and owner standards.** Many industrial owners require their own tag naming, rung commenting and program structure. Check whether anything prohibits or requires disclosure of AI-generated code. If it is silent, ask in an RFI on the next bid rather than guessing.
+- **Write a review rule.** Decide who checks AI-written logic line by line, and require that it runs in emulation before any download to a live controller. Conductor is slated to connect to Logix Echo and Emulate3D at launch, which fits that rule, but you have to require it.
+- **Keep the prompt and the first draft.** If a sequence of operation fails during startup, you will want to show what the agent produced and what your programmer changed, the same habit we recommended for [AI-drafted incident reports](/posts/2026-12-04-ai-police-reports-studies-invented-threat-reviewers-missed-errors-construction-gc-ops-ai-drafted-incident-reports-keep-recording-and-first-draft).
+- **Check your insurance.** Ask your broker whether professional liability or E&O coverage on controls work says anything about AI-generated deliverables.
+- **Ask your distributor for numbers.** When Rockwell's reps pitch Conductor next year, ask for error rates on real programs, what the model was trained on, and whether it follows your owner's standards or Rockwell's defaults.
+
+## What is still unknown?
+
+How good the code is. A demonstration at a vendor event, with no published accuracy results, tells you the workflow exists, not that it saves your programmers time on a 400-I/O water plant. The security and offline claims are also Rockwell's and Nvidia's own and have not been independently tested.
+
+**Takeaway:** If your shop programs Allen-Bradley systems, write a one-page rule now saying AI-generated logic gets a named reviewer, full emulation testing and a saved first draft before any download. Then evaluate Conductor against that rule when it ships, instead of building the rule after the first startup goes wrong.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever runs controls on your plant jobs.*
