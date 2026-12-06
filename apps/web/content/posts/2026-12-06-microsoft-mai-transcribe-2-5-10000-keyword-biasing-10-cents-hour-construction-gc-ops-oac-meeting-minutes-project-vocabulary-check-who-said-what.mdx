@@ -1,0 +1,79 @@
+---
+title: "Microsoft's new transcription model can be loaded with up to 10,000 project terms for 10 cents an hour of audio. A GC can use it for meeting minutes, but a person still has to check who said what"
+date: "2026-12-06"
+excerpt: "Microsoft's MAI-Transcribe-2.5, in public preview since December 3, lets a team feed it up to 10,000 expected words, such as equipment tags, product names and company names, and labels each speaker. That fits OAC meeting minutes and field voice notes. Its own speaker-labeling error rate is about 21%, so nothing it attributes should go out without review."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+  - "https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf"
+faqs:
+  - q: "What is Microsoft MAI-Transcribe-2.5?"
+    a: "MAI-Transcribe-2.5 is a speech-to-text model built by Microsoft AI and released in public preview on December 3, 2026. It transcribes 65 languages, labels which speaker said each part, adds word-level timestamps, and costs $0.10 per hour of audio. It is available through Azure Speech in Microsoft Foundry, OpenRouter and Vercel."
+  - q: "Can AI transcription handle construction jargon like equipment tags and spec sections?"
+    a: "MAI-Transcribe-2.5 supports keyword biasing: you give it a list of up to 10,000 words it should expect, and it uses that list to detect and spell those terms. A GC could load equipment tags, product names, subcontractor names and spec section titles from the project. Microsoft has not published results on construction audio, so test it on your own recordings."
+  - q: "Is AI transcription accurate enough for OAC meeting minutes?"
+    a: "It is accurate enough for a first draft, not for minutes that go out unchecked. Microsoft reports a 3.01% word error rate in English on its benchmark, which is still dozens of wrong words in an hour-long meeting, and a 21.23% diarization error rate for speaker labeling. Someone who attended should check every decision, number and name before distributing."
+  - q: "Can MAI-Transcribe-2.5 transcribe Spanish-speaking crews?"
+    a: "Spanish is one of its 65 supported languages, and it can automatically detect the language, including recordings that mix languages. Microsoft's benchmarks use test recordings, not jobsite audio, so check results on real field voice notes before relying on them."
+  - q: "How long a recording can MAI-Transcribe-2.5 process?"
+    a: "Microsoft's model card lists a maximum file size of 300 MB or 2 hours, in WAV, MP3 or FLAC format. Longer meetings would need to be split into parts."
+---
+
+Microsoft released MAI-Transcribe-2.5 in public preview on December 3, a speech-to-text model that a team can feed a list of up to 10,000 words to expect, at $0.10 per hour of audio. For a GC, that list could hold every equipment tag, product name, sub and person on a project, which is the part generic dictation tools usually get wrong. It also labels who is speaking. That makes it a reasonable engine for drafting OAC meeting minutes and field notes, as long as someone who was in the room checks the draft before it goes out.
+
+## What did Microsoft release?
+
+Per Microsoft's [Azure announcement](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746) and its [model card](https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf):
+
+| Item | What Microsoft says |
+|---|---|
+| Status | Public preview, via Azure Speech in Microsoft Foundry, OpenRouter and Vercel |
+| Price | $0.10 per hour of audio |
+| Speed | An hour of audio transcribed in under 6 seconds (internal measurement) |
+| Languages | 65, with automatic detection and support for mixed-language recordings |
+| Keyword biasing | Up to 10,000 words |
+| Speaker labels | Yes, plus a timestamp on every word |
+| File limits | WAV, MP3 or FLAC; 300 MB or 2 hours max |
+| Output style | Verbatim (every "uh" and false start) or clean |
+
+Microsoft's own examples for the keyword list are a product catalog, a customer directory and a medical formulary. Construction is not mentioned anywhere.
+
+## Why does the keyword list matter on a project?
+
+Because the words that matter most in a construction meeting are the ones transcription gets wrong. "AHU-3," "VAV 2-14," "Division 23 05 93," a manufacturer's model number, the drywall sub's company name, the owner's rep's last name. A general-purpose model turns those into near-misses, and a near-miss on an equipment tag is worse than a blank because it looks right.
+
+Most of that list already exists. A project engineer could pull it from:
+
+1. The equipment schedules on the drawings
+2. The submittal log (spec sections and product names)
+3. The project directory (people and companies)
+4. The RFI and change event logs (open item numbers)
+
+At 10,000 words, there is room for all of it on a large job.
+
+## How accurate is it, really?
+
+Better than the last version, and not good enough to skip review. On Microsoft's 21-language benchmark, its English word error rate was 3.01%, behind ElevenLabs Scribe v2 at 2.75%. Three wrong words per hundred sounds small, but an hour-long OAC meeting can easily run several thousand words, so expect dozens of errors. The ones to worry about are numbers, dates and dimensions.
+
+Speaker labeling is weaker. Microsoft reports an overall diarization error rate of 21.23% on the David.ai benchmark, third among the models it compared. That measure counts speech assigned to the wrong speaker or missed. In minutes, "who said it" is often the whole point: an owner's rep directing extra work is the start of a change order, and an architect saying "we'll look at it" is not.
+
+Microsoft also says the model holds up in noise, but its noise test (WildASR) is a synthetic dataset. Nothing in the published results is a jobsite, a trailer with a generator running, or a conference call with six people on speakerphone.
+
+## Where does it fit for a GC's project team?
+
+- **OAC and subcontractor coordination meetings:** record, transcribe with the project word list, have an LLM draft minutes, then have the PM or PE correct the draft against their own notes.
+- **Superintendent voice notes for daily logs:** short dictation in the truck, with the project vocabulary loaded so tags and names come out spelled correctly.
+- **Spanish-speaking foremen:** Spanish is supported and mixed-language audio is detected automatically. Test it on real voice notes before counting on it.
+
+Most GCs won't call Azure directly. If your meeting or daily-log software adds transcription, ask the vendor which model it uses and whether you can upload a project word list.
+
+## What should a GC do now?
+
+Run one test before trusting it. Take a recorded OAC meeting you already have approved minutes for, load the project's equipment tags and directory as keywords, and transcribe it. Compare against the minutes and count three things: wrong tags or names, wrong numbers, and statements credited to the wrong person.
+
+Then set a rule like the one we suggested for [AI-drafted incident reports](/posts/2026-12-04-ai-police-reports-studies-invented-threat-reviewers-missed-errors-construction-gc-ops-ai-drafted-incident-reports-keep-recording-and-first-draft): keep the recording, mark the transcript as a draft, and have someone who attended sign off on every decision and who made it before the minutes are distributed.
+
+**Takeaway:** The keyword list is the useful new piece. Build it once per project from documents you already have, and let the model draft. A person still owns who said what.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever writes your meeting minutes.*
