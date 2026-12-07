@@ -1,0 +1,75 @@
+---
+title: "Ai2 released a free AI model that sharpens US weather forecasts to blocks about 330 feet across. A super can try it for planning pours and coating work, but not for crane go/no-go calls"
+date: "2026-12-07"
+excerpt: "Ai2's Vernier takes NOAA's 3 km HRRR forecast and produces 100 m maps of temperature, dew point and wind, with much smaller errors at weather stations it never saw. That could help a project team plan weather-sensitive work a day or two out. Ai2 calls it a research model, says it underestimates strong winds, and warns against safety-critical use."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://huggingface.co/allenai/vernier"
+  - "https://arxiv.org/abs/2611.39922"
+  - "https://ai.info/news/ai2-vernier-100-meter-weather-downscaling-models"
+faqs:
+  - q: "What is Ai2 Vernier?"
+    a: "Vernier is an open research model from the Allen Institute for AI (Ai2) that takes NOAA's 3 km High-Resolution Rapid Refresh (HRRR) forecast and turns it into 100 m maps of temperature and dew point at 2 m above ground and wind at 10 m. It covers the continental US and nearby parts of Canada and Mexico, for forecasts 1 to 48 hours out."
+  - q: "Is Vernier more accurate than the regular HRRR forecast?"
+    a: "On Ai2's tests at weather stations the model did not train on, its ensemble average cut HRRR's average error by 59% for wind speed, 26% for temperature and 38% for dew point. These are the developer's own results in a preprint, not an independent evaluation."
+  - q: "Can a contractor use Vernier to decide whether to fly a crane?"
+    a: "No. Ai2 says Vernier underestimates strong winds, has larger errors in extreme conditions and should not be used for safety-critical decisions without independent validation. It also forecasts wind at 10 m above ground, well below the height of most crane booms. Lift decisions should stay with the crane's own wind readings and the lift plan."
+  - q: "Is Vernier free for commercial construction use?"
+    a: "The weights, code and training data are free to download on Hugging Face under the OlmoEarth Artifact License, but the model card describes Vernier as intended for research and education and the license bars military, surveillance and extractive-industry uses. A firm should have someone read the license before building a business tool on it."
+  - q: "Does Vernier forecast rain?"
+    a: "No. The released model covers only temperature, dew point and wind. Rain, snow and lightning still have to come from other forecasts."
+---
+
+The Allen Institute for AI (Ai2) released Vernier, a free research model that takes the government's standard short-range US weather forecast and sharpens it from 3 km squares to 100 m squares, about 330 feet across, for temperature, dew point and wind. On Ai2's tests it cut the forecast's wind-speed error by more than half. For a superintendent, that is a possible tool for planning weather-sensitive work like pours, coatings and roofing a day or two out. It is not a tool for deciding whether to fly a crane: Ai2 says it underestimates strong winds and should not be used for safety-critical calls.
+
+## What did Ai2 release?
+
+According to the [model card on Hugging Face](https://huggingface.co/allenai/vernier) and the [research paper](https://arxiv.org/abs/2611.39922), submitted November 29:
+
+- **Input:** NOAA's High-Resolution Rapid Refresh (HRRR) forecast, a 3 km short-range forecast, plus terrain and satellite-derived land-surface data.
+- **Output:** 100 m maps of temperature and dew point at 2 m above ground, and wind at 10 m.
+- **Range:** 1 to 48 hours ahead, across the continental US and nearby parts of Canada and Mexico.
+- **Training:** hourly readings from weather stations, 2017 to 2025.
+- **Versions:** a single-forecast model and one that produces a set of forecasts so you can see the spread.
+- **What's included:** model files, code, training data and a test set. A demo shows past events, not live forecasts.
+
+## How much better is it?
+
+Ai2's average-error numbers, from the model card, converted to US units:
+
+| Measure | HRRR | Google WeatherNext 3 | Vernier (ensemble average) |
+|---|---|---|---|
+| Wind speed | 4.3 mph | 3.0 mph | 1.5 mph |
+| Temperature | 3.0°F | 2.3°F | 2.1°F |
+| Dew point | 4.6°F | 2.6°F | 2.7°F |
+
+At stations the model never trained on, it cut HRRR's error by 59% for wind, 26% for temperature and 38% for dew point. These are Ai2's own results in a preprint, not an independent test.
+
+## Where could a project team use it?
+
+The value is local detail. A 3 km forecast square can include a river bottom, a ridge and a paved lot that behave very differently. Work where a few degrees or a few mph change the plan:
+
+- **Concrete:** temperature through the night after a pour, when deciding on blankets, heat or a schedule shift.
+- **Coatings, sealants and roofing:** many product data sheets set limits on temperature and on how close the surface is to the dew point. A better dew-point forecast helps pick the morning to start.
+- **Lightweight or wind-sensitive work:** setting roof insulation, membrane, panels or scaffold wrap on an exposed corner of a large site.
+- **Look-ahead schedules:** flagging which days in the next 48 hours are likely to be marginal before crews are called in.
+
+## What can't it do?
+
+Ai2 is blunt about the limits:
+
+- It **underestimates strong winds** and has larger errors in extreme heat or cold, the conditions that matter most for safety.
+- Wind is forecast at **10 m above ground**. Wind at the top of a tower crane or on a high deck is usually stronger.
+- It inherits any mistake in the HRRR forecast. If HRRR misses a front, Vernier misses it too.
+- It may be less accurate where weather stations are sparse, which includes many rural sites.
+- **No rain, snow or lightning.**
+- Ai2 says it is not a replacement for official forecasts and warnings.
+
+The license is the other catch. The model card calls Vernier a research and education model, and the OlmoEarth Artifact License bars extractive-industry use. A sitework contractor serving mines or oil and gas, or any firm planning to build a paid tool on it, should read the license first.
+
+## Should a GC act now?
+
+Not with a purchase. Nobody sells this as a jobsite product yet, and running it means pulling HRRR data and running Ai2's code. A firm with an in-house developer could run it for a few active sites for a month and compare it with the on-site weather station or the crane's anemometer. That would show whether the sharper forecast actually changes a pour or coating decision on your sites.
+
+The takeaway for a super: treat Vernier as a better planning forecast to test, not a safety tool. Keep crane and high-work wind decisions on measured wind at height and the lift plan, and keep using the product data sheet limits for coatings and concrete.
