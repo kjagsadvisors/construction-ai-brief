@@ -1,0 +1,77 @@
+---
+title: "Amazon released free forecasting models that take a plain-English note like \"two jobs start Monday.\" A sub can test them on shop stock and service-call volume, using its own history before trusting them"
+date: "2026-12-08"
+excerpt: "Chronos-3 is a family of five free, downloadable forecasting models from Amazon. Numbers-only forecasts run on your own computer. Adding a text note about an upcoming event sends that note to Claude on Amazon Bedrock. Amazon's accuracy claims are its own, and two of its three showcase examples are simulated."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+  - "https://huggingface.co/amazon/chronos-3"
+  - "https://newruntime.com/analysis/chronos-3-forecasts-run-locally-but-its-documented-text-steering-path-goes/"
+faqs:
+  - q: "What is Amazon Chronos-3?"
+    a: "Chronos-3 is a family of five time-series forecasting models from Amazon, announced in early December 2026, ranging from 25 million to 1.5 billion parameters. The weights are free under the Apache 2.0 license, and the models forecast from past numbers without being trained on your data first. They can also take a plain-English note about an upcoming event to adjust the forecast."
+  - q: "Can a construction company run Chronos-3 without sending data to the cloud?"
+    a: "Partly. Forecasting from numbers alone runs on your own hardware, and the smaller models are recommended for ordinary CPUs. The documented way to add a text note sends that note to a Claude model on Amazon Bedrock, which needs AWS credentials, so anything written in the note leaves your network."
+  - q: "How accurate is Chronos-3?"
+    a: "Amazon reports that adding text context cut forecast error by about 30% on average, but that result comes from a benchmark Amazon built itself. Two of the three showcase examples in the announcement use simulated scenarios, and no independent test has been published. A company should check it against its own past data before relying on it."
+  - q: "What could a trade subcontractor forecast with Chronos-3?"
+    a: "It fits steady, high-volume numbers with a long history: weekly use of common fittings, wire or fasteners from a shop warehouse, service-department call volume, or equipment hours. It is a poor fit for one-off project costs, where the schedule and the estimate carry more information than past trends."
+  - q: "Can Chronos-3 be fine-tuned on a company's own data?"
+    a: "Not yet. The model card lists fine-tuning for Chronos-3 as coming soon. Today it forecasts each series from the history you hand it, with no training on your data."
+---
+
+Amazon released Chronos-3, a family of free forecasting models that predict the next weeks of a number from its history and can also read a plain-English note about something coming up, such as a store opening or a holiday. For a trade subcontractor, the practical use is narrow but real: forecasting steady, repeat numbers like weekly fitting and wire usage out of the shop or service-call volume, with a note like "two new jobs start rough-in Monday." Amazon's accuracy numbers are its own, so the only test that counts is running it against your own past data.
+
+## What did Amazon release?
+
+According to [Amazon's announcement](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language), dated December 4, and the [model card](https://huggingface.co/amazon/chronos-3):
+
+- **Five models:** tiny (25M parameters), mini (46M), small (156M), base (473M) and large (1.5B).
+- **License:** Apache 2.0, free for commercial use.
+- **No training needed:** you hand it a history and it forecasts. Fine-tuning on your own data is listed as "coming soon."
+- **Text notes:** you can describe an upcoming event in plain English instead of building a special data column for it.
+- **Period totals:** it can forecast the total, maximum or minimum over a stretch of time. Amazon's example: an item selling about one unit a week, where summed daily forecasts give zero.
+- **Longer history:** up to 32,768 data points, up from 8,192 in Chronos-2.
+
+## Where does the data go?
+
+This matters for a sub's back office. Per the model card and [an analysis by New Runtime](https://newruntime.com/analysis/chronos-3-forecasts-run-locally-but-its-documented-text-steering-path-goes/):
+
+| Part | Where it runs | Notes |
+|---|---|---|
+| Forecast from numbers only | Your computer | Tiny, mini and small are recommended for CPUs; base and large need a GPU |
+| Text encoder | Your computer | About 1.2 GB, downloads on first use |
+| Turning your note into the model's format | Claude on Amazon Bedrock | Needs AWS credentials; the note leaves your network |
+
+So the history of your usage numbers stays local, but whatever you write in the note goes to the cloud. Keep customer names and bid details out of it.
+
+## What could a trade sub actually forecast?
+
+Forecasting from history works best on numbers that repeat and have a long record. A lot of construction cost does not: a project's labor curve depends on the schedule, and the schedule beats any trend line. Where it might fit:
+
+1. **Shop and warehouse stock.** Weekly draw of common fittings, hangers, wire, fasteners and consumables. The period-total feature is aimed at slow-moving items that sell a few a week, which is what most specialty parts look like.
+2. **Service-department call volume.** For mechanical and electrical subs with a service arm, daily or weekly calls are a long, steady record. A note about a holiday week or a large customer's planned shutdown is the kind of event the text feature is built for.
+3. **Equipment and fleet hours.** Lift, generator or truck utilization, to decide whether to rent or buy before a busy stretch.
+
+## How much should you trust the numbers?
+
+Amazon says text notes cut forecast error by about 30% on average and that its large model ranks first on three public leaderboards. The limits:
+
+- The 30% figure comes from a benchmark **Amazon built itself**.
+- Of the three showcase examples, with error cuts of 53%, 79% and 92%, **two are simulated**.
+- New Runtime notes that rival models also claim top rankings on overlapping benchmarks, and that the effect of vague or wrongly dated notes is untested.
+
+A note like "Jobs 2417 and 2420 start rough-in Monday" is the sort of messy real-world context the model has not been shown to handle well. That has to be tested, not assumed.
+
+## Should a sub act now?
+
+Not by buying anything. Chronos-3 is a set of model files, not a finished inventory or service tool. A firm with someone comfortable in Python, or a developer on call, could run a one-afternoon backtest:
+
+1. Export two or three years of weekly usage for your 20 highest-volume shop items, or daily service calls.
+2. Hold out the last three months, forecast them with the tiny or small model, and compare with what really happened and with your purchasing lead's own guess.
+3. Then add notes about the job starts you actually had, and see if the forecast improves.
+
+If it doesn't beat your purchasing lead, stop there. If it does, it's a cheap way to set reorder points. For more on running free models in-house, see our piece on [Amazon's open coding model](/posts/2026-12-02-amazon-ergo-us-open-weights-coding-model-1-dollar-bedrock-construction-trade-sub-office-homemade-tools-federal-jobs-price-per-task).
+
+The takeaway for a sub's office: test Chronos-3 on numbers you already track and know well, keep project names out of the text notes, and let your schedule, not a trend line, drive project labor and material plans.
