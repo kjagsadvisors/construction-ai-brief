@@ -1,0 +1,68 @@
+---
+title: "Cohere released a free transcription model small enough to run on an ordinary laptop with no internet. A sub can use it for foremen's spoken daily reports, in English or Spanish, without the audio leaving the company"
+date: "2026-12-08"
+excerpt: "Cohere's Transcribe 2 and its smaller Nano version, released December 7 under the Apache 2.0 license, can run on a company's own hardware. That fits foremen dictating daily reports and keeps recordings in-house. Its error rate roughly triples on noisy, distant speech, so voice notes recorded close to the mouth work best."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://cohere.com/blog/transcribe-2"
+  - "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+faqs:
+  - q: "What is Cohere Transcribe 2 Nano?"
+    a: "Transcribe 2 Nano is a 450-million-parameter speech-to-text model Cohere released on December 7, 2026, alongside the larger 2-billion-parameter Transcribe 2. Cohere pitches Nano for everyday laptops and edge devices. Both are free to download under the Apache 2.0 license and handle 14 languages, including English and Spanish."
+  - q: "Can AI transcription run offline on a jobsite with no signal?"
+    a: "Cohere says both Transcribe 2 models support local, on-device use, so a laptop with the model installed does not need an internet connection to transcribe. Cohere did not publish minimum hardware requirements, so test it on the machines your field staff actually use."
+  - q: "Can a free AI model transcribe Spanish voice notes from foremen?"
+    a: "Spanish is one of the 14 languages Cohere Transcribe 2 supports, and it detects the language automatically. It writes down what was said in the language spoken; Cohere does not describe it as a translation tool. Check results on real crew recordings before relying on them."
+  - q: "How accurate is Cohere Transcribe 2 in noisy conditions?"
+    a: "Cohere reports a 4.39% word error rate for Transcribe 2 averaged across seven English test sets, and 5.22% for Nano. On CHiME-6, a test set of distant, noisy conversation, Transcribe 2's error rate was 13.26%, about one word in eight. None of Cohere's published tests are jobsite recordings."
+  - q: "Is Cohere Transcribe 2 free for commercial use?"
+    a: "Yes. Cohere released both models under the Apache 2.0 license, which allows commercial use, with weights on Hugging Face. Cohere also offers a hosted API and managed hosting, and its free API trial key is rate-limited."
+---
+
+Cohere released Transcribe 2 and a smaller Transcribe 2 Nano on December 7, speech-to-text models that are free to download, licensed for commercial use, and built to run on a company's own machines. For a trade sub, that makes a spoken daily report workable: a foreman talks for two minutes at the end of the shift, a laptop in the gang box or the job trailer turns it into text, and the recording never goes to an outside service. The limit is noise. Cohere's own numbers show accuracy drops sharply on distant, noisy speech, so this works best when the foreman holds the phone close in a quiet spot.
+
+## What did Cohere release?
+
+Per Cohere's [announcement](https://cohere.com/blog/transcribe-2) and [TechCrunch's coverage](https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/):
+
+| Item | Transcribe 2 | Transcribe 2 Nano |
+|---|---|---|
+| Size | 2 billion parameters | 450 million parameters |
+| Where it runs | On-device, your own cloud, or Cohere's hosting | Pitched for everyday laptops and edge devices |
+| English error rate (7-test average) | 4.39% | 5.22% |
+| Long recordings (6-test average) | 7.77% | 8.20% |
+| License | Apache 2.0 (commercial use allowed) | Apache 2.0 |
+| Languages | 14, with automatic detection | 14 |
+
+The 14 languages include English, Spanish, Portuguese, Polish, Vietnamese, Mandarin, Korean and Arabic. Both models add a timestamp to every word and offer a verbatim mode (every "uh" kept) or a clean mode. Cohere lists desktop dictation apps such as Superwhisper, Handy and Spokenly as integrations.
+
+## Why does "runs on your own machine" matter to a sub?
+
+Two reasons that come up on real jobs:
+
+1. **No signal.** Basements, mechanical rooms, rural sitework and new core-and-shell buildings often have no usable cell service. A model installed on a laptop does not need one to transcribe.
+2. **The recording stays with you.** A daily report can mention an injury, a dispute with the GC's super, or a delay caused by another trade. Those are the notes a sub's lawyer would want kept in-house. With a local model, the audio and the text sit only on your hardware.
+
+We covered Microsoft's [cloud transcription model](/posts/2026-12-06-microsoft-mai-transcribe-2-5-10000-keyword-biasing-10-cents-hour-construction-gc-ops-oac-meeting-minutes-project-vocabulary-check-who-said-what) two days ago. That one charges per hour of audio and can take a list of project terms. Cohere's post does not describe a custom word list, so expect equipment tags and model numbers to come out wrong more often.
+
+## How accurate is it on a noisy site?
+
+Not as accurate as the headline number. On CHiME-6, a standard test of distant, noisy conversation, Transcribe 2's error rate was 13.26%, roughly one word in eight. That is about three times its clean-audio average. On a test of accented English it was 11.99%. Cohere did not report a CHiME-6 score for Nano.
+
+None of Cohere's tests use construction audio. A compressor, a chop saw or a generator behind the speaker is a different problem from a quiet dictation.
+
+## How should a sub set this up?
+
+- **Record close, in a quiet spot.** Truck cab or trailer, phone near the mouth. This is the condition the low error rates come from.
+- **Keep it short and structured.** Crew count, hours, work done by area, materials received, delays and who caused them, safety issues. A fixed order makes the transcript easy to check.
+- **Let Spanish-speaking foremen report in Spanish.** The model writes down Spanish as Spanish. If the office needs English, translation is a separate step and should be checked by someone bilingual.
+- **Have the foreman read it before it's filed.** Numbers, names and quantities are where a wrong word costs money. A daily report can end up as evidence in a delay claim.
+
+You will need someone comfortable installing software, or a dictation app that already supports the model. Cohere did not publish minimum hardware specs, so try it on the actual laptops your field staff carry.
+
+## Takeaway
+
+Pick one foreman and one week. Have them dictate their daily report into a laptop running Nano, offline, and compare each transcript against what they would have written by hand. Count wrong numbers and wrong names. If the foreman fixes them in under two minutes a day, you have a daily report process that costs nothing and keeps your records in-house.
+
+*Construction AI Brief publishes three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta) and forward this to whoever chases your foremen for daily reports.*
