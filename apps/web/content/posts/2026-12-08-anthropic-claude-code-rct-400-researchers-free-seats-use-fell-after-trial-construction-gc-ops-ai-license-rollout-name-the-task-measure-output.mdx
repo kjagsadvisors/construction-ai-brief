@@ -1,0 +1,63 @@
+---
+title: "Anthropic gave 400 researchers free AI coding seats. Most stopped using them when the trial ended, and output barely changed. A GC buying AI seats for its office should name the task first"
+date: "2026-12-08"
+excerpt: "In a six-month randomized trial Anthropic published December 7, free Claude Code access raised use from near zero to 80%, but use fell to about 30% after the free period, and papers out did not rise significantly. For a contractor rolling out AI licenses, the lesson is to tie seats to specific jobs and measure output, not logins."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.anthropic.com/research/social-science-rct"
+faqs:
+  - q: "Does giving employees free AI tools make them more productive?"
+    a: "Not automatically. In a randomized trial Anthropic published on December 7, 2026, 400 social scientists given two months of free Claude Code started 14% more projects than a control group, but did not submit or post significantly more papers after six months."
+  - q: "How many people kept using AI after a free trial ended?"
+    a: "In Anthropic's trial, about 80% of researchers given free Claude Code were using it regularly at the end of the two-month free period. That fell to about 30% in July and recovered to 46% by October. 31% of them paid for the subscription themselves, compared with 14% of the control group."
+  - q: "What should a construction company measure when rolling out AI tools?"
+    a: "Measure finished output on a named task, such as RFIs drafted per week, submittal packages assembled or bid tabs leveled, against a baseline from before the rollout. Logins and seat counts show that people opened the tool, not that any work got done faster."
+  - q: "What did Anthropic's Claude Code study find about heavy AI users?"
+    a: "Researchers who were already using coding agents before the study used AI about twice as much across tasks and reported 24% more projects started and 27% more papers out. That group was not randomized, so Anthropic treats those results as associations, not proof the tool caused them."
+---
+
+Anthropic published a randomized trial on December 7 showing that handing people a free AI coding tool gets them to try it, but not necessarily to keep using it or to produce more. Researchers given two months of free Claude Code went from near-zero use to 80%, then fell to about 30% once the free period ended, and their finished output did not rise by a statistically significant amount. For a GC ops director about to buy AI seats for project engineers, estimators or the accounting team, this is unusually clean evidence: assign the tool to a specific job and measure that job, or expect the seats to sit unused.
+
+## What did Anthropic's study actually test?
+
+Per [Anthropic's write-up](https://www.anthropic.com/research/social-science-rct), the team recruited quantitative social scientists in the US and Canada in March 2026. Of 960 who weren't already using coding agents, 400 were randomly given two months of a free Claude Max account (about $200 in value) and 560 were not. Both groups were surveyed for about six months. A separate group of 248 people already using coding agents was tracked but not randomized.
+
+| Measure | Free-access group | Control group |
+|---|---|---|
+| Regular use at end of free period (late May) | ~80% | n/a |
+| Regular use in July | ~30% | 16% |
+| Regular use in October | 46% | 27% |
+| Paid for the tool themselves afterward | 31% | 14% |
+| Empirical projects started | +14% vs. control | baseline |
+| Papers posted or submitted | ~+4%, not statistically significant | baseline |
+
+Quality and effort scores, graded by an AI model, were essentially flat for the free-access group. The researchers already using coding agents reported 24% more projects started and 27% more papers out, but they chose the tool themselves, so the study can't say the tool caused those gains.
+
+## Why does a study of academics matter to a contractor?
+
+The setup looks a lot like a typical AI rollout at a mid-size GC. Smart, busy professionals who don't write software get a powerful tool, a short trial and little direction. Three findings carry over directly:
+
+1. **The trial bump fades.** Use peaked while it was free and new, then dropped by more than half. A 60-day pilot judged on day 45 will look better than the tool will actually perform in year two.
+2. **People used it narrowly.** The free-access group mostly used it for data cleaning, analysis and checking their work, and didn't pick up the broader habits of the experienced users. Anthropic suggests the command-line interface may have pushed people toward coding-only uses. On a jobsite, that means a project engineer will default to whatever the tool looks like it's for unless someone shows them a submittal log or RFI workflow.
+3. **More starts, not more finishes.** The free-access group started more projects but didn't finish more. Finding data and writing were the real bottlenecks, and they barely used AI there. The construction version is getting a cost report to draft in minutes while the real hold-up stays chasing the sub for the missing cut sheet.
+
+## What are the limits of this study?
+
+Anthropic paid for the accounts, and one author is affiliated with the company. Output was self-reported, the window was six months, and quality was scored by an AI model rather than human reviewers. Participants knew they had signed up for an experiment that included a Claude account, so the authors say real-world adoption is probably lower. It covers one tool and one profession. Treat it as a strong warning sign, not a precise forecast for your office.
+
+## Should a GC change how it buys AI seats?
+
+Yes, in how it judges them. Before buying seats, a reasonable approach is:
+
+- **Name one task per role.** For example: the PE drafts RFIs from field photos and notes, the estimator levels bid tabs, AP codes invoices to cost codes. No task means no seat.
+- **Get a baseline first.** Count how many of that task each person finishes in a normal week, and how long each takes, before the tool arrives.
+- **Judge at month four, not week six.** Anthropic's numbers show the drop-off came after the free period ended.
+- **Pair new users with someone who already uses it.** The gap between experienced users and trial users was the biggest gap in the study.
+- **Count finished work.** RFIs closed, packages submitted and bids out the door, not logins.
+
+If you're also weighing price per seat against price per task, our piece on [Amazon's open coding model](/posts/2026-12-02-amazon-ergo-us-open-weights-coding-model-1-dollar-bedrock-construction-trade-sub-office-homemade-tools-federal-jobs-price-per-task) covers that math.
+
+The takeaway for ops: a free trial shows you who will try the tool, not who will keep using it. Write down the task and the baseline before the seats go out, and renew only the ones that moved finished work.
+
+*Construction AI Brief reads the week's AI news for GC ops, trade subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
