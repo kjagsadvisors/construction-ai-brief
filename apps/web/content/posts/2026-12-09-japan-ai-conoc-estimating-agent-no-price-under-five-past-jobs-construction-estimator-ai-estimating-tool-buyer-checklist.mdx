@@ -1,0 +1,75 @@
+---
+title: "A new AI estimating agent won't give a price unless it has five similar past jobs to compare against. Estimators should ask every AI estimating tool for the same rule"
+date: "2026-12-09"
+excerpt: "JAPAN AI and construction software firm CONOC launched an estimating agent that gives price ranges from a company's own past estimates. It shows which jobs it used and what it left out, and it gives no number with fewer than five comparable jobs. The product is limited to a small group of CONOC customers, but its rules make a good checklist for any AI estimating tool."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://prtimes.jp/main/html/rd/p/000000187.000124536.html"
+  - "https://ai.info/news/japan-ai-conoc-construction-estimating-materials-agents"
+  - "https://ai.info/daily/2026-12-08"
+faqs:
+  - q: "What is the JAPAN AI and CONOC estimating agent?"
+    a: "It is an AI agent called Mitsumori AI, launched December 7, 2026 by JAPAN AI and construction cloud provider CONOC. It reads a company's past estimates and returns an approximate price range for a described job, lists the past jobs it used and the items it excluded, and exports the result as a PDF."
+  - q: "When does the agent refuse to give a price?"
+    a: "It gives no amount when fewer than five comparable past jobs are available. When missing information would strongly affect the price, it asks follow-up questions, up to three times, before giving a range."
+  - q: "Can a US contractor use the CONOC estimating agent?"
+    a: "Not today. It launched for a limited group of companies that use CONOC's construction cloud and requires a JAPAN AI STUDIO account. It initially covers residential interior renovation, kitchen and bath work, and rental unit restoration, with more work types promised later."
+  - q: "What should an estimator ask before buying an AI estimating tool?"
+    a: "Ask whether the tool shows which past jobs or cost data it used, whether it lists exclusions, whether it refuses to price when it lacks comparable data, and whether the output is labeled a draft that a person must approve. A tool that always gives a confident single number with no references is harder to check."
+  - q: "Does the agent replace a formal estimate?"
+    a: "No. The companies describe its price ranges and its invoice reading and matching results as drafts, not formal quotes, and say users make the final decision."
+---
+
+An AI estimating agent launched this week gives a price range only when it can point to at least five similar jobs from the company's own history, and it shows which jobs it used and what it left out. The product is small and not sold outside one Japanese construction software platform, but its rules are a useful checklist. Before an estimating lead trusts any AI tool with a number, they should ask whether it does the same.
+
+## What was released?
+
+On December 7, AI platform company JAPAN AI and construction cloud provider CONOC launched two agents, according to [the companies' press release](https://prtimes.jp/main/html/rd/p/000000187.000124536.html) (in Japanese) and [a summary by AI.info](https://ai.info/news/japan-ai-conoc-construction-estimating-materials-agents):
+
+- **Mitsumori AI (estimating):** gives an approximate price range for a described job, based on the company's past estimates and records of similar jobs.
+- **Buzai AI (materials pricing):** reads supplier invoices and builds a company-specific unit price table of item, specification, quantity, unit price and supplier. It can be searched by item, job site or supplier and exported to Excel.
+
+CONOC wrote the business rules, and JAPAN AI built the document reading and search. Access is limited to selected users of CONOC's construction cloud, with wider access promised in stages.
+
+## What rules did they build in?
+
+This is the useful part. The estimating agent:
+
+| Rule | What it does |
+|---|---|
+| Minimum comparables | Gives **no amount** if fewer than five comparable past jobs are available |
+| Follow-up questions | Asks up to **three** questions, only about missing details that strongly affect price |
+| Shows its work | Lists the past jobs it referenced |
+| Names exclusions | Lists the items not included in the range |
+| Range, not a figure | Returns a price range, not a single bid number |
+| Draft label | Results are "drafts, not formal estimates"; a person decides |
+
+The materials agent works the same way. It merges the same item when suppliers describe it differently, and hands hard-to-match items to a person instead of guessing.
+
+## Why does this matter for estimators?
+
+The usual failure of an AI estimating tool is not a wrong number. It is a number nobody can check. A general chatbot asked to price a bathroom remodel will produce one, with or without any data behind it. A precon manager reviewing that figure has nothing to trace.
+
+The five-job rule turns "the AI said so" into something an estimator can audit. If the agent cites five past jobs, the estimator can open those jobs and ask whether they really match: same building type, same finish level, same year's pricing. If the exclusions list leaves out demo, permits or patching, that is a scope gap caught before the number leaves the office.
+
+## What are the limits?
+
+- **Narrow scope.** The estimating agent starts with residential interior renovation, kitchen and bath work, and restoring rental units after move-out. It does not cover commercial work or complex scopes yet.
+- **Not available in the US.** It runs inside CONOC's platform and needs a JAPAN AI STUDIO account.
+- **No accuracy figures.** The release gives no measure of how close the ranges come to final costs. It says results vary with how much data a company has.
+- **Your history is the ceiling.** An agent that prices from past estimates repeats past mistakes and past pricing. Material swings since those jobs have to be checked by a person.
+
+## What should an estimator ask any AI estimating vendor?
+
+Use these rules as a checklist on the next demo, whether the tool is a takeoff add-on, a precon platform or something your office built itself:
+
+1. **What does it do with too little data?** A good tool says "not enough comparable jobs." A weak one prices anyway.
+2. **Can I see the sources?** Ask for the specific past jobs, cost database lines or quotes behind each number.
+3. **Does it list exclusions?** If it cannot say what it left out, you cannot level it against a sub's quote.
+4. **Does it ask before it guesses?** Missing details such as fixture count, finish level or occupied space should trigger a question, not an assumption.
+5. **Is the output marked as a draft?** Someone with a name has to approve the number that goes out.
+
+If your office already uses a homemade AI pricing tool, add the minimum-comparables rule to its instructions this week and rerun it on a bid you know the answer to. We made the same point about [rechecking homemade estimating tools when the model behind them changes](/posts/2026-12-01-google-gemini-2-5-pro-silently-rerouted-3-8-flash-december-1-construction-estimator-homemade-spec-quote-tools-rerun-known-bid).
+
+The takeaway for an estimating lead: don't judge an AI estimating tool by how fast it gives a number. Judge it by whether it will say "I don't have enough to price this" and whether it shows you the jobs it used.
