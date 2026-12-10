@@ -1,0 +1,67 @@
+---
+title: "A new AI model turns a minute of 360-degree video into a 3D map in about a minute. A GC could re-scan a site every week, but shouldn't treat the result as an as-built"
+date: "2026-12-10"
+excerpt: "Niantic Spatial's Vega model builds metric-scale 3D maps from phone, 360-degree, drone and LiDAR capture, and the company says it processes a minute of 360 video in about a minute and a 25-acre drone survey in under two minutes. That makes frequent site re-scans cheap to process. The company publishes no geometry-accuracy figures, so the maps are for seeing change and locating photos, not for measuring."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.nianticspatial.com/blog/vega"
+  - "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/"
+  - "https://finance.yahoo.com/technology/ai/articles/niantic-spatial-introduces-vega-foundation-170000703.html"
+  - "https://opentools.ai/news/niantic-spatial-vega-physical-ai-3d-mapping-model-early-access-guide"
+faqs:
+  - q: "What is Niantic Spatial's Vega model?"
+    a: "Vega is an AI model announced December 8, 2026 by Niantic Spatial, a spinout of the company behind Pokémon Go. It builds metric-scale 3D maps of real places from phone video, 360-degree video, drone surveys, LiDAR and satellite imagery, and it can work out where a new photo or camera is within a mapped place."
+  - q: "How fast does Vega build a 3D model of a site?"
+    a: "Niantic Spatial says one minute of 360-degree video takes about one minute to process, down from about 25 minutes with its previous pipeline, and a 25-acre drone survey takes under two minutes. These are company figures; no independent tests have been published."
+  - q: "Can Vega be used for as-built surveys or quantity takeoffs on a construction site?"
+    a: "Not based on what has been published. Niantic Spatial gives speed and image-quality benchmarks but no figures for geometric accuracy of its reconstructions, so its maps should not replace a survey, laser scan or field measurement for tolerances, clearances or quantities."
+  - q: "How accurate is Vega at locating a photo?"
+    a: "MIT Technology Review reports that once a map exists, Vega places a photo within about 17 centimeters on average. That is precise enough to tell which room, wall or bay a photo shows, but too loose for layout or installation tolerances."
+  - q: "When can contractors get access to Vega?"
+    a: "Vega is available now only through custom integrations and an early-access waitlist, with general availability planned for January 2027. Pricing has not been published."
+---
+
+Niantic Spatial says its new Vega model turns one minute of 360-degree video into a 3D map in about one minute, and a 25-acre drone survey in under two minutes. If those numbers hold, processing time stops being a reason not to re-scan a job every week. But the company has not published how accurate the geometry is, so a project team should use these maps to see what changed and where a photo was taken. They should not use them to measure.
+
+## What was announced?
+
+On December 8, Niantic Spatial, the mapping company spun out of the Pokémon Go maker, released Vega, which it calls a foundation model for "physical AI." According to [the company's announcement](https://www.nianticspatial.com/blog/vega) and [its press release](https://finance.yahoo.com/technology/ai/articles/niantic-spatial-introduces-vega-foundation-170000703.html):
+
+- **Inputs:** phone video, 360-degree video, drone surveys, LiDAR, satellite imagery and historic maps. Aerial and ground capture can be combined in one model.
+- **Speed (company figures):** about 15 times faster on average than its previous pipeline. One minute of 360 video takes about one minute instead of about 25, and a 25-acre drone survey takes under two minutes.
+- **Positioning:** it works out where a camera or photo is within a mapped place, including where GPS is unreliable.
+- **Availability:** custom integrations and a waitlist now, with general availability planned for January 2027. No pricing.
+
+[MIT Technology Review](https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/) reports that Vega places a photo within about 17 centimeters on average once a map exists. It also reports that the maps can be searched with plain text such as "fire extinguisher," and it names construction sites and data centers among the obvious uses. Niantic Spatial's own materials don't mention construction.
+
+## What could a GC actually do with it?
+
+The useful change is cost per scan. Reality capture on most jobs is limited by how long processing takes and who has to do it. If a super's 360 walk is ready as a 3D model before they're back in the trailer, a project team could:
+
+| Use | Reasonable with published claims? |
+|---|---|
+| Weekly or daily re-scans to see what changed between visits | Yes, worth piloting |
+| Finding where a progress or punch photo was taken | Yes, about 17 cm is enough to identify the room, wall or bay |
+| Combining a drone flight of the sitework with an interior walk | Yes, the company says aerial and ground capture combine |
+| Searching a scan for an item ("fire extinguisher," "eyewash station") | Early. The company itself calls semantic search "early results" |
+| As-built dimensions, clearances or quantities | No. No geometry-accuracy figures are published |
+| Layout or installation verification against tolerances | No |
+
+## What are the limits?
+
+- **Every number is the company's.** The speed, positioning and robot-training results come from Niantic Spatial, and [OpenTools notes](https://opentools.ai/news/niantic-spatial-vega-physical-ai-3d-mapping-model-early-access-guide) that no independent tests have been published. The company's own page gives two different times for the same small-object test (55 and 40 seconds).
+- **A good-looking model isn't a measured model.** Niantic Spatial's page says a 3D splat can look convincing and still have unreliable geometry. It says Vega addresses this, but gives no accuracy figures for the shapes it builds.
+- **17 cm is an average.** The reports don't say how often a photo is placed much further off, or how well it handles a building that changes every week.
+- **It isn't a jobsite product yet.** There's no construction workflow, no link to drawings or a BIM model, and no price.
+
+We made a similar point about [Ai2's Molmo 3 model: good for locating things in photos, not for measuring them](/posts/2026-12-05-ai2-molmo-3-open-model-depth-multi-view-photos-construction-gc-ops-photo-locating-not-measuring).
+
+## What should a GC ask before piloting it?
+
+1. **Who owns the scans?** The company built its maps partly from scans that Pokémon Go players chose to share. Get in writing whether your site captures can be used to train its models or build its maps, and whether that covers owner-confidential spaces such as data center halls.
+2. **What's the geometric error on a building like ours?** Ask for a test against surveyed control points, not a benchmark score.
+3. **Does it work indoors on a changing site?** Mapping a finished street is a different job from mapping a floor where the walls moved since Tuesday.
+4. **What does it cost per scan once general availability starts in January?**
+
+The takeaway for a project team: if you already shoot 360 walks, Vega is worth a waitlist spot and a side-by-side pilot on one floor. Judge it on whether it shows what changed and where photos were taken, and keep your survey and scanning contractors for anything you'd put a dimension on.
