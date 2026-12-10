@@ -1,0 +1,65 @@
+---
+title: "QuickBooks Online now works inside Claude on free and paid plans. A trade sub should lock its closed books and check how the AI codes job costs before letting it categorize the bank feed"
+date: "2026-12-10"
+excerpt: "Intuit's new QuickBooks plugin lets any US Claude user categorize bank transactions, reconcile accounts, manage bills and send invoice reminders by chat, with nothing saved until a person approves. It works only with QuickBooks Online, and Intuit's page says nothing about job costing or retainage, which is where a sub's books usually go wrong."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://quickbooks.intuit.com/r/product-update/quickbooks-free-in-claude/"
+  - "https://www.pymnts.com/news/artificial-intelligence/2026/intuit-and-anthropic-enable-businesses-to-use-quickbooks-within-claude/"
+faqs:
+  - q: "Can Claude work directly in QuickBooks?"
+    a: "Yes. Since December 8, 2026, Intuit's QuickBooks plugin lets US Claude users on free or paid plans categorize transactions, reconcile accounts, manage bills, create and send invoices, and build reports from live QuickBooks Online data. Claude prepares each change and nothing is saved until the user approves it."
+  - q: "Does the QuickBooks plugin for Claude work with QuickBooks Desktop?"
+    a: "No. Intuit says the plugin works only with QuickBooks Online, not QuickBooks Desktop, and is available only in the US."
+  - q: "Can the QuickBooks Claude plugin send emails to customers without approval?"
+    a: "Not by default. Intuit says invoices, estimates and payment reminders are shown to the user and need approval before they go out. Once an email is sent, it cannot be unsent."
+  - q: "Can I undo changes the AI made in QuickBooks?"
+    a: "Partly. Intuit says bank feed changes and finished reconciliations can be undone, other records can be edited, voided or deleted, and QuickBooks keeps a change log. Sent emails cannot be recalled, and changes dated on or before a closed-books date need approval to reopen that period."
+  - q: "Is the QuickBooks plugin for Claude useful for construction job costing?"
+    a: "Intuit's announcement lists bank feed categorization, reconciliation, bills, invoices and reports, but does not mention job costing, projects, progress invoicing or retainage. Contractors should test how it assigns costs to jobs before relying on it."
+---
+
+Intuit's QuickBooks plugin now lets anyone in the US on a free or paid Claude plan run their QuickBooks Online books by chat: categorize the bank feed, reconcile accounts, manage bills, and send invoices and payment reminders. Nothing saves until a person approves it. For a trade sub, the risk isn't the AI doing something on its own. It's an office manager approving 200 bank-feed lines at once that are coded to the wrong job.
+
+## What did Intuit and Anthropic release?
+
+Intuit announced on December 8 that its QuickBooks and Intuit Accountant Suite plugins are available to all US Claude users, [according to PYMNTS](https://www.pymnts.com/news/artificial-intelligence/2026/intuit-and-anthropic-enable-businesses-to-use-quickbooks-within-claude/). Intuit called it the first time it has let customers work directly in their general ledger through an AI partner.
+
+[Intuit's product page](https://quickbooks.intuit.com/r/product-update/quickbooks-free-in-claude/) lists what the plugin does and where the limits are:
+
+- **What it does:** categorizes bank-feed transactions one at a time or in bulk, reconciles accounts against statements, manages bills, attaches receipts, creates and sends invoices and reminders, answers cash questions such as whether there's enough to cover payroll, and saves recurring rules, such as always coding one vendor a certain way.
+- **Approvals:** by default Claude asks before changing anything. Emails, deletions, and changes dated inside a closed period all need approval.
+- **Undo:** bank-feed changes and finished reconciliations can be reversed, and QuickBooks keeps a change log. Sent emails can't be unsent.
+- **Limits:** QuickBooks Online only, not Desktop. US only. Monthly usage caps vary by plan, and the Intuit Intelligence chat is limited to admin users. Intuit says its AI can make mistakes and doesn't give tax or accounting advice.
+- **Data:** Anthropic says it doesn't train on data pulled through the plugin. Data Claude has already retrieved stays in your conversations after you disconnect, until you delete them.
+
+Intuit says more than 85,000 businesses used the beta, which started in late October. That's the company's figure.
+
+## Where does this go wrong for a sub's books?
+
+Intuit's page never mentions job costing, projects, progress invoicing or retainage. For a mechanical or electrical sub, those are where the money is tracked. Three specific traps:
+
+1. **Vendor rules can't choose a job.** A rule like "always code the supply house to materials" fits a single-location business. A sub buys from that supply house for six jobs at once, so a vendor rule can put the expense in the right account and the wrong job.
+2. **Bulk approval hides the job column.** If someone approves a week of categorized lines without checking which job each one went to, the work-in-progress report and job profit numbers fall out of sync with what the PMs see.
+3. **Reminders to a GC can't be recalled.** Plenty of subs bill GCs through a portal and track the receivable in QuickBooks. A payment reminder sent to a GC's AP desk on a pay app that's held for retainage or pay-when-paid can't be taken back.
+
+| Task | How we'd use it |
+|---|---|
+| "Do we have cash for Friday's payroll?" | Use it. It only reads data |
+| Bank reconciliation | Use it, then have your bookkeeper check the first month against the statement |
+| Bank-feed categorization | Approve only after checking the job assignment on each line, not just the account |
+| Recurring vendor rules | Only for single-purpose vendors, like fuel cards or phone bills, not supply houses |
+| Invoice and payment reminders to GCs | Leave this to a person for now |
+
+## What should a sub set up before connecting it?
+
+1. **Set a closed-books date** through your last reviewed month. Then any AI change dated in that period needs a deliberate approval.
+2. **Keep the default approvals on.** Don't switch any action to run without asking.
+3. **Decide who connects it.** Intuit limits its in-product AI chat to admin users, and every Claude chat with the plugin can hold payroll and bank data.
+4. **Test it on a closed month.** Have it recategorize a month your bookkeeper already closed and compare job by job.
+5. **Move off the old connector.** The previous QuickBooks connector retires in early 2027, and Intuit warns that running both can cause conflicts.
+
+This is the second back-office AI this week that drafts and waits for a yes, after [Miter's payroll assistant](/posts/2026-12-10-miter-intelligence-payroll-ai-reads-union-rate-sheets-bulk-pay-rate-updates-mcp-claude-procore-construction-trade-sub-check-rates-before-approve). Same rule for both: the approval is yours.
+
+The takeaway for a sub's controller or office manager: use it this week for cash questions and reconciliations. Don't let it categorize or send anything until you've seen how it handles job assignment on a month you've already closed.
