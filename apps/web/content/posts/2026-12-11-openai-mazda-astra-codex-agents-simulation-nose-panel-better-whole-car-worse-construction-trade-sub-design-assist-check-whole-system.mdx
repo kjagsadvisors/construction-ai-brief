@@ -1,0 +1,61 @@
+---
+title: "OpenAI's agents improved one Mazda body panel in simulation and made the whole car's drag worse. A design-assist sub using AI to optimize ductwork or piping should check the whole system, not the one fitting"
+date: "2026-12-11"
+excerpt: "OpenAI and Mazda had AI agents reshape car parts and run their own crash and airflow simulations. One redesigned nose panel cut local airflow losses by 12.8% but raised total drag when engineers simulated the whole car. A trade sub doing design-assist work with AI tools should ask for the system-level check before anything goes in a submittal."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://openai.com/index/mazda-openai-automotive-design-astra/"
+  - "https://analyticsindiamag.com/ai-news/openais-codex-helps-in-aerodynamic-engineering-for-mazda"
+  - "https://aimagazine.com/news/openai-mazda-cgr-inside-the-physical-engineering-ai-race"
+faqs:
+  - q: "What did OpenAI and Mazda do with AI agents in car design?"
+    a: "OpenAI and Mazda had AI agents in OpenAI's Codex reshape car parts, set up the simulation models, run crash and airflow simulations, and pick the next change. Every result OpenAI published came from simulation, not physical testing."
+  - q: "Why did the AI-designed Mazda nose panel make total drag worse?"
+    a: "The agent optimized a local measure on the nose panel and improved it by 12.8% compared with the production part. A higher-fidelity simulation of the whole car showed the new shape disturbed airflow at the rear, adding more drag there than the nose saved. Mazda's engineers found that cause."
+  - q: "Can AI agents optimize HVAC duct or piping design for construction?"
+    a: "The same approach, where an agent changes a shape, runs a simulation and repeats, can in principle be pointed at duct fittings, pipe routing or other parts. The Mazda results show the risk: improving one component's number can make the whole system worse, so a licensed engineer still needs to check system-level performance before a design is submitted."
+  - q: "What is a surrogate model and why does it matter for AI design tools?"
+    a: "A surrogate model is a fast AI stand-in that predicts what a full simulation would show. OpenAI warns that agents may find designs that exploit the surrogate's errors instead of improving real performance, so a surrogate-picked design should be re-checked with a full simulation."
+---
+
+OpenAI and Mazda let AI agents redesign car parts and run their own engineering simulations, and one result shows the main trap. A nose panel the agent improved by 12.8% on a local airflow measure raised the whole car's drag once engineers ran a full-vehicle simulation. For a mechanical or electrical sub doing design-assist work, that's the rule to hold any AI-optimized design to: a better number on one fitting or one run means nothing until someone checks the whole system.
+
+## What did OpenAI and Mazda actually do?
+
+According to [OpenAI's write-up](https://openai.com/index/mazda-openai-automotive-design-astra/), AI agents working in Codex generated shapes in Siemens NX, built simulation meshes in HyperMesh, ran crash and airflow simulations, and decided what to change next. Mazda's design and simulation rules were written into Codex as reusable instructions, and OpenAI's engineers worked alongside Mazda's aerodynamics and crash-safety teams. [Analytics India Magazine](https://analyticsindiamag.com/ai-news/openais-codex-helps-in-aerodynamic-engineering-for-mazda) and [AI Magazine](https://aimagazine.com/news/openai-mazda-cgr-inside-the-physical-engineering-ai-race) covered the partnership this week.
+
+The reported results, all from simulation:
+
+| Task | What the agents did | Result |
+|---|---|---|
+| Crash can (bumper energy absorber) | Started from a plain rectangle, dozens of iterations under a peak-force limit | Nearly twice the energy absorbed, lighter, same peak force |
+| Nose panel ("face upper") | Tested dozens of shapes in about 24 hours | 12.8% lower local pressure loss, but higher total drag on the whole car |
+| Whole vehicle (2017 CX-5) | Four teams of four agents sharing findings on a message board | About 9.3% lower drag, checked with a longer simulation |
+| Fast AI stand-in model | 1,200+ trials in four hours | About 8% lower drag predicted, not simulated or tested |
+
+## Why does the nose panel matter to a trade sub?
+
+Because it's the same mistake a duct or pipe layout can make. The agent was told to improve a local measure, and it did. Air leaving the new nose then wrapped around the car and disturbed the flow at the rear, adding more drag than the front saved. Mazda's engineers worked that out, not the agent.
+
+The construction version is familiar to anyone who has sized a duct system. A smoother fitting or a shorter run looks better on its own, but the fan sees the whole system: the critical path, the balancing, the coil and the terminal units. A reroute that saves pressure drop on one branch can push the problem somewhere else. The same goes for a lighter hanger or support that moves load into the structure, or a VE substitution that wins on first cost and loses on energy.
+
+## Where could a sub use this kind of tool, and where not yet?
+
+Nothing here is a construction product, and OpenAI calls its results early. But the method, where an agent changes a shape, runs a simulation, reads the result and tries again, isn't specific to cars.
+
+- **Reasonable to try with an engineer in the loop:** comparing fitting or routing options in a model your engineer already trusts; producing several options for a design-assist meeting; writing scripts that set up and run repeat calculations.
+- **Not yet:** letting an agent's picked design go into a submittal without a stamped engineering review; trusting a predicted number from a fast stand-in model; judging a change on one component's metric.
+
+OpenAI says the same about its stand-in model: agents "may find designs that exploit the surrogate's errors rather than improve real aerodynamic performance." Anything an AI picks from a fast estimate needs a full calculation before anyone relies on it.
+
+We made a similar point about [Rockwell's offline agent that writes PLC code: the question is who signs it](/posts/2026-12-05-rockwell-offline-ai-agent-writes-plc-code-factorytalk-conductor-q1-2027-construction-trade-sub-controls-integrators-who-signs-the-code).
+
+## What should a design-assist sub ask before relying on AI-optimized work?
+
+1. **What was the agent told to improve?** If it was one fitting's loss or one member's weight, ask what happens to the whole system.
+2. **Was the result checked at system level and at full fidelity?** Mazda's nose gain only failed in the higher-fidelity, whole-car run.
+3. **Was any number a prediction from a fast stand-in model?** If so, rerun it in the full calculation.
+4. **Who reviewed it?** The constraints and the explanations in the Mazda work came from people. The engineer of record still signs.
+
+The takeaway for a mech or electrical sub: when an engineer or vendor brings you an AI-optimized layout, ask for the whole-system run before you price it or put it in a submittal. One better fitting is not a better system.
