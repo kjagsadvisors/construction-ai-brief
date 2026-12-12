@@ -1,0 +1,72 @@
+---
+title: "Nvidia found about 1 in 17 AI-written programs that passed their tests still had hidden faults. A sub using AI-built job-cost or pay-app scripts should test them on a job bigger than any they were tried on"
+date: "2026-12-12"
+excerpt: "Nvidia researchers checked AI-written GPU code that had already passed its tests and found 5.9% still had memory or threading faults, half of them only on inputs the tests never used. The lesson for a trade sub running homemade AI-written scripts on job cost, pay apps or payroll is to test past the biggest job, not just last month's."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://arxiv.org/abs/2612.06798v1"
+  - "https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/"
+faqs:
+  - q: "Can AI-written code pass its tests and still be broken?"
+    a: "Yes. In a December 2026 study, Nvidia researchers found that about 1 in 17 AI-written GPU programs that passed their tests still had memory or threading faults. Nearly half returned correct answers anyway, and about half of the faults showed up only on inputs the tests never used."
+  - q: "Does asking the AI to check its own code catch bugs?"
+    a: "Not reliably. In the Nvidia study, models reviewing their own code caught about a third of real bugs and raised about as many false alarms on clean code. A separate checker that searched for breaking inputs each round worked much better."
+  - q: "How should a construction company test a script or spreadsheet tool written by AI?"
+    a: "Test it on data larger and messier than anything it was built on: your biggest job, a full schedule of values, negative change orders, blank cells and year-end dates. Compare the results against numbers you already know are right before anyone relies on it for billing or payroll."
+  - q: "Does the choice of AI model affect how safe the code is?"
+    a: "In Nvidia's study it did. The researchers reported that GPT-6 Sol's odds of producing an unsafe kernel were about 21 times those of Claude Opus 5.5. That result is for GPU code and may not hold for other kinds of programs."
+---
+
+Nvidia researchers took AI-written code that had already passed its tests and checked it again with stricter tools. About 1 in 17 programs still had faults, and many of them gave the right answer anyway. For a trade sub where someone has used ChatGPT or Claude to write a script that rolls up job cost, builds a pay app or checks certified payroll, the takeaway is simple: a script that worked on last month's jobs hasn't been tested on next month's big one.
+
+## What did Nvidia find?
+
+The study, ["Correct but Unsafe"](https://arxiv.org/abs/2612.06798v1), posted December 4 and [covered by Help Net Security](https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/) on December 10, had eight AI models write CUDA kernels, the small programs that run math on Nvidia chips. The researchers then took the ones a benchmark had accepted and ran them under safety-checking tools.
+
+- **2,876 kernels passed the tests. 170 of them (5.9%) had a confirmed fault**: reading past the end of memory, reading memory that was never filled in, or two parts of the program writing the same data at once.
+- **76 of those 170 still returned the correct answer** on the input that triggered the fault, so checking the output wouldn't catch them.
+- **86 broke only on inputs the tests never used.**
+- A production optimization tool picked 12 kernels as its best. **Two had confirmed faults.**
+- One example: a Gemini 3.1 Pro kernel did a calculation that overflowed at 8,193 tokens, just past its largest test case. The full model crashed on all 18 prompts tested above that length.
+
+## Why does GPU code matter to a mechanical or electrical sub?
+
+It doesn't, directly. Nobody in your office is writing CUDA. But the failure pattern carries over to the scripts subs are building now with AI coding tools: a Python script that reads a QuickBooks export and codes costs to phases, an Excel macro that builds the AIA G703 continuation sheet from the SOV, a tool that checks foreman hours against prevailing wage rates.
+
+Those get tested the same way the kernels were: run it on a few recent jobs, eyeball the totals, ship it. The study shows why that's thin. The code was "correct" on every case anyone tried, and failed just past the edge of what was tried.
+
+In a sub's back office, the edge looks like:
+
+| Tested on | Breaks on |
+|---|---|
+| A 20-line SOV | The hospital job with 140 lines |
+| Positive change orders | A deductive change order (negative amount) |
+| 5% retainage | Retainage reduced to 2.5% at 50% complete |
+| Job numbers like 24015 | Job numbers like 24015-A |
+| Pay periods in one year | A pay period that spans December 31 |
+
+The worst case isn't a crash. It's a G703 that adds up, looks right and bills the wrong number.
+
+## What actually reduced the faults?
+
+The researchers tested several fixes. Some worked and some didn't:
+
+1. **Telling the model to be careful didn't help.** Adding a safety instruction, dropping the speed request and demanding correctness on all inputs had no detectable effect on their own. With all three combined, 2.5% of accepted kernels were still unsafe.
+2. **Self-review was weak.** Models checking their own code caught about a third of real bugs and flagged about as many clean kernels by mistake.
+3. **Describing the data exactly helped.** Giving the model the exact sizes and memory layouts cut faults on untested inputs from 2.7% to 1.1%.
+4. **A separate checker hunting for breaking inputs worked best.** In a ten-round loop, it cut one model's unsafe final kernels from 17 to 2 of 157.
+5. **Model choice mattered.** GPT-6 Sol's odds of producing an unsafe kernel were about 21 times Claude Opus 5.5's. That's one study of one kind of code, not a general ranking.
+
+## What should a sub do with its homemade AI tools?
+
+We covered the controls version of this in [Rockwell's offline AI agent that writes PLC code](/posts/2026-12-05-rockwell-offline-ai-agent-writes-plc-code-factorytalk-conductor-q1-2027-construction-trade-sub-controls-integrators-who-signs-the-code). The back-office version is cheaper to fix:
+
+- **List what's running.** Ask who has an AI-written script or macro touching billing, job cost or payroll.
+- **Describe your real data in the prompt.** Largest SOV, negative change orders, odd job numbers, blank cells. That's the "explicit sizes" fix from the study.
+- **Test past your biggest job.** Run it on the largest, messiest closed job you have and compare against numbers you know are right.
+- **Use a second check, not the same chat.** Have a different person, or a separate AI session told to find inputs that break it, try to break it.
+
+## The takeaway
+
+Before an AI-written script goes into billing or payroll, run it on a closed job bigger and messier than anything it was built on, and reconcile the result to the penny. Passing on last month's jobs only tells you it works on last month's jobs.
