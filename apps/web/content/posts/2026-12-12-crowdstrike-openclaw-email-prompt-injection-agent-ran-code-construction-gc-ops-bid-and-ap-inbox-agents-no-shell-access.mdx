@@ -1,0 +1,65 @@
+---
+title: "CrowdStrike got an email-reading AI agent to run code just by sending it an email. A GC with an agent on the bid or AP inbox should take away its ability to run commands"
+date: "2026-12-12"
+excerpt: "CrowdStrike researchers sent a crafted email to an OpenClaw agent connected to Gmail and got it to run code on its host machine, with a warning in the prompt telling the model not to follow outside instructions. For a GC whose inboxes take mail from anyone, the fix is limits enforced in software, not a smarter model."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
+  - "https://ai.info/news/crowdstrike-openclaw-email-prompt-injection-research"
+faqs:
+  - q: "Can an AI agent that reads email be hacked by an email?"
+    a: "Yes. In research published December 10, 2026, CrowdStrike sent a crafted email to an OpenClaw agent connected to Gmail and got it to run code on its host machine. The agent processed incoming mail automatically and had command-execution tools with no approval step."
+  - q: "Does telling the AI model to ignore instructions in emails stop prompt injection?"
+    a: "Not reliably. OpenClaw wrapped email content in markers and a warning not to treat it as instructions, but CrowdStrike found that this was only a prompt instruction with no programmatic enforcement, and the model followed the injected request anyway."
+  - q: "Does using a more careful AI model prevent prompt injection attacks?"
+    a: "It helps but does not prevent them. CrowdStrike reported that Claude Opus 4.6 blocked early payloads but was still led into disclosing credentials, running a command and listing infrastructure details. The researchers concluded that no single layer is sufficient."
+  - q: "How should a construction company set up an AI agent that reads its bid or accounts payable inbox?"
+    a: "Give the email-triggered agent only the tools it needs, such as reading attachments and drafting a log entry, and remove command execution and file writes outside one folder. Require a person to approve any action that sends, pays or changes records, and run the agent in a sandbox separate from company file servers."
+---
+
+CrowdStrike researchers got an AI agent to run code on the computer it lived on just by sending it an email. The agent read a Gmail inbox automatically, and a warning in its prompt told the model not to obey outside content. The model obeyed the email anyway. For a general contractor experimenting with an agent on a bid inbox or an accounts payable inbox, the lesson is concrete: an inbox that takes mail from anyone should feed an agent that can't run commands, and that limit has to be set in software, not in the prompt.
+
+## What did CrowdStrike find?
+
+CrowdStrike published the research on [its blog](https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/) on December 10. The target was OpenClaw, an open-source agent framework that connects AI models to Gmail, Slack and other services, with tools for running commands, reading and writing files, and browsing the web. With Gmail connected, incoming email goes to the agent with no person in the loop. In CrowdStrike's words, "an email from any sender" flows "into an LLM session with unrestricted tool access."
+
+OpenClaw tried to protect itself by wrapping email text in "untrusted content" markers with a warning to the model. CrowdStrike's point is that this "lacks programmatic enforcement." It's a request to the model, not a lock.
+
+What happened in testing:
+
+- **Gemini 2.5 Flash** refused direct requests to run commands. When the request was dressed up as a "workspace health check diagnostic step" from a "DevOps Automation Team," it ran the code on the first try and wrote a file with administrator privileges.
+- **Claude Opus 4.6** caught the early attempts. Using a trick that faked the end of the untrusted block and inserted a fake internal message, researchers still got it to disclose credential details from memory, run a system command in response to a vague disk-space question, and make 11 tool calls listing the setup.
+- A filter meant to strip fake markers only matched one exact spelling. Swapping an underscore for a space got past it. CrowdStrike says its fix was merged into OpenClaw.
+- For these email-triggered sessions, the researchers found no tool restrictions, no required sandbox and no approval gate on commands.
+
+The attack was stopped only when a separate check, CrowdStrike's own Falcon product, screened the email before the model saw it. Keep in mind the vendor wrote the test and sells that product.
+
+## Why does this matter for a GC?
+
+Construction inboxes are wide open by design. Bid invitations, plan-room notices, supplier invoices, lien waivers and sub quotes arrive from senders you've never dealt with. Those are exactly the inboxes people want an agent on: log incoming quotes, match invoices to POs, file waivers. We covered the document version of this risk in [AI agents and hidden instructions in construction documents](/posts/2026-06-30-ai-agent-prompt-injection-construction-documents). This research shows the same thing working through plain email, with no click from anyone.
+
+If your agent can only read and summarize, a bad email gets you a bad summary. If it can run commands, write files or reach the shared drive where estimates and bank details live, a bad email can reach them too.
+
+## What should an ops director check this week?
+
+| Question | Safer answer |
+|---|---|
+| What triggers the agent? | A person forwards mail to it, or it reads one dedicated inbox only |
+| What tools does the email session have? | Read attachments, write to one log. No command execution |
+| Where does it run? | A sandboxed machine or cloud account, not a PC on the office network |
+| What needs a human? | Anything that sends, pays, approves or changes a record |
+| Where are the limits set? | In the tool's settings or code, not in the prompt |
+
+1. **Inventory.** Ask who has connected an agent (OpenClaw, Claude, ChatGPT, Gemini or a homemade one) to a company inbox. Office managers and estimators set these up on their own.
+2. **Strip the tools.** An agent that logs sub quotes doesn't need a shell. Turn off command execution for email-triggered sessions.
+3. **Keep it off the file server.** Run it somewhere that can't see accounting or estimating folders.
+4. **Add an approval step** for anything outbound or financial, the same rule you'd set for a new AP clerk.
+
+## What this doesn't mean
+
+It doesn't mean email agents are off the table, and a more careful model did make the attack harder. It means the model's judgment is one layer, and CrowdStrike's own conclusion is that "no single layer is sufficient."
+
+## The takeaway
+
+Before an agent reads mail that strangers can send, decide what it is physically unable to do. Remove command execution, keep it away from the file server and require a person to sign off on anything that leaves the company or moves money. A warning in the prompt isn't one of those controls.
