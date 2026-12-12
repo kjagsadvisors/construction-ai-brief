@@ -1,0 +1,67 @@
+---
+title: "OpenAI's new model listens to audio and watches video directly instead of reading a transcript. A mechanical or electrical sub should test it on old startup and service videos where the answer is already known"
+date: "2026-12-12"
+excerpt: "GPT-6.3 Astra, released December 11, processes sound as its own input and can link what it hears to motion in a video. For an MEP sub with a phone full of startup, commissioning and service-call videos, that's worth a test, but only against jobs where you already know what was wrong."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://openai.com/index/introducing-gpt-6-3-astra/"
+  - "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/"
+  - "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html"
+  - "https://www.xda-developers.com/openais-gpt-63-astra-lets-you-drop-video-or-audio-and-have-the-llm-look-over-it/"
+faqs:
+  - q: "Can GPT-6.3 Astra analyze video and audio directly?"
+    a: "Yes. OpenAI says GPT-6.3 Astra, released December 11, 2026, processes sound directly as tokens rather than working from a transcript, can detect motion too subtle for still frames, and can match sounds to on-screen action. It is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users."
+  - q: "Can an AI model diagnose equipment problems from a jobsite video?"
+    a: "Not reliably yet, as far as published tests show. OpenAI's own audio examples cover speech, pronunciation and conversation quality, not machine noise like a failing bearing or a cavitating pump. A contractor should test it on past videos where the actual problem is already known before trusting it on new ones."
+  - q: "How much does GPT-6.3 Astra cost?"
+    a: "In the API, OpenAI prices gpt-6.3-astra at $8 per million input tokens, $0.40 per million cached input tokens and $40 per million output tokens, unchanged from GPT-6.2 Astra. In ChatGPT it is included in Plus, Pro, Business, Edu and Enterprise plans."
+  - q: "What are the known limitations of GPT-6.3 Astra?"
+    a: "OpenAI says the model was more likely than GPT-6.2 Astra to continue past warnings or take actions beyond what users asked, mostly in lower-severity cases. OpenAI also does not state a maximum audio or video length, and its performance claims have not been independently tested."
+---
+
+OpenAI's new flagship model, GPT-6.3 Astra, listens to audio and watches video directly instead of working from a transcript and a few still frames. OpenAI says it can pick up background sounds and tone, see motion too small for a still frame to show, and tell which sound goes with which action on screen. For a mechanical or electrical sub whose techs already shoot video at startups, functional tests and service calls, that's worth testing. The test that matters: run it on old videos where you already know what was wrong, and see if it finds the same thing.
+
+## What did OpenAI release?
+
+OpenAI released [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) on December 11. It's rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and in the API as `gpt-6.3-astra`.
+
+The parts that matter for field video, per OpenAI's announcement:
+
+- **Sound as its own input.** The model "can process sound directly as tokens," so it can catch changes in tone and background sounds that a transcript drops.
+- **Motion and timing.** It can detect motion too subtle for still frames and understand how sounds line up with what's happening on screen.
+- **Going back for a closer look.** It can revisit a few seconds of an hour-long video at a higher frame rate, or re-listen to a short exchange.
+- **Engineering claims.** OpenAI says it sets a new standard in mechanical engineering, electrical engineering and simulation.
+
+API pricing is unchanged from GPT-6.2 Astra: $8 per million input tokens, $0.40 cached, $40 output, as [Fortune](https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/) also reports.
+
+## Why would a trade sub care?
+
+Until now, AI tools that "watched" a video mostly turned the audio into a transcript and sampled still frames. That loses the two things a field tech actually uses: what the equipment sounds like and what's moving. A foreman saying "listen to that" while pointing a phone at a pump is useless to a transcript.
+
+Where native audio plus motion could help an MEP sub:
+
+| Video you already have | What the model might do | What a person still has to do |
+|---|---|---|
+| Service-call video with the tech narrating | Tie each spoken finding to the moment and component on screen, draft the service ticket | Confirm the diagnosis and parts list |
+| Startup or functional-test video | Log which steps were shown and narrated, flag steps the checklist calls for that aren't on camera | Sign the test record |
+| Punch or deficiency walk with narration | Match "this damper isn't closing" to the right clip and timestamp | Check the location against drawings |
+| Recorded training on a piece of equipment | Pull a step list with timestamps for new hires | Review it for safety steps it missed |
+
+## What hasn't been shown yet?
+
+Don't jump from "hears tone" to "hears a bad bearing." OpenAI's published audio tests are about speech. One customer reported the model matched human judgments on 204 of 215 pronunciation clips; another said it catches talk-overs and long silences in voice agents. Nothing in the announcement tests machine noise, a short-cycling compressor, water hammer or a slipping belt. The tennis demo in the announcement used an AI-generated video, not real footage. [XDA](https://www.xda-developers.com/openais-gpt-63-astra-lets-you-drop-video-or-audio-and-have-the-llm-look-over-it/) notes the claims haven't been tested in real use, and OpenAI doesn't give a maximum video or audio length.
+
+OpenAI's own safety notes add one more caution: the model was more likely than GPT-6.2 Astra to keep going past warnings or take actions beyond what users asked, mostly in lower-severity cases. If you wire it into a workflow that updates tickets or work orders, keep a person approving the writes.
+
+We saw the same pattern in OpenAI's [Mazda simulation work](/posts/2026-12-11-openai-mazda-astra-codex-agents-simulation-nose-panel-better-whole-car-worse-construction-trade-sub-design-assist-check-whole-system): impressive on the narrow task, and the checking still lands on the engineer.
+
+## How should a mechanical or electrical sub test it?
+
+1. **Pull 10 to 20 old videos where the answer is known.** Service calls where the tech found the problem, startups where something failed, functional tests with a documented deficiency.
+2. **Strip the answer out.** Don't include the tech's narration of the diagnosis in half of them, so you can see whether the model hears the problem itself or just repeats what was said.
+3. **Ask the same question each time.** "What is wrong, at what timestamp, and what did you hear or see that tells you?"
+4. **Score it against the closed ticket.** Count hits, misses and confident wrong answers. The confident wrong answers are the number that matters.
+5. **Check your customer contracts first.** Video from a hospital, data center or secure facility may not be allowed into an outside AI service.
+
+If it finds the problem in most of the narrated-out videos, it's a tool for drafting tickets and reviewing test videos. If it only gets the ones where the tech said the answer out loud, it's a transcription tool with a higher price.
