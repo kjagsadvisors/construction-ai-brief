@@ -1,0 +1,67 @@
+---
+title: "More than 3,000 Microsoft web servers were broken into this week, many by AI attack agents. A GC running its own Exchange, SharePoint or job portal should patch twice and change the server keys"
+date: "2026-12-13"
+excerpt: "A Microsoft web server flaw found with an OpenAI model was exploited this week, and Microsoft saw an AI attack framework hunting for server keys after breaking in. Huntress counts more than 3,300 compromised servers. If your company runs its own Exchange, SharePoint or older web portal, patching alone may not be enough."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+  - "https://thenextweb.com/news/microsoft-net-flaw-exploited-exchange-zero-day-patch-tuesday"
+  - "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/"
+faqs:
+  - q: "What is the NemesIIS vulnerability?"
+    a: "NemesIIS is CVE-2026-142748, a flaw rated 9.8 out of 10 that affects IIS web servers running classic ASP.NET applications on .NET Framework. It also reaches Exchange Server and SharePoint Server. Microsoft fixed it in a .NET Framework update on December 8, 2026, and it was widely exploited that week."
+  - q: "How is AI involved in the NemesIIS attacks?"
+    a: "The flaw was found by a researcher using OpenAI's Daybreak models, according to Microsoft's credit. After disclosure, Microsoft saw ARTEX, an AI agent framework built for attacks, used in many of the break-ins to search servers for machine keys, passwords and cloud credentials."
+  - q: "Is installing the Microsoft patch enough to fix NemesIIS?"
+    a: "Not if the server was already broken into. The .NET update doesn't change ASP.NET machine keys, and Microsoft says patching alone doesn't remove access gained with stolen keys. Servers that were exposed and unpatched should be checked for compromise, and their keys and stored passwords replaced."
+  - q: "Does NemesIIS affect Exchange Online or Microsoft 365?"
+    a: "The reporting describes NemesIIS as affecting servers you run yourself: IIS, Exchange Server and SharePoint Server. It doesn't affect ASP.NET Core or .NET 5 and later. A separate Exchange Server zero-day disclosed the same week also does not affect Exchange Online."
+  - q: "Which construction company systems could be affected by the IIS flaws?"
+    a: "Any internet-facing Windows server your company runs itself on IIS with classic ASP.NET, such as on-premises Exchange webmail, SharePoint, or older in-house timecard, plan-room or vendor portals. Ask whoever maintains each system whether it runs on .NET Framework or ASP.NET Core."
+---
+
+More than 3,000 Microsoft web servers were broken into this week through a flaw that was itself found with an AI model, and Microsoft saw an AI attack framework at work in many of the break-ins. If your company runs its own Exchange webmail, SharePoint, or an older web portal that field staff or vendors log into from outside the office, someone needs to confirm two patches went on and, on any server that sat exposed, change the keys and stored passwords. Patching alone doesn't remove an attacker who already got in.
+
+## What happened?
+
+The flaw is called NemesIIS (CVE-2026-142748). It affects IIS, the web server built into Windows Server, when it runs classic ASP.NET applications. Microsoft shipped a .NET Framework fix on Tuesday, December 8. A researcher found the bug using OpenAI's Daybreak models, according to Microsoft's credit, and Trend Micro's Zero Day Initiative said it also reaches Exchange Server and SharePoint Server ([TNW](https://thenextweb.com/news/microsoft-net-flaw-exploited-exchange-zero-day-patch-tuesday)).
+
+Then the attacks started. Microsoft directly observed ARTEX, which it calls an "agentic offensive framework," in many of them. On one server, the AI agents ran their first command about a second after getting in and kept searching for 21 minutes. They looked for ASP.NET machine keys, queried databases for account and password data, and hunted for tokens and connection strings ([The Hacker News](https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html)).
+
+| Item | What's been reported |
+|---|---|
+| Compromised servers | 3,374 across about 3,051 organizations as of late Friday UTC, per Huntress (The Hacker News) |
+| Pace | Down from about 145 servers an hour at the Wednesday peak to about 3 an hour by Friday (The Hacker News) |
+| Re-hit time | Unpatched servers put back online were hit again within 5 to 15 minutes (The Hacker News) |
+| Second IIS flaw | CVE-2026-105519, fixed by a separate emergency Windows update on Thursday, December 10 ([CyberScoop](https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/)) |
+| Separate Exchange bug | CVE-2026-145693 in Exchange Server Subscription Edition. Only a workaround so far, and Exchange Online isn't affected (TNW) |
+
+## Why does this matter for a GC?
+
+Most cloud software your company uses isn't affected. The exposure is the servers you or your IT provider run yourselves. At a lot of mid-size contractors that still includes:
+
+1. **On-premises Exchange**, with Outlook on the web open so PMs and supers can get email from the trailer.
+2. **SharePoint Server** holding project files.
+3. **Older in-house web apps** built years ago on classic ASP.NET: a timecard page, a plan room, a sub or vendor portal, a web front end to the job-cost system.
+
+That third group is the one nobody remembers. It was built by a consultant in 2014, it works, and nobody has touched the server since. NemesIIS doesn't affect ASP.NET Core or .NET 5 and later (The Hacker News), so the question for each app is which one it runs on.
+
+The keys are why this matters past the patch. An attacker who copies a server's machine keys can forge requests and run code again without using NemesIIS at all. The .NET update doesn't change the keys. Microsoft's guidance: "Replace machine keys if compromise is suspected; patching alone does not remove attacker access gained with stolen keys" (The Hacker News).
+
+## What should you ask IT this week?
+
+- **List every server you run that can be reached from the internet.** Include the jobsite and trailer remote-access setups.
+- **Confirm both updates are on and the server rebooted:** Tuesday's .NET Framework update and Thursday's emergency Windows update. One doesn't cover the other.
+- **For anything that was exposed and unpatched this week, assume it was hit.** Huntress advises checking for hidden local admin accounts, remote access that's suddenly turned on, and unfamiliar scheduled tasks (The Hacker News).
+- **Replace the machine keys and stored passwords** on those servers, including database logins and connection strings in config files.
+- **Take Windows Server 2012 and 2012 R2 sites off the internet.** They have no listed update. Huntress advises removing them from the internet (The Hacker News).
+- **Get it in writing** from your managed service provider: which servers, which updates, what date, and whether keys were changed.
+
+## What this doesn't tell you
+
+Nobody has published which industries were hit, and we found no report naming construction companies. The second IIS flaw needs specific settings, and Censys said it looks less dangerous than NemesIIS ([CyberScoop](https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/)). The reporting also doesn't show whether the agents' searches succeeded.
+
+What it does show is speed. AI helped find the bug, and AI agents were searching servers within seconds of getting in. A two-week patch cycle doesn't hold up against that. We made a similar point about [homemade AI servers left on the internet](/posts/2026-12-05-aws-madpot-ai-software-exploit-attempts-up-800-percent-87-seconds-construction-trade-sub-homemade-ai-servers-mcp-off-the-internet).
+
+**The takeaway:** by Monday, get a written list of every server your company runs that faces the internet, with the date each one got both December updates. Any server that was exposed and unpatched gets new keys and passwords, not just the patch.
