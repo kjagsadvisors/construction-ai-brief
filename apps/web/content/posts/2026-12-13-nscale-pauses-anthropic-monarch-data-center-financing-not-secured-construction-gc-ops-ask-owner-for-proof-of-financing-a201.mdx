@@ -1,0 +1,70 @@
+---
+title: "An AI data center for Anthropic stopped because the developer hadn't closed its financing. A GC on an AI job can ask the owner for proof the money is there"
+date: "2026-12-13"
+excerpt: "Nscale began winding down construction at its Monarch campus, which is meant to supply computing to Anthropic, because full financing was not secured. Under AIA A201-2017, a GC can ask in writing for reasonable evidence that the owner has made financial arrangements, and on a job financed this way, the time to ask is before the next big release."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.constructiondive.com/news/anthropic-data-center-provider-nscale-pauses-west-virginia-project/877153/"
+  - "https://finance.yahoo.com/technology/ai/articles/nscale-pauses-anthropic-data-center-160000050.html"
+  - "https://interestingengineering.com/innovation/anthropic-data-center-construction-paused"
+  - "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html"
+  - "https://www.constructiondive.com/news/the-dotted-line-how-contractors-ensure-the-project-owner-can-pay/563260/"
+  - "https://www.natlawreview.com/article/ownercontractor-relationship-revisions-to-a201-general-conditions-document-revisions"
+faqs:
+  - q: "Why did Nscale pause construction of its data center for Anthropic?"
+    a: "Nscale said full financing for its Monarch Compute Campus was not yet secured and that market conditions were stretching out the process. It began a staged ramp-down on December 9, 2026, kept critical crews on site for safety and compliance, and said it expects to close financing and resume work in the first quarter of 2027."
+  - q: "Can a general contractor ask an owner to prove it has financing for a project?"
+    a: "Under AIA A201-2017, yes. Before work starts the contractor can ask in writing for reasonable evidence that the owner has made financial arrangements, and does not have to start until it gets it. After work starts, it can ask if the owner misses a payment, a change materially changes the contract sum, or it states a reasonable concern in writing about the owner's ability to pay. Other contract forms differ, so check yours."
+  - q: "What counts as reasonable evidence of owner financing?"
+    a: "The AIA does not define it. Construction lawyers point to things that can be verified, such as a lender's commitment letter, bank or financial statements, or a bond commitment. Writing the required evidence into the contract avoids an argument later."
+  - q: "Can a subcontractor demand proof of the owner's financing?"
+    a: "Usually not directly under A201, because the sub has no contract with the owner. The sub depends on the GC making the request, or on a surety asking. A sub working under a pay-when-paid clause has the most reason to ask the GC to make the request."
+---
+
+Nscale, the company building a giant AI data center campus to supply computing to Anthropic, has started winding down construction because it hasn't closed its financing. If you're a GC on an AI data center job where the owner is a developer still raising money, AIA A201-2017 gives you a way to ask for proof that the money is in place. Use it before you release the next large equipment order.
+
+## What happened at Monarch?
+
+Nscale began a staged ramp-down at its Monarch Compute Campus on December 9. In a social media post, the company said "full financing for Monarch is not yet secured" and that market conditions were slowing the process, according to [Construction Dive](https://www.constructiondive.com/news/anthropic-data-center-provider-nscale-pauses-west-virginia-project/877153/). It said there would be no immediate sitewide stop, critical crews would stay for safety and compliance, and it expects to close financing and restart in the first quarter of 2027.
+
+| Item | What's been reported |
+|---|---|
+| Site | About 2,250 acres; Phase 1 planned for about 1.38 GW of compute ([Construction Dive](https://www.constructiondive.com/news/anthropic-data-center-provider-nscale-pauses-west-virginia-project/877153/)) |
+| Anthropic deal | About $44.6 billion for computing capacity, per an SEC filing. If Nscale misses a delivery date by a set period, Anthropic can cancel that tranche without liability (Construction Dive) |
+| Planned spend | About $10 billion to $10.5 billion on power infrastructure and the first building ([Interesting Engineering](https://interestingengineering.com/innovation/anthropic-data-center-construction-paused)) |
+| Money trouble | Bloomberg reported delays in a credit backstop from Nvidia, a postponed IPO, a hiring freeze and slow payment of invoices ([Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/nscale-pauses-anthropic-data-center-160000050.html)) |
+| Next step | Talks with several parties, including Nvidia ([CNBC](https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html)) |
+
+Construction Dive named Ames Construction and Kiewit among the companies at a June job fair for the site.
+
+## Why does this matter beyond one job?
+
+Look at how the money works. The developer signs a deal to sell computing to an AI lab, then borrows against that deal to pay for the building and the chips. If the loan doesn't close, the job stops, even with a signed customer. And the customer can drop pieces of the deal if delivery runs late, so a pause can make the next round of financing harder to get. Plenty of AI data center owners are set up this way. On jobs like these, the owner's financing is as much a schedule risk as switchgear lead times.
+
+We've covered what to do once work stops: [suspension clauses and standby costs](/posts/2026-11-30-google-ai-data-centers-halted-belgium-permit-virginia-court-300-workers-construction-trade-sub-suspension-clause-standby-costs) and [lien deadlines and days-to-pay](/posts/2026-12-06-openai-revenue-stalls-50-billion-ai-stocks-fall-neoclouds-construction-trade-sub-data-center-jobs-payment-protections-lien-deadlines). This piece is about asking earlier.
+
+## What does A201 let a GC ask for?
+
+Under A201-2017, as summarized by [Construction Dive](https://www.constructiondive.com/news/the-dotted-line-how-contractors-ensure-the-project-owner-can-pay/563260/) and the [National Law Review](https://www.natlawreview.com/article/ownercontractor-relationship-revisions-to-a201-general-conditions-document-revisions):
+
+- **Before work starts:** you can ask in writing for reasonable evidence that the owner has made financial arrangements. You don't have to start until you get it, and the contract time is extended.
+- **After work starts:** you can ask if the owner misses a payment, if a change materially changes the contract sum, or if you put a reasonable concern about the owner's ability to pay in writing.
+- **If the owner doesn't answer within 14 days:** you can stop the affected work and recover costs such as demobilization and remobilization.
+- **Once the owner provides evidence:** it can't materially change those arrangements without telling you.
+
+What counts as "reasonable evidence" isn't defined. Attorney Joshua Atlas told Construction Dive the test is whether it "can be verified": a lender's commitment letter, bank or financial statements, or a bond commitment.
+
+## What should a GC on an AI data center job do now?
+
+1. **Check your general conditions.** Confirm the A201 financing paragraph is there and hasn't been struck. Many owner-drafted contracts delete or narrow it.
+2. **Put your concern in writing.** A public financing delay at a comparable owner, or a slow pay app on your own job, is a specific reason. A written concern is what lets you ask after work has started.
+3. **Ask for something you can verify.** That means a commitment letter with conditions and expiration dates, not a press release about a customer contract.
+4. **Time it to your exposure.** Ask before you release long-lead equipment or sign big sub buyouts, not after.
+5. **Tell your subs.** Subs generally can't make this request themselves. A sub on pay-when-paid terms is relying on you to ask.
+
+## What this doesn't tell you
+
+The A201 right is only as good as your contract and your nerve. An owner can provide a commitment letter whose conditions still fall through. Asking a valued client can feel awkward. The lawyers quoted suggest treating it as a routine contract step, not an accusation. And none of this says AI data center demand is going away. Nscale says it intends to restart.
+
+**The takeaway:** before your next large release on an AI data center job, send a written request for the owner's financing evidence. Name the lender, ask for the commitment terms, and calendar the 14-day clock.
