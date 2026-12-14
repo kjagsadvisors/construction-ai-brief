@@ -1,0 +1,64 @@
+---
+title: "A new White House cyber memo gives federal agencies 30 days to list every internet-facing control system. A controls or mechanical sub with remote access into federal buildings should have its own list ready first"
+date: "2026-12-14"
+excerpt: "NSPM-19, signed December 11 in response to attacks driven by AI, tells federal civilian agencies to inventory internet-facing IT and OT systems in 30 days, cut internet exposure that isn't operationally necessary, and replace end-of-life systems within 12 months. Subs who installed or service building controls on federal sites will get the questions."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19"
+  - "https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/"
+  - "https://www.spokesman.com/stories/2026/dec/11/trump-signs-memo-to-boost-use-of-ai-to-protect-fed/"
+  - "https://www.anews.com.tr/world/2026/12/12/trump-signs-memorandum-to-strengthen-us-cybersecurity-against-ai-threats"
+faqs:
+  - q: "What is NSPM-19?"
+    a: "NSPM-19 is a National Security Presidential Memorandum titled \"Strengthening American Cybersecurity in the Era of Super Intelligence,\" signed December 11, 2026. It directs federal civilian agencies to inventory internet-facing IT and OT systems, assess their risk, remove unnecessary internet exposure, and replace outdated systems, and it calls for more use of AI in cyber defense."
+  - q: "What are the deadlines in the AI cyber memo?"
+    a: "Agencies have 30 days from December 11, 2026 to build an inventory of internet-facing IT and OT systems, 90 days to complete a risk assessment of each, and no more than 12 months to remove or replace outdated or end-of-life systems. A plan for replacing or securing IT and OT systems through Zero Trust architecture is also due within 90 days."
+  - q: "Does NSPM-19 apply to building automation systems on federal buildings?"
+    a: "The memo doesn't name building systems. It covers internet-facing operational technology (OT) at federal civilian agencies, and building automation, lighting controls and metering are the kind of equipment usually called OT. Contractors who installed or service those systems should expect agencies to ask about them."
+  - q: "Does the memo put new requirements on contractors?"
+    a: "Not directly. The reporting and the memo text we reviewed don't set contractor requirements. The effect on contractors comes through agencies acting on their own systems and through a plan to condition certain federal funding programs on minimum, risk-based cybersecurity practices."
+  - q: "Will federal grants require cybersecurity practices?"
+    a: "The memo directs officials to condition funding from federal preparedness, resilience, cybersecurity and critical infrastructure programs on the adoption of minimum, risk-based cybersecurity practices. A National Security Council-led process will work out the details, and no specific requirements have been published yet."
+---
+
+The White House signed a cyber memo on December 11 that gives federal civilian agencies 30 days to list every internet-facing IT and operational technology (OT) system they run, and then to cut any internet exposure that isn't operationally necessary. Building automation, lighting controls and metering are the kind of equipment people mean by OT, and on a lot of federal buildings the remote connections into them were set up by the controls or mechanical sub that installed or services them. If that's you, the agency's questions are coming. Have your own list ready before they ask.
+
+## What does the memo actually say?
+
+The memo is NSPM-19, "Strengthening American Cybersecurity in the Era of Super Intelligence." It's framed as a response to attacks driven by advanced AI, and it tells agencies to use AI tools to find weaknesses in their own systems ([White House](https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19); [Spokesman-Review/Bloomberg](https://www.spokesman.com/stories/2026/dec/11/trump-signs-memo-to-boost-use-of-ai-to-protect-fed/)).
+
+| Deadline (from Dec. 11) | What agencies must do |
+|---|---|
+| 30 days | Build a "dynamically maintained inventory" of internet-facing IT and OT systems |
+| 90 days | Complete a risk assessment of each, set remediation timelines, and "remove any internet exposure that is not operationally necessary" |
+| 90 days | A plan, led with CISA, for "replacing or securing through a Zero Trust architecture IT and OT systems" that can't be fixed by patching |
+| 12 months | Remove or replace outdated or end-of-life systems "as rapidly as practicable" |
+
+Sources: [White House](https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19), [Federal News Network](https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/), [Anews](https://www.anews.com.tr/world/2026/12/12/trump-signs-memorandum-to-strengthen-us-cybersecurity-against-ai-threats).
+
+It also directs officials to "condition funding" from federal preparedness, resilience, cybersecurity and critical infrastructure programs on "minimum, risk-based cybersecurity practices" (White House). Bloomberg's reporting says a National Security Council process will work that out, so there are no specific rules yet.
+
+## Why does this land on a controls or mechanical sub?
+
+The memo doesn't mention building systems, and it puts no direct requirements on contractors ([Federal News Network](https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/)). But an agency can't inventory what it doesn't know about. The front-end server for the building automation system, the vendor's remote-support connection, the cellular modem on a chiller plant panel, the cloud login for the metering dashboard: the facility manager often learns about these from the sub's closeout docs, or from the sub's service tech.
+
+So the work of the 30-day inventory will partly fall on whoever set those connections up. Expect three kinds of requests:
+
+1. **"What's connected, and how?"** Every device or server on a federal site that can be reached from outside, with the access method and who holds the login.
+2. **"Is that connection necessary?"** If remote access is only there for your service convenience, the 90-day review may turn it off. Your service contract may assume it's on.
+3. **"Is that controller end-of-life?"** The 12-month replacement push could produce controls upgrade scopes. The memo doesn't say how any of this gets paid for, and one critic quoted by Federal News Network noted it identifies no funding for legacy upgrades.
+
+## What should a sub with federal service work do this week?
+
+- **Build the list yourself.** For every federal building where you installed or maintain controls, write down each internet-facing device or server, its firmware or software version, the remote-access method, and who has credentials.
+- **Kill shared and default logins** on anything you're responsible for. That's the first thing a risk assessment will flag.
+- **Flag end-of-life gear** in writing to the facility contact. If it gets replaced within 12 months, you want to be the one who told them.
+- **Read your service agreement.** If remote access gets shut off, response times and pricing based on remote diagnosis may no longer hold. Raise it before the change, not after.
+- **On grant-funded public work** like water and wastewater SCADA, watch for cyber conditions showing up in grant terms. Nothing is published yet.
+
+## What this doesn't tell you
+
+The memo is a direction to agencies, not a rule for contractors, and how fast each agency acts will vary. It doesn't define "operationally necessary," and it doesn't fund the replacements. We also don't know yet what the grant conditions will look like. We covered the attack speed behind memos like this in our piece on [AI agents breaking into Microsoft web servers](/posts/2026-12-13-nemesiis-iis-dotnet-flaw-ai-agents-artex-3374-servers-machine-keys-construction-gc-ops-in-house-exchange-sharepoint-portals-patch-and-rotate), and the controls side in [Rockwell's offline PLC-coding agent](/posts/2026-12-05-rockwell-offline-ai-agent-writes-plc-code-factorytalk-conductor-q1-2027-construction-trade-sub-controls-integrators-who-signs-the-code).
+
+**The takeaway:** the agencies' 30-day clock runs to about January 10. A controls or mechanical sub with federal service work should send each facility contact a one-page list of every remote connection it set up, before the agency has to come looking for it.
