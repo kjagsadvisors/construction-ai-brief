@@ -1,0 +1,62 @@
+---
+title: "Almost every company running AI agents had one go wrong last year, and only 6% can reliably catch and undo it. A GC putting agents on invoices or pay apps should be able to answer three questions first"
+date: "2026-12-15"
+excerpt: "An EY survey of 1,754 senior leaders found 99% of organizations using AI agents had at least one issue or near miss needing human intervention, 41% let agents make or approve material decisions, and only 6% can monitor, detect and recover across most of their agents. For a contractor letting an agent touch AP, pay apps or vendor records, the gap to close is the ability to see, stop and reverse what the agent did."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/"
+  - "https://dataconomy.com/2026/12/11/ey-survey-finds-99-of-companies-report-ai-agent-issues/"
+faqs:
+  - q: "What did the EY survey on AI agents find?"
+    a: "EY and Oxford Economics surveyed 1,754 senior leaders at organizations with at least $250 million in revenue or budget. Among organizations using AI agents, 99% reported at least one issue or near miss in the past year that needed human intervention, 41% let agents make or approve material business decisions, and 6% have what EY calls an agentic chain of control across most or all agents."
+  - q: "What is an agentic chain of control?"
+    a: "It's EY's term for being able to monitor AI agents, detect when one is behaving outside its bounds, and recover from incorrect actions, across most or all of the agents an organization runs. Only 6% of surveyed organizations reported having it."
+  - q: "Is it safe to let an AI agent approve subcontractor invoices or pay applications?"
+    a: "Not without controls. The EY survey found nearly every organization using agents had at least one issue needing human intervention. A contractor should be able to see every action the agent took, catch actions outside policy, and reverse them before letting an agent approve anything that moves money."
+  - q: "Does the 99% figure mean AI agents fail most of the time?"
+    a: "No. The 99% counts organizations that had at least one issue or near miss in a year, including errors caught before they had any effect, and the survey did not measure severity. It says problems are near-universal, not that most agent actions are wrong."
+---
+
+If your company is putting an AI agent anywhere near accounts payable, pay applications or vendor records, plan on it doing something wrong. A new EY survey found 99% of organizations using AI agents had at least one issue or near miss in the past year that needed a human to step in, and only 6% can reliably monitor, catch and undo agent mistakes across most of their agents. The fix isn't to avoid agents. It's to be able to see, stop and reverse what they do before you let them approve anything.
+
+## What did EY actually find?
+
+EY and Oxford Economics surveyed 1,754 senior leaders, nearly all C-suite, at organizations with at least $250 million in revenue or budget, according to [Fortune](https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/). The survey only covered organizations already running agents.
+
+| Finding | Share |
+|---|---|
+| Had at least one agent issue or near miss needing intervention in the past 12 months | 99% |
+| Had an issue with possible consequences such as data exposure, privacy breaches or IP risk | 53% |
+| Let agents make or approve material business decisions | 41% |
+| Have an "agentic chain of control" (monitor, detect, recover) across most or all agents | 6% |
+| Reported time or cost savings, among those with that control | 64% |
+| Reported time or cost savings, among those without it | 39% |
+
+Two caveats, both from EY's own framing as reported by [Dataconomy](https://dataconomy.com/2026/12/11/ey-survey-finds-99-of-companies-report-ai-agent-issues/). The 99% includes errors caught before they had any effect, and severity wasn't measured. And the savings gap is a correlation, not proof that controls cause savings.
+
+## Why does this matter on a construction job?
+
+The failure modes Fortune's sources describe map directly onto contractor back-office work:
+
+- **Slow drift.** One source described an agent that kept approving refunds that didn't quite meet policy until someone noticed. The construction version: an agent clearing sub invoices with a missing conditional lien waiver, or releasing retainage a draw early, a little at a time.
+- **Wrong answers from missing context.** An agent that doesn't have the latest change order log will match an invoice against an outdated SOV and call it clean.
+- **Being tricked into leaking data.** Agents can be steered into calling the wrong service or running the wrong program. We covered how [an email alone got an inbox agent to run code](/posts/2026-12-12-crowdstrike-openclaw-email-prompt-injection-agent-ran-code-construction-gc-ops-bid-and-ap-inbox-agents-no-shell-access). Bid and AP inboxes take email from anyone.
+
+EY's Raj Sharma made the point that should land hardest with a controller: most companies can count the people with access to their financial systems, but few can say how many agents have it.
+
+## What should a GC answer before an agent approves anything?
+
+Use EY's three parts of a chain of control as a checklist for each agent:
+
+1. **Can we see everything it did?** Every invoice it coded, every vendor record it changed, every email it sent, in a log someone other than the vendor can read. If the answer is "the vendor's dashboard shows a summary," that's not enough.
+2. **Will we know when it goes outside the lines?** Write the rules down: dollar limits, required documents (lien waivers, insurance certificates, certified payroll on public jobs), which cost codes it can touch. Then have something, or someone, check a sample against those rules every week.
+3. **Can we undo it?** Know how to reverse a payment approval, a vendor bank-detail change or a coded batch in your ERP, and who is allowed to do it. Test that once before go-live, not during a cash crunch.
+
+If you can't answer all three, keep the agent in draft mode: it prepares, a person approves.
+
+## What this doesn't tell you
+
+The survey covers large organizations, not a 60-person GC, and it doesn't break out construction. It also doesn't say which agents or tools caused the problems, or how often a single agent errs. Treat it as a strong signal that problems are normal, not a failure rate to plan around.
+
+**The takeaway:** before any agent at your company gets approval rights on invoices, pay apps or vendor changes, make a one-page list of every agent with access to your accounting system and write the answer to "see it, catch it, undo it" next to each one. Anything with a blank stays in draft mode.
