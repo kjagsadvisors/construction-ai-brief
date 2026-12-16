@@ -1,0 +1,69 @@
+---
+title: "LG got the first UL 3115 safety certification for the AI software that drives a factory robot. A GC approving robots on site should ask whether a vendor's certificate covers the AI that decides or only the machine"
+date: "2026-12-16"
+excerpt: "UL Solutions certified LG's vision-language-action model, the software that turns camera input and instructions into robot movements, under UL 3115, its AI safety outline. It covers the software and LG's process, not the robot hardware. That split is the question to put to any vendor bringing an AI-directed robot onto your job."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/"
+  - "https://www.ul.com/services/ul-3115-ai-safety-certification-services-ai-enabled-products"
+  - "https://ai.info/news/lg-robot-ai-software-ul-3115-certification"
+  - "https://www.lg.com/us/business/press-release/lg-announces-us-launch-of-cloi-servebot-worlds-first-service-robot-to-acheive-ul-certification"
+faqs:
+  - q: "What is UL 3115?"
+    a: "UL 3115 is UL Solutions' Outline of Investigation for the safety of AI-based products, published in October 2025. It reviews how an AI system is trained, verified, operated and governed, covering areas such as robustness, risk management, bias, privacy and transparency, and is meant to be used alongside the product-specific safety standards that already apply."
+  - q: "What did LG get certified under UL 3115?"
+    a: "In December 2026 LG Electronics said UL Solutions certified its vision-language-action (VLA) model, the software that converts visual input and instructions into robot actions, along with LG's processes for developing and running it. LG says it is the first UL 3115 certification for AI software intended for industrial robots. The certification does not cover the robot hardware."
+  - q: "Does a UL 3115 certificate mean a robot is safe to use on a construction site?"
+    a: "No. LG's certification covers one company's robot software, evaluated largely on its own factory line in Tennessee, not on a jobsite. UL 3115 is designed as an added AI layer on top of the machine's own safety standards, so a contractor still needs the hardware certifications, site-specific testing and independent safety stops."
+  - q: "What should a contractor ask a robot vendor about certification?"
+    a: "Ask which parts of the system each certificate covers (the machine, the AI software, or the company's process), which version of the AI software was evaluated, where the testing happened, and what happens to the certification when the vendor updates the model."
+---
+
+UL Solutions has certified the AI software that tells one of LG's factory robots what to do. LG announced on December 14 that its vision-language-action (VLA) model, the software that turns what a robot sees and is told into movements, earned certification under UL 3115, UL's safety outline for AI-based products. For a GC deciding which robots can work around crews, the useful part is the scope: the certificate covers the AI software and LG's process for building and running it, **not the robot itself**. That split is now the first question to ask any vendor showing you a safety certificate.
+
+## What exactly was certified?
+
+According to [LG's announcement](https://www.lg.com/global/newsroom/news/corporate/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/):
+
+- **The software:** LG's VLA model, built on NVIDIA's open Isaac GR00T 1.7 robot model. Working with LG's perception, motion planning and navigation systems, it is meant to help the robot check an action before doing it and recover when an attempt fails.
+- **The process:** UL also reviewed how LG develops and operates the model, including data management, training, operations and governance ([ai.info](https://ai.info/news/lg-robot-ai-software-ul-3115-certification)).
+- **The evidence:** Much of it came from a proof of concept on the production line at LG's Tennessee factory, using its CLOiD robot.
+- **Not covered:** The robot's hardware.
+
+LG calls it the first UL 3115 certification for AI software intended for industrial robots, based on its own review of public information and UL's confirmation.
+
+## What does UL 3115 check?
+
+UL describes UL 3115 as an "Outline of Investigation," not a full UL standard. It looks at AI across three areas ([UL Solutions](https://www.ul.com/services/ul-3115-ai-safety-certification-services-ai-enabled-products)):
+
+| Area | What gets reviewed |
+|---|---|
+| Technical | Robustness, risk management, quality management, AI functional safety |
+| Ethical | Fairness, bias, data privacy |
+| Governance | Data handling, documentation, lifecycle management |
+
+UL says the outline is "meant to be used alongside other (vertical) product standards." In plain terms, it adds an AI review on top of the machine-safety certification a product already needs. It doesn't replace it.
+
+## Why should a GC care about a factory robot?
+
+When a vendor brings a robot whose movements are decided by an AI model, a contractor usually has little to judge the AI by beyond the demo. A third-party review of how the AI was trained and tested is a step up from that. It also makes clear that robot paperwork now comes in layers:
+
+1. **The machine.** LG's earlier service robot, for example, was certified under UL 3300, a standard for robots working in open, changing commercial spaces like restaurants and hotels ([LG](https://www.lg.com/us/business/press-release/lg-announces-us-launch-of-cloi-servebot-worlds-first-service-robot-to-acheive-ul-certification)).
+2. **The AI that decides.** That is what UL 3115 now covers, for the products that go through it.
+3. **Your site.** Neither layer tells you how the machine behaves on a slab with open edges, mud and a dozen trades moving around it.
+
+A certificate on layer 1 says nothing about layer 2, and vendors won't always say which one they're showing you.
+
+## What should a GC ask before approving an AI-directed robot?
+
+- **What does each certificate cover?** The hardware, the AI software, the company's process, or a combination. Get the certificate itself, not a slide.
+- **Which software version was evaluated?** AI models get updated. Ask what happens to the certification after an update and whether you'll be told when the model running on your job changes.
+- **Where was it tested?** LG's evidence came from a factory line. A factory is controlled in ways a jobsite isn't: fixed layouts, trained workers, consistent lighting.
+- **What stops it if the AI is wrong?** E-stops, speed and force limits and exclusion zones that work regardless of the model still belong in your site-specific safety plan.
+
+## What this doesn't tell you
+
+This is one certification for one company's software, announced by that company. LG hasn't said it plans to sell this robot for construction, and UL 3115 is about a year old, so there's no track record showing whether certified AI holds up better in the field. In [our piece on Anthropic's simulated robot tests](/posts/2026-12-14-anthropic-hhh-robots-claude-simulated-robot-fails-text-tests-pass-construction-gc-ops-site-robot-vendors-embodied-testing-independent-logs), the same AI models that gave safe answers in text made unsafe choices when they drove a simulated robot. A certificate is evidence about a process. It doesn't guarantee behavior.
+
+**The takeaway:** add one line to your robot vendor checklist for 2027: "List each safety certification, what part of the system it covers, and which AI software version was evaluated." If a vendor can only show hardware certification for a machine whose movements an AI model decides, you know the decision-making hasn't had an outside review. Plan your site controls accordingly.
