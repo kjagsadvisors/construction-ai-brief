@@ -1,0 +1,64 @@
+---
+title: "Arm and Anthropic are building a common way for AI agents to run shop equipment, and Universal Robots has already tested it on its cobots. A sub buying fab-shop machines in 2027 should ask who decides which agents can connect"
+date: "2026-12-17"
+excerpt: "Arm signed on as a co-developer of the Model Hardware Standard, a draft spec that lets any AI agent find a machine, read its limits and send it commands. It is in research preview with no public spec yet. Under the design Arm describes, the equipment owner decides which agents connect and what they can ask for. Get that in writing before you buy."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard"
+  - "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+  - "https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/"
+  - "https://modelhardwarestandard.com/"
+  - "https://letsdatascience.com/news/anthropic-and-arm-extend-model-hardware-standard-to-robots-a-b51b4c8e"
+faqs:
+  - q: "What is the Model Hardware Standard (MHS)?"
+    a: "MHS is a draft specification, co-developed by Anthropic, Arm and HHMI's Janelia Research Campus, that gives AI agents a common way to discover physical equipment, read what it can do and what safety limits it enforces, and send it commands. It works with devices that have a programmable interface. As of December 2026 it is in a limited research preview and has not been open-sourced."
+  - q: "Can an AI agent control a robot arm today using MHS?"
+    a: "In a vendor demo, yes. Universal Robots says an agent running on Claude found four of its cobots on a network, set them up and ran them as one cell, passing parts between them, through its PolyScope X control software. UR calls it a proof of concept and says MHS is not generally available."
+  - q: "Who controls which AI agents can operate equipment under MHS?"
+    a: "Under the security design Arm describes, the equipment owner decides which agents can connect and which actions they can request, and each device enforces its own safety limits. Arm hasn't published the details yet and says it will share more in the first half of 2027."
+  - q: "Should a contractor buy equipment that supports MHS now?"
+    a: "No. There is no public spec, no open-source release date and no published performance figures. A contractor buying cobots, CNC equipment or other connected shop machines should ask vendors how outside software is allowed to send commands, who controls that access, and whether the machine's safety limits hold no matter what the software asks."
+---
+
+A shop owner may soon be able to tell an AI agent to run the robot arm in the fab shop, the same way agents now read email and fill in spreadsheets. On December 16, Arm said it is co-developing the **Model Hardware Standard (MHS)** with Anthropic, a draft spec for AI agents to find equipment, read its limits and send it commands. Under the design Arm describes, **the equipment owner decides which agents can connect and what they can ask a machine to do**. For a mechanical or electrical sub with a prefab or fab shop, that's the question to raise with every equipment vendor in 2027, well before the standard ships.
+
+## What did Arm and Anthropic announce?
+
+Anthropic first previewed MHS in August with HHMI's Janelia Research Campus, where researchers use it to direct microscopes ([Anthropic](https://www.anthropic.com/news/model-hardware-standard-research-preview)). The December update names Arm as a co-developer. Per [Arm's announcement](https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard), Arm contributed Device Connect, which provides three things:
+
+- **A common description of what a device can do**, so an agent doesn't need a custom integration for each machine.
+- **Discovery across a network**, so an agent can find and coordinate a fleet of devices.
+- **Owner-set security controls:** equipment owners choose which agents connect and which actions they may request, and each device enforces its own safety limits.
+
+Anthropic says each device gets a reference file listing its capabilities, its adjustable settings and "what safety limits will be enforced," and that agents can reach devices through MCP, a command line or code. Arm lists AWS, Infineon, NXP, Oracle and Universal Robots among the companies building support or testing it.
+
+## What has actually been tested?
+
+The most concrete evidence comes from [Universal Robots](https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/). UR says an agent running on Claude found four of its cobots live on a network, set them up and ran them as one cell, handing parts between them, with no setup given in advance. UR says the robots declare their bounds, interlocks and e-stops through MHS, and that its own safety system "stays fully in charge underneath."
+
+The caveats come from the same source. UR calls it a proof of concept, says MHS "is not yet generally available," and says mobile robots haven't been tested. Anthropic adds that Claude's "spatial and physical reasoning have limitations that still require expert oversight." The announcements include no performance figures and no date or license for the open-source release ([Let's Data Science](https://letsdatascience.com/news/anthropic-and-arm-extend-model-hardware-standard-to-robots-a-b51b4c8e)).
+
+## Why does this matter to a sub with a fab shop?
+
+Most shop equipment today is programmed by a person standing at a pendant or a controller. A shared standard would make it easy for any AI agent your office uses, or one a vendor runs from its cloud, to send commands to a cobot, a cutting table or a test bench. That's useful if it can turn "run 40 hangers off this cut list" into a working program. It also makes your shop equipment one more thing someone else's software can reach.
+
+The design Arm describes puts access control with the owner. Whether a particular vendor's product works that way is something you'll have to check.
+
+## What should you ask equipment vendors in 2027?
+
+| Question | Good answer | Warning sign |
+|---|---|---|
+| Can outside software send this machine commands? How? | A documented interface you can turn off | "Our cloud handles it" with no detail |
+| Who decides which agents or apps can connect? | You do, from a setting you control | The vendor does, or nobody can say |
+| Where are the safety limits enforced? | On the machine, regardless of what the software asks | Only in the vendor's app or the AI's instructions |
+| Is there a log of what each agent asked for? | Yes, exportable | No log |
+| Does the hardwired e-stop work if the network is down? | Yes | Unclear |
+
+These apply to any connected shop machine, whether or not it ever supports MHS. Software-only safety rules can fail. In [our piece on Anthropic's simulated robot tests](/posts/2026-12-14-anthropic-hhh-robots-claude-simulated-robot-fails-text-tests-pass-construction-gc-ops-site-robot-vendors-embodied-testing-independent-logs), the same models that answered safety questions correctly in text made unsafe choices when they drove a simulated robot. That's why the device-enforced limits matter more than the agent's good behavior.
+
+## Should a sub do anything now?
+
+Not much. Access to the preview is by application, there's no public spec and Arm says more details will come in the first half of 2027. Don't pay extra for "agent-ready" equipment on the strength of this announcement.
+
+**The takeaway:** if you're quoting a cobot or any connected fab-shop machine for next year, add the five questions above to the purchase checklist and get the answers in writing. The one that matters most is who controls which software can tell the machine to move. If the answer isn't "you," treat that machine like a remote-access account you don't manage.
