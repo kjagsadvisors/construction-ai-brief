@@ -1,0 +1,69 @@
+---
+title: "A robot AI company says its new model handles tasks almost 7 minutes long, up from 39 seconds. A sub hearing robot pitches for its prefab shop should know that number means halfway done, not finished"
+date: "2026-12-18"
+excerpt: "Physical Intelligence released π1, a robot model it says reaches a 'task horizon' of just under seven minutes, and reportedly raised $1.5 billion. The number is real progress, but it measures the task length at which the robot gets about half the steps done. That is the first thing to understand before a vendor quotes you a similar figure."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.techtimes.com/articles/332704/20261217/robot-ai-hits-50-progress-near-seven-minute-tasks-physical-intelligence-1-39-seconds.htm"
+  - "https://robotsbeat.com/physical-intelligence-pi1-robot-model-1-5b-funding/"
+  - "https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1"
+  - "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon/"
+faqs:
+  - q: "What is Physical Intelligence's π1 robot model?"
+    a: "π1 is a robot foundation model from the startup Physical Intelligence, announced December 16, 2026. It is trained on language, images, video and robot movements, takes plain-English instructions, plans the task and turns the plan into robot motions. Partners reach it through an API beta; it is not an open release."
+  - q: "What does a seven-minute robot task horizon mean?"
+    a: "Physical Intelligence times each test task by how long an expert takes to do it while remotely operating the same robot, then scores how many of the task's steps the AI-controlled robot completes. The horizon is the task length at which the robot gets, on average, about 50% of the steps done. It is not how long the robot runs, and it does not say how often it finishes a seven-minute job."
+  - q: "Can robots like π1 do construction or prefab shop work yet?"
+    a: "Not as a product you can buy for that work today. π1's demos are household and assembly tasks such as unpacking groceries and wire-harness assembly, tested on the company's own task set. Moving it to new hardware or a new job can still require site-specific data and integration work."
+  - q: "What should a contractor ask a robot vendor about performance claims?"
+    a: "Ask for the full completion rate on your specific task, how many times per hour a person has to step in, who designed the test, whether the test tasks were in the training data, and what each completed unit of work costs compared with your crew."
+---
+
+Physical Intelligence, a startup building AI that controls robots, released a model this week it says can handle tasks about ten times longer than its last one. π1 reaches what the company calls a "physical task horizon" of just under seven minutes, up from 39 seconds for π0.7, which came out about eight months ago, according to [TechTimes](https://www.techtimes.com/articles/332704/20261217/robot-ai-hits-50-progress-near-seven-minute-tasks-physical-intelligence-1-39-seconds.htm) and [RobotsBeat](https://robotsbeat.com/physical-intelligence-pi1-robot-model-1-5b-funding/). For a mechanical or electrical sub, the useful part is how that seven minutes is measured. **It is the length of task at which the robot gets about half the steps done, not a task it reliably finishes.** Expect robot vendors to start quoting numbers like this.
+
+## What did Physical Intelligence announce?
+
+- **The model:** π1 learns from language, images, video and robot movements together. You give it an instruction in plain English, it plans the task and turns the plan into movements. Its core vision-language component has 8 billion parameters ([TNW](https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1), [TechTimes](https://www.techtimes.com/articles/332704/20261217/robot-ai-hits-50-progress-near-seven-minute-tasks-physical-intelligence-1-39-seconds.htm)).
+- **The testing:** More than 300 instructions in settings it had not seen in training, including robots it was not trained on.
+- **The demos:** Multistep work such as unpacking groceries and assembling wiring harnesses ([The Decoder](https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon/)).
+- **The money:** Forbes and Reuters reported a round of more than $1.5 billion at a $20.6 billion valuation, led by Avenir and Lux Capital. The company has not announced the round itself ([TNW](https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1)).
+- **Access:** Partners reach it through an API beta. No pricing has been published.
+
+## How is the "seven minutes" measured?
+
+This is the part that's easy to misread. Both TechTimes and RobotsBeat describe the same method, adapted from a measure used for software AI agents:
+
+1. Each test task gets a duration: how long an **expert takes to do it while remotely operating the same robot**.
+2. The robot, run by π1, attempts the task, and reviewers score what fraction of the task's steps it completes.
+3. The company fits a curve of progress against task length. The horizon is the task length where **average progress drops to 50%**.
+
+So π1 doesn't run unattended for seven minutes. On tasks that take a skilled operator about seven minutes, it gets roughly halfway on average. RobotsBeat notes the figure says nothing about how often the robot finishes a seven-minute job, and that moving the model to new hardware may still need site-specific data and integration work. All results are the company's own.
+
+## Why should a trade sub care about a lab number?
+
+Because the jump is big and well funded. Going from 39 seconds to almost seven minutes in eight months moves the measure from "one pick-and-place" toward short shop tasks like the ones prefab shops run:
+
+| Shop task (example) | Rough length | What a 50% horizon tells you |
+|---|---|---|
+| Kitting fittings and hangers for one spool | A few minutes | The robot might get part of the way through, on average |
+| Making up a small wire harness or device whip | A few minutes | Closest to what π1 actually demonstrated |
+| Assembling a full pipe spool or rack section | Much longer | Still well beyond the reported horizon |
+
+What the number does not tell you is the thing your shop foreman cares about: how many units come off the bench complete and correct per hour, and how often someone has to stop and fix one. A part that's 50% assembled is scrap or rework.
+
+## What should a sub ask a robot vendor now?
+
+When a vendor quotes a task horizon, minutes of autonomy, or "handles long tasks," ask:
+
+- **Completion rate:** What share of attempts finish your task end to end, with no human help?
+- **Interventions:** How many times per hour does a person step in?
+- **Whose test:** Who designed and scored the tasks? Were your kinds of tasks in the training data?
+- **Your hardware:** Was it tested on the arm and fixtures you'd actually use, and what data and setup do you need to provide?
+- **Cost per good unit:** What does one finished, inspected assembly cost compared with your shop labor?
+
+We covered a related gap on December 14, when [Anthropic found models that passed text safety tests still failed driving a simulated robot](/posts/2026-12-14-anthropic-hhh-robots-claude-simulated-robot-fails-text-tests-pass-construction-gc-ops-site-robot-vendors-embodied-testing-independent-logs). The lesson is the same: test on the task, not the benchmark.
+
+**The takeaway:** Robot AI got meaningfully better this year, and prefab shops are a realistic early place for it. But "seven minutes" means half-finished on average. If you're hearing pitches in 2027, write down two or three of your own shop tasks with their times and make the vendor show completion rate and interventions on those, on your bench.
+
+*Construction AI Brief publishes three times a week. Forward this to whoever runs your prefab shop. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
