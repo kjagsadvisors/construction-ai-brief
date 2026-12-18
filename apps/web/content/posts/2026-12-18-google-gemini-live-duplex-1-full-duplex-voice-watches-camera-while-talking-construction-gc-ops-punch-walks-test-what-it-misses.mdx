@@ -1,0 +1,66 @@
+---
+title: "Google's new voice model can watch a phone camera and talk back at the same time. A super trying it on punch walks should test what it misses, not how well it talks"
+date: "2026-12-18"
+excerpt: "Google released Gemini Live Duplex 1, a model that listens, watches a camera or screen and speaks at once, so you can interrupt it and it can interrupt you. It is a developer model, tuned mainly for English, and Google says to supervise it closely. For a GC, it is the engine behind the next round of walk-and-talk punch and QA apps, and the thing to test is what it fails to flag."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  - "https://9to5google.com/2026/12/16/gemini-live-duplex-1/"
+faqs:
+  - q: "What is Gemini Live Duplex 1?"
+    a: "It is a Google AI model released December 16, 2026 that can see, listen and talk at the same time. It keeps watching camera or screen input while it speaks, lets the user interrupt it, and can interrupt the user. Developers can use it through Google AI Studio and the Live Interactions API."
+  - q: "Can a superintendent use Gemini Live Duplex 1 on a jobsite today?"
+    a: "Not as a finished product. Duplex 1 is a developer model, so a super would use it through an app that a software vendor or in-house developer builds on it. Google's separate Gemini Live 1 model does power the Live feature in the Gemini mobile app."
+  - q: "Does Gemini Live Duplex 1 work in Spanish?"
+    a: "Google says Duplex 1 is primarily optimized for English. Its companion model, Gemini Live 1, supports more than 70 languages but is aimed at production voice agents rather than the see-listen-talk-at-once mode."
+  - q: "Can AI replace a punch walk or QA inspection?"
+    a: "No. Google's own announcement advises supervising these models closely and interrupting when needed. A voice-and-camera assistant can help capture and organize items during a walk, but a person still has to find, judge and sign off on deficiencies."
+---
+
+Google released a voice model that can watch what your phone camera sees, listen and talk at the same time, and interrupt you when it spots something. For a GC, that is the engine for the next wave of "walk the floor and talk to it" punch, QA and daily-log apps. Before anyone on your team trusts one, test it on the things it should have flagged and didn't.
+
+## What did Google release?
+
+On December 16, Google [announced two models](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/):
+
+| | Gemini Live Duplex 1 | Gemini Live 1 |
+|---|---|---|
+| What it's for | Real-time back-and-forth: it "can see, listen, and talk at once" | Production voice agents at scale |
+| Camera or screen | Keeps watching camera or screen input while it speaks, if you grant access | Can act on what you show it in the Gemini app |
+| Interruptions | You can cut in, and it can cut in to "catch mistakes or push back" | Standard turn-taking voice agent |
+| Languages | Primarily optimized for English | 70+ languages |
+| Where you get it | Google AI Studio, Live Interactions API (developers) | Google AI Studio, Gemini API, Gemini mobile app |
+
+Google says Duplex 1 debuted at #1 on the Artificial Analysis Speech-to-Speech Index. [9to5Google notes](https://9to5google.com/2026/12/16/gemini-live-duplex-1/) that Live 1 replaces Gemini 4 Live, which Google announced only 14 days earlier. That pace matters if a vendor builds a field app on one of these models: the model underneath can change within a month.
+
+## Why would a GC care about a voice model?
+
+Because field capture is mostly a talking-and-looking job, and most tools still make you stop and type, or wait for the assistant to finish its turn. A model that keeps watching while it talks fits how a super or project engineer actually walks a floor. They pan across a corridor, say "door 214, closer missing," keep moving, and expect the tool to keep up.
+
+Where this could show up:
+
+- **Punch walks.** Speak items while panning. The app tags the location and photo, and the model asks a follow-up ("which side of the door?") without you stopping.
+- **Pre-cover and QA walks.** Talk through above-ceiling or in-wall inspections while the model watches the same view.
+- **Daily logs.** A super narrates the end-of-day walk and gets a draft log with photos attached.
+- **Screen review.** Talk through a drawing set or a three-week lookahead on a shared screen, with the model following along.
+
+## What are the limits?
+
+- **It's not a product yet.** Duplex 1 is a developer model. Your team would get it through a vendor's app or something you build. Ask any vendor which model their app runs on and what happens when that model changes.
+- **English first.** If your foremen run their walks in Spanish, Duplex 1 is not tuned for that. Live 1 covers more languages but not the same always-watching mode.
+- **Google says to supervise it.** The announcement advises supervising the models closely and interrupting when needed. A model that talks confidently about what it sees can still miss a missing firestop or an unstrapped duct run.
+- **Site conditions.** It streams live, so basements, stairwells and core walls with poor signal will matter. So will the noise on an active floor. Neither shows up on a benchmark.
+- **Recordings.** A walk-and-talk app records audio and video of your site and of whoever is nearby. Know where it's stored and check recording-consent rules before rolling it out.
+
+## How should a project team test one?
+
+1. **Use a floor you've already punched.** Walk it with the app and compare its list to your existing punch list. Count what it missed, not just what it caught.
+2. **Test it in real noise.** Use an active floor with saws running, not a quiet office.
+3. **Test the dead zones.** Walk the stairwell and the basement and see what happens when signal drops mid-walk.
+4. **Check the output, not the conversation.** A smooth back-and-forth is not the deliverable. The deliverable is a punch item with the right location, photo and trade assignment.
+5. **Have your Spanish-speaking foremen try it** before you assume it works for the whole crew.
+
+## The takeaway
+
+Duplex 1 makes a hands-free, eyes-up field assistant more realistic. It doesn't make one reliable. When a vendor demos a talk-to-it punch or QA app in 2027, ask them to walk a floor you've already punched and score it against your list. Whatever it misses is the number that matters.
