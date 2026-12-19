@@ -1,0 +1,70 @@
+---
+title: "An OpenAI model guessed phone PINs from video of a thumb in 4 of 5 small tests. A GC's gate and trailer cameras record that kind of footage all day"
+date: "2026-12-19"
+excerpt: "In a five-video test, OpenAI's GPT-6.3 Astra found a hidden four-digit iPhone PIN within ten guesses four times, just from watching thumb movement. The Verge also got it to read handwriting from pen motion alone. The test is tiny, but it changes what jobsite camera footage of keypads, gate codes and clipboards can give away."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.theregister.com/security/2026/12/17/openais-gpt-63-astra-guesses-iphone-pins-from-videos-of-thumb-movements/5317387"
+  - "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+  - "https://www.martincid.com/technology-sv/gpt-6-3-astra-iphone-pin-thumb-video-handwriting-privacy/"
+  - "https://cybernews.com/ai-news/astra-guess-phone-password/"
+faqs:
+  - q: "Can AI guess a PIN from video without seeing the screen?"
+    a: "In one small test, yes. The benchmarking platform Intelligence gave OpenAI's GPT-6.3 Astra five webcam videos of a thumb entering a four-digit iPhone PIN with the screen hidden, and the correct code was among its first ten guesses in four of the five. Five videos from one user is far too small a sample to know how reliable this is."
+  - q: "Can AI read handwriting from a video of someone writing?"
+    a: "The Verge reported that GPT-6.3 Astra transcribed short sentences word for word from video of a pen moving, with the page out of view, but only at its high reasoning setting; at medium it did much worse. The tests were short sentences, not numbers or long documents."
+  - q: "Should construction companies worry about jobsite cameras capturing keypad codes?"
+    a: "It is worth a look. Gate, trailer and tool-crib cameras often point at the spots where people punch in codes, and that footage is stored for months and shared with vendors and owners. Aiming cameras away from keypads and rotating codes are cheap fixes."
+  - q: "Did other AI models guess the PINs?"
+    a: "In the same five-video test, Google's Gemini 4 Neon found the PIN within ten guesses once, and Anthropic's Claude Opus 5.5 at first refused all five requests and, when it did try, identified none."
+---
+
+A small test this week found that OpenAI's GPT-6.3 Astra could often guess a hidden four-digit phone PIN just by watching a video of someone's thumb. For a GC, the point isn't phones. It's that ordinary video of people punching in codes, and possibly of people writing, now holds more than it used to. Jobsite gate and trailer cameras record exactly that kind of footage, every day, and keep it for months.
+
+## What did the test actually show?
+
+The benchmarking platform Intelligence ran the test, and [The Register reported it](https://www.theregister.com/security/2026/12/17/openais-gpt-63-astra-guesses-iphone-pins-from-videos-of-thumb-movements/5317387). It filmed five short videos on a MacBook webcam showing only a thumb entering a four-digit iPhone PIN. The screen was never visible.
+
+| Model | Correct PIN within 10 guesses |
+|---|---|
+| OpenAI GPT-6.3 Astra | 4 of 5 (3 of 5 within the first four guesses) |
+| Google Gemini 4 Neon | 1 of 5 |
+| Anthropic Claude Opus 5.5 | 0 of 5 (refused all five at first) |
+
+The limits matter as much as the numbers. Five clips from one person is a demo, not a study. Only four-digit codes were tested. The guesses were never typed into a real phone, where wrong attempts trigger lockouts. OpenAI did not respond to The Register.
+
+The Verge ran [its own tests](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) and got mixed results. Its PIN attempts were weak, and it could not reproduce viral lip-reading claims. But it found that Astra transcribed short handwritten sentences word for word from the pen's motion alone, with the page out of view, at the model's "high" reasoning setting. At "medium" it [did far worse](https://www.martincid.com/technology-sv/gpt-6-3-astra-iphone-pin-thumb-video-handwriting-privacy/).
+
+## Where does a jobsite record this kind of footage?
+
+More places than most PMs think about. Common ones:
+
+- **Gate and turnstile cameras** pointed at the keypad or badge reader, often the clearest shot on the site.
+- **Trailer and office cameras** that see people unlock phones, tablets and laptops, or type into a door keypad.
+- **Tool crib, conex and gang box cameras** where combination locks and keypad codes get used.
+- **Timeclock kiosks** where workers enter PINs on camera.
+- **Video calls.** Bid-day calls, owner meetings and pay-app reviews where someone writes on a pad just below the webcam.
+
+The handwriting result hasn't been tested on columns of numbers, so we wouldn't claim an estimator's bid-day scratch pad can be read off a Teams call. We also wouldn't assume it can't.
+
+## Is a thief going to use this on my site?
+
+Probably not live. The more realistic risk is stored footage. Site camera video sits with camera vendors, gets shared with owners and insurers, and increasingly gets uploaded to AI tools to "summarize the week." Each copy is a place it can leak. Until now, leaked gate footage mostly showed who came and went. A clip of a gate keypad may now also give away the code.
+
+## What should a GC do now?
+
+None of this needs new software. It's a one-afternoon review for the PM or whoever owns site security:
+
+| Check | Why |
+|---|---|
+| Re-aim or mask cameras so keypads, timeclock pads and lock dials aren't in frame | Many camera systems can mask part of the image |
+| Rotate gate, trailer and conex codes on a schedule, and when a sub leaves the job | Limits what any old clip is worth |
+| Prefer badges, fobs or longer codes over four-digit PINs where you can | The test only covered four-digit codes |
+| Ask your camera vendor how long footage is kept and who can export it | Stored video is the real exposure |
+| Don't upload raw site video to consumer AI tools without trimming it | Keeps code entry out of third-party systems |
+| On video calls, keep notepads and keyboards out of the webcam's view | Cheap insurance while the handwriting claims are untested |
+
+## The takeaway
+
+Treat this as a small, early test, not proof that cameras now steal codes. But it moved a risk from theory to demo, and the fix on a jobsite is cheap. This month, walk the site with the camera layout and look for every frame that shows a keypad, then re-aim, mask or rotate.
