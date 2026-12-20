@@ -1,0 +1,71 @@
+---
+title: "Meta's new open model runs on one 24 GB graphics card. An estimator can use it on bid documents that can't go to a cloud AI, as long as it reads the spec instead of answering from memory"
+date: "2026-12-20"
+excerpt: "Meta released Muse Glimmer 1.5, a 30-billion-parameter open-weight model under Apache 2.0 that it says runs on a single 24 GB GPU or a 32 GB Mac. For estimators handling confidential drawings and specs, that means an AI assistant that never sends the documents off the workstation. The catch: an independent test found it weak on general knowledge, so it should work from documents you give it, not from what it thinks it knows."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+  - "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+  - "https://casrai.org/news/meta-muse-glimmer-1-5-open-weights-30b-local-model-2026"
+  - "https://thetechhacker.com/news/meta-muse-glimmer-1-5-open-model/"
+  - "https://ai.info/news/meta-muse-glimmer-1-5-open-weights"
+faqs:
+  - q: "What is Meta Muse Glimmer 1.5?"
+    a: "It is a 30-billion-parameter open-weight AI model Meta released on December 18, 2026 under the Apache 2.0 license, which allows commercial use. It accepts text, images and video, outputs text, and has a context window of more than 1 million tokens."
+  - q: "What hardware do I need to run Muse Glimmer 1.5 locally?"
+    a: "Meta says the 4-bit versions run on a single graphics card with 24 GB of memory, such as an RTX 4090, or on a Mac with an M4 or M5 chip and 32 GB of memory. On a 24 GB card, the usable context is about 512,000 tokens unless the vision encoder is offloaded to the CPU."
+  - q: "Can a contractor use a local AI model on confidential bid documents?"
+    a: "Yes, that is the main reason to run one. With a model like Muse Glimmer 1.5 running on your own workstation, drawings and specs aren't sent to an outside AI provider. You still need to check your bid documents and NDAs for any restrictions on how the files can be processed, and someone has to secure the machine itself."
+  - q: "Is Muse Glimmer 1.5 as good as ChatGPT or Claude?"
+    a: "No. Artificial Analysis scored it 31 on its Intelligence Index, the highest for an open-weight model under 40 billion parameters, but frontier models such as Gemini Helium and Claude Opus 5.5 scored 55 on the same index. It is a smaller model that trades capability for running on your own hardware."
+  - q: "Can I trust Muse Glimmer 1.5 to answer code or product questions from memory?"
+    a: "Not without checking. Artificial Analysis found it declined 51% of the questions on its knowledge test and had a 34% hallucination rate. Give it the spec section, code excerpt or cut sheet to work from, and verify anything it states that isn't in the document."
+---
+
+An estimator who can't upload a confidential bid set to ChatGPT or Claude now has a stronger option that runs on a single office workstation. On December 18, Meta released [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4), a 30-billion-parameter open-weight model under the Apache 2.0 license. Meta says it runs on one 24 GB graphics card or a 32 GB Mac. The documents stay on the machine. The limit is what the model knows on its own, which isn't much. It's useful for reading the documents you give it and shouldn't be trusted to answer from memory.
+
+## What did Meta release?
+
+The [model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4) lists text, image and video input, text output, no audio, and a context window of more than 1 million tokens. All files are Apache 2.0, which allows commercial use. Meta isn't serving the model through its own API at launch, [per Artificial Analysis](https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5), so the intended way to use it is to download it and run it yourself.
+
+On hardware, [CASRAI's report](https://casrai.org/news/meta-muse-glimmer-1-5-open-weights-30b-local-model-2026) gives Meta's figures: the 4-bit versions need at least 24 GB of video memory (an RTX 4090-class card) or an M4 or M5 Mac with 32 GB. On a 24 GB card the usable context is about 512,000 tokens, or 1 million with the vision encoder moved to the CPU. Meta reports about a 2% average accuracy loss for the 4-bit version. Local runtimes include Meta's own engine, vLLM and llama.cpp, [per ai.info](https://ai.info/news/meta-muse-glimmer-1-5-open-weights).
+
+## How does it compare with the cloud models estimators already use?
+
+| | Muse Glimmer 1.5 (local) | Frontier cloud models |
+|---|---|---|
+| Artificial Analysis Intelligence Index | 31 | 55 (Gemini Helium, Claude Opus 5.5) |
+| Where your documents go | Stay on your machine | Sent to the AI provider |
+| Cost per use | Hardware you own, plus power | Subscription or per-token pricing |
+| Knowledge test (Artificial Analysis) | Declined 51% of questions; 34% hallucination rate | Not compared in the same report |
+| Setup | Someone has to install and maintain it | Log in |
+
+Scores are from [Artificial Analysis](https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5), which calls 31 the highest score for any open-weight model under 40 billion parameters. It's a large jump from the previous Muse Glimmer's 6. It is still well behind the frontier models.
+
+## Where does this help an estimator?
+
+The case for running a model locally is confidentiality. Some owners, especially on data center, healthcare and government work, issue bid documents under NDAs or security terms that make a precon manager reluctant to upload them to a third-party AI account. A local model removes that question for the processing step. Good first jobs:
+
+1. **Spec extraction.** Load a Division 22 or 23 section and ask for every required submittal, warranty term and testing requirement. The answer comes from the text you loaded.
+2. **Scope-gap checks.** Give it a sub's quote and the matching spec section and ask what the quote excludes or doesn't mention.
+3. **Addendum comparisons.** Load the original section and the addendum and ask what changed.
+4. **Drawing questions.** The model takes image input, so it can read a sheet you export. Treat counts and dimensions as something to check, not quantities.
+
+All of these give the model the source document. That's deliberate.
+
+## What are the limits?
+
+**It doesn't know much on its own.** Artificial Analysis found the model now declines about half of its knowledge questions, and still hallucinates on 34% of them. Don't ask it what NFPA 13 requires or what a manufacturer's model number covers. Give it the excerpt.
+
+**Smaller means weaker reasoning.** A 24-point gap on the index shows up on messy, multi-step tasks. Run the same spec section through it and through your cloud tool on a job that isn't confidential, and compare before you rely on it.
+
+**Local doesn't mean secure.** The workstation now holds the bid set and the AI. It needs the same access control and backups as your file server. Read your NDA too, since some restrict copying or storage regardless of whether AI is involved.
+
+**Someone has to run it.** Unlike a subscription, this needs someone in-house to install it, update it and keep it working. We covered the broader case for local AI in our [Ollama piece](/posts/2026-07-12-ollama-local-ai-jobsite-connectivity-data-security).
+
+## The takeaway
+
+If confidentiality is what keeps your team from using AI on bids, this release is worth a test. Put it on a workstation with a 24 GB card, load one spec section from a past job, and check its submittal list line by line against what you actually submitted. If it catches what you caught and invents nothing, try it on the next confidential bid. Either way, have it read the spec and don't ask it to answer from memory.
+
+*Construction AI Brief covers what each week's AI news means for estimators, PMs and subs, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
