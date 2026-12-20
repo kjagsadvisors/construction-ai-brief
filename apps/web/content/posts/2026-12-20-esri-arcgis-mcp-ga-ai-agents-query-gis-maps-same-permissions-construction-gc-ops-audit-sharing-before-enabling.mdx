@@ -1,0 +1,64 @@
+---
+title: "Esri now lets AI assistants like Claude and ChatGPT query your ArcGIS maps. A civil GC should check who can see which layers before it turns this on"
+date: "2026-12-20"
+excerpt: "Esri made MCP support generally available for ArcGIS Enterprise and ArcGIS Location Platform, so outside AI assistants can search a company's GIS content, query layers and run geoprocessing. Access is off by default in Enterprise 12.2 and follows each user's existing permissions. Before a GC turns it on, someone should check what those permissions actually expose."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.esri.com/about/newsroom/announcements/esri-brings-location-intelligence-to-ai-agents-with-mcp-support"
+  - "https://doc.esri.com/en/mcp-arcgis-enterprise/latest/introduction/introduction.html"
+  - "https://doc.esri.com/en/mcp-arcgis-enterprise/latest/introduction/faq.html"
+  - "https://ai.info/news/esri-arcgis-mcp-support-generally-available"
+  - "https://mainstaydigital.com/newsroom/esri-arcgis-enterprise-claude-mcp-spatial-ai-agents/"
+faqs:
+  - q: "What is MCP for ArcGIS Enterprise?"
+    a: "It is an Esri component, MCP Services for ArcGIS Enterprise, that lets AI applications that support the Model Context Protocol search an organization's ArcGIS content, query layers, make maps, use location services and run geoprocessing. Esri announced general availability on December 17, 2026. It doesn't include an AI model; you bring your own AI client."
+  - q: "Which AI assistants can connect to ArcGIS through MCP?"
+    a: "Esri's FAQ lists Microsoft Copilot Studio, Claude Desktop, Kiro, Gemini CLI, ChatGPT, GitHub Copilot and Goose as examples. The client has to support remote MCP connections and the authentication method your ArcGIS Enterprise uses."
+  - q: "Can an AI agent see GIS data a user isn't allowed to see?"
+    a: "No. Esri says MCP uses ArcGIS Enterprise's existing security model, so an AI application can reach only the items and services that the connected user or credential can already access. That means the agent will surface anything that user can technically open, including layers nobody remembered were shared."
+  - q: "Is AI access to ArcGIS Enterprise turned on by default?"
+    a: "Not in ArcGIS Enterprise 12.2 and later, where an administrator has to enable External AI client access. In earlier supported versions (11.1 through 12.1), Esri's FAQ says the default tool catalog is available as soon as the MCP Services component is installed."
+  - q: "Can a contractor use an AI assistant on ArcGIS data to locate underground utilities?"
+    a: "Not as a substitute for a locate. Esri's FAQ says MCP Services don't guarantee accurate AI responses, because the AI application interprets the results the GIS tools return. Use it to find and summarize records faster, and keep 811 tickets, potholing and the owner's record drawings as the basis for any excavation."
+---
+
+If your company already runs ArcGIS Enterprise, a PM's AI assistant can now ask questions of your GIS directly. On December 17, Esri [made Model Context Protocol (MCP) support generally available](https://www.esri.com/about/newsroom/announcements/esri-brings-location-intelligence-to-ai-agents-with-mcp-support) for ArcGIS Enterprise and ArcGIS Location Platform. MCP is the open standard that lets assistants like Claude, ChatGPT and Copilot call outside tools. For a civil GC, utility contractor or large sitework firm, the opportunity is faster answers from maps you already maintain. The risk is that the assistant can see everything each user can see, which is usually more than anyone remembers sharing.
+
+## What did Esri release?
+
+Two things, aimed at different buyers:
+
+| Product | What an AI agent can do | Who it fits |
+|---|---|---|
+| ArcGIS Enterprise (MCP Services component) | Search portal content, describe items and layers, query data, make maps, use location services, run geoprocessing | Firms running their own GIS server |
+| ArcGIS Location Platform | Geocoding, routing, elevation, data enrichment, static maps, chained in one prompt | Developers building their own tools |
+
+Esri's [documentation](https://doc.esri.com/en/mcp-arcgis-enterprise/latest/introduction/introduction.html) says the Enterprise component supports versions 11.1 through 12.2 and includes no AI model of its own. You bring the client. Esri's [FAQ](https://doc.esri.com/en/mcp-arcgis-enterprise/latest/introduction/faq.html) lists Copilot Studio, Claude Desktop, ChatGPT, Gemini CLI, GitHub Copilot, Kiro and Goose as examples. ArcGIS Online support is listed as coming later.
+
+A [Mainstay Digital write-up](https://mainstaydigital.com/newsroom/esri-arcgis-enterprise-claude-mcp-spatial-ai-agents/) reports that the first release is read-only: no feature edits and no service publishing. Esri's own AI assistants and agents in Enterprise 12.2 are still in beta. Only the MCP server is generally available.
+
+## Where would a civil GC or sitework sub actually use this?
+
+The value is in questions that today mean asking the one person who knows GIS. Realistic first uses:
+
+1. **Precon.** "Which of our active bids overlap the wetland or floodplain layers?" The agent queries your layers and returns a list instead of a map someone has to read.
+2. **Utility records.** "List the water mains in this corridor with their material and install year." The agent pulls attributes your team already collected from owner records.
+3. **Field crews.** A superintendent asks for the nearest hydrant or valve to a station on the plans without opening ArcGIS Pro.
+4. **Logistics.** On Location Platform, a developer could build a tool that geocodes delivery addresses and checks haul routes. Normal service charges apply to whatever the agent calls, [per the coverage](https://ai.info/news/esri-arcgis-mcp-support-generally-available).
+
+If you don't run ArcGIS Enterprise, very little changes for you yet. Most subs get GIS data as PDFs or shapefiles from the owner. This release matters to firms with a GIS server and someone who administers it.
+
+## What should a GC check before turning it on?
+
+**Permissions first.** Esri says the agent reaches only the items the connected user can already access. That sounds safe, but sharing in a GIS portal piles up over the years. A layer shared with "everyone in the org" for one job in 2021 is now one prompt away from every PM with an assistant. In 12.2, external AI access is off until an admin enables it. Use that window to audit group sharing.
+
+**Where the answers go.** Esri's FAQ says MCP doesn't include a model, so query results go to whichever AI vendor your client uses. If a layer came from a utility owner or a public agency, check what your agreement says about sharing it before it flows through a third-party AI account. The same goes for anything marked as critical-infrastructure data.
+
+**Accuracy.** Esri's FAQ says plainly that MCP Services don't guarantee accurate AI responses. The GIS tool returns the record, and the assistant interprets it. An assistant that summarizes a main as "8-inch ductile" when the attribute says something else is a problem on an excavation job. Treat the output as a lead to verify, not as a locate. 811, potholing and the owner's record drawings still govern.
+
+## The takeaway
+
+If you run ArcGIS Enterprise, have your GIS admin install the MCP component on a test portal. Connect one PM's assistant with a limited account and try five real precon or utility questions. Before anyone else gets access, list every layer that account can see and remove the ones it shouldn't. We made a similar point about [using fast mapping tools for rescans rather than as-builts](/posts/2026-12-10-niantic-spatial-vega-3d-map-360-video-one-minute-drone-25-acres-construction-gc-ops-weekly-site-rescans-not-as-builts): the speed is real, and the survey still decides.
+
+*Construction AI Brief publishes three times a week. Forward this to whoever runs GIS at your company. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
