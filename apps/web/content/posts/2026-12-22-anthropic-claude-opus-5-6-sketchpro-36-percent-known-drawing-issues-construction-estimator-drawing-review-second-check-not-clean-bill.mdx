@@ -1,0 +1,67 @@
+---
+title: "Claude Opus 5.6 finds about a third of known errors in construction drawings, nearly double the last version. An estimator can use it as an extra check, but a short list doesn't mean a clean set"
+date: "2026-12-22"
+excerpt: "Anthropic released Claude Opus 5.6 on December 21 at the same price as Opus 5.5. SketchPro, which sells AI documentation software for Revit, says it finds 36% of known issues in construction drawings, up from 19%. That makes it worth running before a bid RFI deadline, and it still leaves most of the known problems for a person to find."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  - "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch"
+  - "https://officechai.com/ai/claude-opus-5-6-benchmarks-sonnet-5-6-benchmarks/"
+  - "https://sketchpro.ai/news/sketchpro-construction-administration"
+faqs:
+  - q: "Can Claude Opus 5.6 check construction drawings for errors?"
+    a: "Partly. SketchPro, an early tester that sells AI documentation software for Revit, reports that Opus 5.6 finds 36% of known issues when checking construction drawings, up from 19% for Opus 5.5. That means it missed about 64% of the known issues, so a person still has to review the set."
+  - q: "How much does Claude Opus 5.6 cost?"
+    a: "API pricing is $4 per million input tokens and $20 per million output tokens, the same as Opus 5.5. In the Claude apps, Opus 5.6 is available on all paid plans, while free users get Sonnet 5.6 by default."
+  - q: "Can AI replace a manual drawing review before a bid?"
+    a: "Not on the published numbers. The best figure in Anthropic's December 21 launch post for checking construction drawings is 36% of known issues found, from a single early tester. Use AI review as an added pass on top of your own, not as a substitute for it."
+  - q: "How do I test an AI tool on construction drawings?"
+    a: "Use the bid set from a finished job where you already know the problems from the RFI log and change orders. Run the tool on that set without telling it what went wrong, then count how many known issues it found, how many it missed and how many false flags someone had to clear."
+---
+
+Claude Opus 5.6, released December 21, finds 36% of known issues when it checks construction drawings for errors, up from 19% for the previous version, according to one early tester quoted in [Anthropic's launch post](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). For an estimator, that's good enough to run as an extra check before the bid RFI deadline. It isn't good enough to treat a short list of findings as a clean set, because it missed about 64% of the problems people already knew about.
+
+## Where does the 36% figure come from?
+
+It comes from SketchPro, which sells [an AI documentation assistant for Revit](https://sketchpro.ai/news/sketchpro-construction-administration) that includes a drawing QA/QC mode. Treat the number as a useful signal, not a benchmark:
+
+- SketchPro is a software vendor and an early tester, and Anthropic chose the quote for its own launch.
+- The post doesn't say how many drawings were tested, which trades they covered or how serious the issues were.
+- It doesn't give a false-flag rate for drawings. A different tester, working on software code, said Opus 5.6 found more issues but also reported more false positives. We don't know whether that carries over to drawings.
+
+## What else changed in Opus 5.6?
+
+| | Opus 5.6 | Opus 5.5 |
+|---|---|---|
+| Known drawing issues found (SketchPro) | 36% | 19% |
+| BenchCAD 2.1, a CAD test, with tools (Anthropic) | 91.4% | 65.3% |
+| API price per million tokens, input / output | $4 / $20 | $4 / $20 |
+
+The gap between the first two rows matters. A model can score above 90% on a CAD benchmark and still miss most of the known errors in a set of construction drawings. If a vendor quotes you a CAD score, ask for its result on drawing review.
+
+The new model isn't better at everything, either. [LLM Stats' review of the release](https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch) lists tests where it scored below Opus 5.5, including one coding benchmark where it fell from 91.2% to 78.6%. If your office has a homemade tool running on Opus 5.5, rerun a known job before you switch it over.
+
+## What does this mean for estimators?
+
+The value is in timing. A conflict you find before the RFI cutoff becomes a question for the architect. One you find after award becomes an argument about who carried it. An extra pass that catches some of those is worth having, provided it's added to your review and doesn't replace any of it.
+
+Here's how we'd use it on a bid:
+
+1. **Do your own review first.** If you read the AI's list first, you'll tend to look where it looked.
+2. **Ask narrow questions.** Try "compare the door schedule to the floor plans" or "list equipment on M-601 that doesn't appear on the electrical panel schedules." These are easier to verify than "find the errors."
+3. **Require a sheet number and location for every finding.** If it can't point to the spot, don't send the RFI.
+4. **Ask what it couldn't read or check.** Those sheets go back on your list.
+5. **Have a person open the sheet before anything goes out.** A bad RFI wastes the architect's time and your credibility.
+
+## Should you change your bid because the AI found nothing?
+
+No. Don't trim contingency, drop a qualification or shorten your own review because the AI came back with a short list. On SketchPro's numbers, roughly two of every three known issues wouldn't be on it.
+
+The same goes when a sub or a design partner tells you the set was "AI checked." Ask which tool, which sheets and who verified the findings. We saw a similar limit in November, when [the best AI agents passed 57% of the harder checks on drawing-heavy work](/posts/2026-11-11-deepmind-mka-benchmark-ai-agents-drawings-57-percent-construction-estimator-precon-drawing-review-vision-test).
+
+## The takeaway
+
+Get your own number before you rely on someone else's. Pull the bid set from one finished job, plus its RFI log and change orders. Run the drawings through Opus 5.6 without telling it what went wrong. Then count three things: known issues found, known issues missed, and false flags someone had to clear. If the finds are worth the time spent clearing the false flags, add the pass to your bid checklist a few days ahead of the RFI cutoff. Check your NDA before uploading any owner's drawings.
+
+*Construction AI Brief covers what each week's AI news means for estimators, PMs and subs, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
