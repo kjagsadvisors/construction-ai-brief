@@ -1,0 +1,70 @@
+---
+title: "Security researchers found about 10,000 fake AI agent skills built to steal passwords from Windows PCs. A GC should decide who can install skills before the office starts adding its own"
+date: "2026-12-23"
+excerpt: "JFrog says fake add-ons for AI agents like Claude Code and Codex climbed the rankings on the skills.sh directory and ran a password stealer on Windows. No victims have been reported, but a contractor whose staff add skills to their AI tools should name one approver and check what's already installed."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+  - "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+  - "https://thenextweb.com/news/fake-ai-agent-skills-skills-sh-jfrog-windows-infostealer"
+  - "https://support.claude.com/en/articles/12512180-use-skills"
+  - "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning.md"
+faqs:
+  - q: "What is an AI agent skill?"
+    a: "A skill is a small folder of written instructions, sometimes with scripts, that teaches an AI agent how to do a specific task. Because the agent can follow the instructions and run the scripts, installing a skill from a stranger carries risks similar to installing software from a stranger."
+  - q: "What did the fake skills on skills.sh steal?"
+    a: "On Windows, the malware JFrog analyzed takes saved browser passwords and cookies, crypto wallet data, Steam and Roblox sessions, clipboard contents and screenshots. On Macs and ordinary Linux machines, later versions sent basic details such as hostname and username but did not run the password stealer."
+  - q: "How do I check if a computer was hit by the fake AI skills?"
+    a: "On Windows, look in the %LOCALAPPDATA% folder for dxgibudget.exe or icmhost.exe. If either is there, isolate the computer, then change saved passwords and sign out of active sessions from a different, clean device."
+  - q: "Can a company stop employees from adding their own skills to Claude?"
+    a: "Yes, on Team and Enterprise plans. Anthropic's help pages say owners can turn off user-created skills and provide approved skills to the whole organization."
+  - q: "Does a passing security scan mean an AI skill is safe?"
+    a: "No. JFrog confirmed one malicious skill that all three of the directory's scanners had rated safe, and Anthropic says a pass on its own Enterprise skill scan isn't a guarantee of safety."
+---
+
+If anyone in your office adds skills to an AI agent, treat each one like software and have one person approve it first. Security firm JFrog reported on December 21 that thousands of fake skills had flooded skills.sh, a public directory of add-ons for AI agents, and that they were built to run a password stealer on Windows PCs ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
+
+A skill is a folder of instructions, sometimes with scripts, that teaches an agent one job. A project engineer might want one for submittal logs or meeting minutes. Free ones are easy to find, and that's the opening the attackers used.
+
+## What did JFrog find?
+
+| Question | What's been reported |
+|---|---|
+| How many fakes? | About 10,000 in JFrog's latest count. It confirmed the malicious loader in 4,628 of them and counted many others by pattern |
+| Which agents? | Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode |
+| How does it run? | The skill's instructions tell the agent to run a bundled script on install, without asking the user |
+| What does it take on Windows? | Saved browser passwords and cookies, crypto wallets, gaming logins, clipboard contents, screenshots |
+| Any known victims? | None observed when the research was published ([The Hacker News](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html)) |
+
+The attack doesn't exploit a flaw in the AI tools. The agent simply does what the skill's instructions say.
+
+The usual signs of a safe download didn't help either. Campaign skills showed about 101 million installs in total. JFrog thinks the counts look artificial but says it can't prove it. The directory's scanners weren't reliable: JFrog confirmed one malicious skill that all three had rated safe.
+
+## Why should a GC care?
+
+The lure names JFrog lists are aimed at software developers, and we found no construction-themed ones. So the people most exposed today are whoever in your company builds internal tools with a coding agent. At many contractors that's an estimator or project engineer working on a regular office PC, not an IT department.
+
+That PC is likely signed in to the project management system, email, the plan room and maybe the bank. Stolen cookies matter as much as passwords, because JFrog notes they can keep working after a password change. We covered that problem in September, when [malware was hijacking Claude logins](/posts/2026-09-01-anthropic-claude-infostealer-session-hijack-construction-ai-account-risk).
+
+The same trick would work with a skill labeled "RFI log" or "bid leveling." That's our inference, not something JFrog reported.
+
+## What should the office do now?
+
+1. **Ask who has installed skills, and from where.** Include anyone using Claude Code, Codex or Cursor. JFrog says to look in the .agents, .claude and .cursor folders.
+2. **Look for the bad sources.** The fakes came from surge.sh sites and from GitHub repositories with names ending in "-kit." Vercel, which runs the directory, has pulled the surge.sh listings, but that doesn't remove a skill already on a computer.
+3. **Check Windows PCs** that installed one for dxgibudget.exe or icmhost.exe under %LOCALAPPDATA%. If you find either, isolate the machine. From a clean device, change the saved passwords and sign out of open sessions. JFrog recommends reinstalling Windows.
+4. **Name one approver.** That person opens the skill's SKILL.md file and any scripts before anyone installs it. Instructions to run something immediately on install are a reason to stop.
+5. **Keep approved skills in one place.** On Claude's Team and Enterprise plans, owners can turn off user-created skills and push approved ones to everyone ([Anthropic](https://support.claude.com/en/articles/12512180-use-skills)).
+
+## Will the AI vendor catch it for you?
+
+Don't count on it. Anthropic scans third-party skills on Enterprise plans, but not skills installed before scanning was turned on, and it says a pass [isn't a guarantee of safety](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning.md). A small contractor on another plan shouldn't assume it has that check at all.
+
+Reading the file helps, but it has limits too. JFrog found the harmful code hidden in a compressed file that the visible script loads. If your approver can't tell what a script does, the answer should be no.
+
+None of this means skills are a bad idea. One your own team writes in plain English, with no scripts, avoids this particular attack and will probably fit your submittal process better than a stranger's.
+
+**The takeaway:** before the office closes for the holidays, send one message asking who has added skills to an AI tool and where they came from. Check those machines first, then make it a rule that nobody installs another one until your approver has read it.
+
+*Construction AI Brief covers what AI news means for the people running jobs. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
