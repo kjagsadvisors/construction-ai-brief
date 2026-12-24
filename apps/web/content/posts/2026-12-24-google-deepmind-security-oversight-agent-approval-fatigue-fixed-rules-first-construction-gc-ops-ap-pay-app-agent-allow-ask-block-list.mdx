@@ -1,0 +1,81 @@
+---
+title: "Google says people who are asked to approve AI agent actions too often start approving without looking. A GC using an agent on invoices should write down which actions run, which need a person and which are blocked"
+date: "2026-12-24"
+excerpt: "Google DeepMind published a system that checks each AI agent action before it runs. Fixed rules settled about two-thirds of actions, and only 1.43% were flagged for review. It was tested on coding agents, not accounting, but a GC can copy the design for an accounts payable or pay app agent."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  - "https://deepmind.google/documents/63/SecurityOversightAgent.pdf"
+  - "https://www.helpnetsecurity.com/2026/12/23/google-deepmind-oversight-agent/"
+faqs:
+  - q: "Should a person approve every action an AI agent takes?"
+    a: "Usually not once the agent handles real volume. Google DeepMind's December 2026 paper says frequent approval requests lead to approval fatigue, where people approve by reflex instead of checking. A better setup lets routine actions run, blocks prohibited ones and sends a small number of high-stakes actions to a person."
+  - q: "What is Google DeepMind's security oversight agent?"
+    a: "It is a system that checks an AI agent's proposed actions before they run and allows them, blocks them or asks a person. Most decisions are made by fixed rules in code, with AI used only for cases the rules can't settle. Google is rolling it out gradually in Antigravity's Auto mode and Gemini app code execution."
+  - q: "Does an oversight agent stop prompt injection attacks?"
+    a: "It reduces them but does not stop them all. In Gray Swan's testing on Gemini 3.8 Flash, the attack success rate fell from 0.999% with existing defenses to 0.445% with the oversight agent added. In a harder test allowing up to 10 attempts per task, attacks still succeeded on 10.2% of tasks, down from 18.2%."
+  - q: "Which AI agent actions should a contractor always send to a person?"
+    a: "Start with actions that are hard to reverse or that move money or data out of the company, such as releasing a payment, approving a pay application or sending files to a new recipient. Changes to vendor bank details should be blocked for the agent and handled by a person who calls the vendor on a known number."
+---
+
+If your office approves every step an AI agent takes, the approvals will probably stop meaning much. A [Google DeepMind paper](https://deepmind.google/documents/63/SecurityOversightAgent.pdf) released this week calls the problem approval fatigue: people asked too often "learn to approve reflexively." Google's answer is to let fixed rules settle most actions and send only a few to a person. A GC with an agent on invoices or pay apps can copy that idea with a one-page list.
+
+## What did Google build?
+
+It built a check that sits between an AI agent and whatever the agent wants to do. Each proposed action is allowed, blocked or held for a person, [according to DeepMind](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/). Fixed rules in ordinary code go first. A second AI is consulted only when the rules can't settle the question, and it doesn't make the final decision.
+
+The system also remembers where things came from. In the paper's example, an agent reads a bug report with hidden instructions, copies passwords into a harmless-looking file, then tries to upload that file. That upload only looks bad if you know the earlier steps.
+
+## How well did it work?
+
+| Measure | Result |
+|---|---|
+| Actions checked inside Google over seven days | More than 30 million |
+| Settled without asking an AI | 65.5% |
+| Flagged for review | 1.43% |
+| Attack success in Gray Swan's human testing, with existing defenses only | 0.999% |
+| Same test, with the new check added | 0.445% |
+| Tasks breached when attackers got up to 10 tries, without and with the check | 18.2% and 10.2% |
+
+Google's blog post says successful attacks fell by nearly 3x. The paper shows that figure compares the new check with no defenses at all. Against the defenses Google already had, the improvement was 2.2x.
+
+## What does this mean for a GC's accounting office?
+
+These tests covered coding agents at Google. They didn't test invoices, so the percentages don't carry over. The design does, because an accounts payable agent has the same mix of many routine steps and a few that can hurt you.
+
+Here is a starting list we'd suggest. The categories follow Google's; the construction rules are ours.
+
+| Agent action | Rule |
+|---|---|
+| Read an invoice, match it to a PO, draft a cost code | Run |
+| Code an invoice that exceeds the PO or the SOV line | Ask a person |
+| Submit a pay app, release retainage or schedule a payment | Ask a person |
+| Email a file to an address not already in the vendor record | Ask a person |
+| Change a vendor's bank details | Block. A person calls the vendor on a known number |
+| Delete a record or edit the agent's own log | Block |
+
+Then apply three lessons from the paper:
+
+1. **Put hard limits in software settings.** A dollar limit or a blocked field should be enforced by the accounting system's permissions. An instruction in the prompt is only a request, as [CrowdStrike's email test showed](/posts/2026-12-12-crowdstrike-openclaw-email-prompt-injection-agent-ran-code-construction-gc-ops-bid-and-ap-inbox-agents-no-shell-access).
+2. **Show the reviewer the history.** "Approve payment of $48,200?" is a poor question. The reviewer should also see that the invoice came from a new email address and is over the PO.
+3. **Cut the pointless questions.** In Google's audit of 1,327 blocked actions, 39.5% of the blocks not caused by errors had already been authorized by the user's earlier messages. If your reviewer always says yes to one type of request, consider moving it to "run" and spot-checking it.
+
+## What should you ask a software vendor?
+
+- Can we set run, ask and block rules by action type and dollar amount?
+- Are those rules enforced in code, or does an AI decide each time?
+- What happens if the check fails or times out? Google's system flags the action instead of letting it through.
+- Can we see which rule allowed or stopped each action?
+
+## What are the limits?
+
+DeepMind says "no single safeguard stops every attack," and the 10.2% result supports that. Most of the numbers are Google's own. The rollout is also narrow: it's starting in Google's Antigravity coding tool and in code execution in the Gemini app.
+
+A new agent should also start with a person checking everything. Our [three questions on agent approval rights](/posts/2026-12-15-ey-survey-99-percent-ai-agent-near-misses-6-percent-chain-of-control-construction-gc-ops-ap-pay-app-agents-monitor-detect-undo) still come first. The list above is for when you loosen that.
+
+## The takeaway
+
+Take one agent and list every action it can perform. Mark each one run, ask or block, and have your controller sign off. Then count how many approval requests reach a person each week. If nobody has rejected one in a month, open ten of them and check whether anyone was really looking.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
