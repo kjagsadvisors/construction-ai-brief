@@ -1,0 +1,79 @@
+---
+title: "Claude can now save passwords and sign in to websites for you. An estimator should keep it off SAM.gov, which bans bots on your login, and read other bid portals' terms first"
+date: "2026-12-24"
+excerpt: "Anthropic's new saved logins beta lets Claude sign in to websites, including on a schedule. Checking bid portals for addenda is an obvious use, but SAM.gov and Login.gov prohibit automated access and ConstructConnect bans credential sharing. Check each portal's terms before saving a password."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
+  - "https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/"
+  - "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
+  - "https://sam.gov/about/terms-of-use"
+  - "https://login.gov/policy/rules-of-use/"
+  - "https://www.constructconnect.com/terms-and-conditions-of-acceptable-use"
+faqs:
+  - q: "Can Claude log in to websites for me?"
+    a: "Yes, in a beta rolling out to Pro, Max and Ultra subscribers in the US. You can save one login per site and either approve each sign-in with a passkey or let Claude sign in to that site without asking."
+  - q: "Can I use an AI agent to check SAM.gov for bids?"
+    a: "Don't do it through your own login. SAM.gov's terms say not to use your login for data mining, bots or other data gathering tools, and Login.gov prohibits automated sign-in."
+  - q: "Does ConstructConnect allow shared logins?"
+    a: "No. Its terms say each account is for a single identifiable human user and that credential sharing is prohibited. They also say access can be terminated immediately without notice if the company decides you broke them."
+  - q: "How long does Claude keep a saved password?"
+    a: "Saved passwords expire 90 days after you last saved them. Claude's cloud browser can also stay signed in to a site for up to seven days after last use, and removing the saved login doesn't end that session."
+  - q: "Does Claude saved logins work on Windows?"
+    a: "Not in the Windows app, the Android app or Claude in Chrome as of late December 2026. It works in Claude on the web, on Macs running macOS 15 or later, and on iOS."
+---
+
+Claude can now save your website passwords and sign in to sites on its own, but an estimator shouldn't point it at every bid portal. SAM.gov says not to use your login for bots, Login.gov prohibits automated sign-in, and ConstructConnect bans sharing credentials. Read each portal's terms before you save a password for it.
+
+The temptation is easy to understand. Someone in your office probably checks several portals each morning for addenda and invitations. Anthropic's saved logins feature, which began rolling out this week, looks made for that chore.
+
+## What did Anthropic release?
+
+Saved logins is a beta for Pro, Max and Ultra subscribers in the US ([Digital Trends](https://www.digitaltrends.com/computing/claude-can-now-remember-your-website-passwords-and-log-in-for-you-but-theres-a-catch/)). It works in Claude on the web, on Macs running macOS 15 or later, and on iOS. The Windows app, the Android app and Claude in Chrome don't support it yet.
+
+You save one login per site and pick one of two modes:
+
+| | Ask every time (default) | Always allow |
+|---|---|---|
+| Sign-in | You approve each one with a passkey | Claude signs in without asking |
+| Encryption | Needs a key your passkey unlocks, which Anthropic doesn't hold | Anthropic holds the key |
+| Scheduled tasks | You have to approve each sign-in | Runs while you're away, after you approve the login once for that task |
+
+A daily addenda check that runs unattended would need "Always allow." Anthropic's [help page](https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you) says to use that mode only on sites where you're comfortable with Claude acting without checking first.
+
+## Which bid portals allow an AI agent to sign in?
+
+We checked three sets of terms that many US estimators have already accepted:
+
+| Site | What its terms say |
+|---|---|
+| [SAM.gov](https://sam.gov/about/terms-of-use) | "Do not use your SAM.gov login for data mining, bots, or other data gathering and extraction tools" |
+| [Login.gov](https://login.gov/policy/rules-of-use/), the sign-in service for SAM.gov | "Automated access to Login.gov is strictly prohibited," including automated authentication |
+| [ConstructConnect](https://www.constructconnect.com/terms-and-conditions-of-acceptable-use) | "Each account is for a single identifiable human user, credential sharing is prohibited" |
+
+The two government sites are clear enough that we'd keep Claude off them. ConstructConnect is less certain. Its line was plainly written with coworkers sharing a seat in mind, and whether it covers an AI agent acting for the account holder is a question for the company. Ask before you try it, because the company says it can end access immediately, without notice, if it decides you broke its terms.
+
+Plan rooms, GC invitation systems and state procurement sites have their own rules, which we didn't review.
+
+## What could go wrong besides a banned account?
+
+- **It can act, not just read.** Once signed in, Claude can use whatever your account can reach. That could include declining an invitation or changing a submission.
+- **Bid documents come from strangers.** Text hidden in a web page or file can try to redirect an agent. Anthropic trains Claude to spot this but says the chance of an attack is ["still non-zero"](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely). It also advises against scheduling tasks that send messages or make purchases.
+- **Removing the password doesn't sign it out.** The cloud browser can stay signed in for up to seven days after last use. End the session on the site too.
+- **The check can quietly stop.** Saved passwords expire after 90 days. If nobody notices, a missed addendum is still your problem.
+
+## How should an estimating team use it now?
+
+1. **List your portals and who owns each login.** Mark every one as allowed, prohibited or unclear after reading its terms.
+2. **Email the unclear ones.** Ask: "May an AI agent sign in with my account to check for addenda?" Keep the answer.
+3. **Use the portal's own email alerts where it has them.** They don't need your password, and Claude can sort notices you paste in or forward.
+4. **Start with "Ask every time" on one permitted site.** Use an account with view-only rights if the portal offers one. Tell Claude to report what changed and touch nothing else.
+5. **Keep the manual check for two weeks.** Compare Claude's list with what your coordinator finds. One missed addendum is reason enough to stop.
+6. **Never hand off the final look.** A person should open the portal and confirm the addenda count before the bid goes out.
+
+This isn't only a Claude issue. ChatGPT's dots agents [gained saved logins earlier this month](/posts/2026-12-03-openai-dots-plus-enterprise-default-on-saved-logins-wallet-checkout-construction-gc-ops-supplier-portal-logins-purchase-rules-before-jan-14), and the portal's terms apply whichever agent you use.
+
+**The takeaway:** before anyone in estimating saves a portal password in Claude, take SAM.gov off the list and get a written yes from any portal whose terms are unclear. Losing portal access in bid week would cost more than the time this saves.
+
+*Construction AI Brief covers what AI news means for the people pricing and running jobs. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
