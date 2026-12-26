@@ -1,0 +1,74 @@
+---
+title: "Attackers are using AI-built exploits on PaperCut print servers, and there's no fix until Monday night. A GC that runs its plotters through PaperCut should block the server from the internet this weekend"
+date: "2026-12-26"
+excerpt: "PaperCut says AI-generated attacks are hitting internet-facing NG and MF print servers, and the fix isn't due until 6 p.m. Eastern on Monday, December 28. Here's what a contractor's office should block, check and plan before the first drawing set goes to the plotter."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+  - "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/"
+  - "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities"
+  - "https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch"
+  - "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
+  - "https://www.papercut.com/resources/customer_stories/halcrow-group"
+  - "https://www.papercut.com/kb/Main/WideFormatPrinting/"
+faqs:
+  - q: "Is there a patch for the December 2026 PaperCut attacks?"
+    a: "Not as of December 26, 2026. PaperCut plans to release NG/MF versions 26.0.8 and 25.0.15 at 23:00 UTC on Monday, December 28, which is 6 p.m. Eastern. Until then it recommends blocking all inbound internet connections to the server."
+  - q: "Is PaperCut 26.0.7 safe from the December 2026 attacks?"
+    a: "No. PaperCut says versions 26.0.7 and 25.0.14, released earlier in December, don't include everything in the upcoming release. Those servers need to be upgraded again."
+  - q: "Which PaperCut products are affected?"
+    a: "PaperCut NG and PaperCut MF are affected. PaperCut says Hive, Pocket, Mobility Print and Print Deploy are not. Version 24 and older won't get a fix, so those servers must move to version 26 first."
+  - q: "What should you do if a PaperCut server may have been hacked?"
+    a: "PaperCut's guidance is to secure your current backups, wipe and rebuild the application server, and restore from a clean backup made before the suspicious activity. Tenable also advises starting incident response."
+---
+
+If your office runs its plotters or copiers through PaperCut NG or MF, block that server from the internet now. PaperCut says attackers are using AI-generated exploits against servers that can be reached online, and [the fix isn't due until 6 p.m. Eastern on Monday, December 28](https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/). A server you updated earlier this month still needs the new release.
+
+## What happened?
+
+PaperCut posted the warning on December 24, after briefings from security groups and Anthropic's security researchers. It describes multi-step attacks built with AI and aimed at internet-facing servers. It hasn't published technical details, and it doesn't say how many customers were hit.
+
+The company thinks the attack may have been timed for the holidays, when few people are watching. France's cybersecurity agency [issued its own alert](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/) the same day.
+
+This is the second AI-assisted campaign against PaperCut in a few months. In the first, GreyNoise counted [at least 440 compromised servers at 395 organizations](https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf). We covered [that attack and the plotter server problem](/posts/2026-09-12-papercut-ai-agent-attack-plotter-print-server-construction-it-risk) in September. The difference this time is that you can't patch your way out before Monday night.
+
+## Why would a contractor have PaperCut?
+
+Usually to track print costs. PaperCut [supports plotters](https://www.papercut.com/kb/Main/WideFormatPrinting/) and lets staff assign a print job to a project. Halcrow, an infrastructure design and construction management firm, [fed those charges into its client billing](https://www.papercut.com/resources/customer_stories/halcrow-group).
+
+You may also have it without knowing. A copier dealer or outside IT company could have set it up years ago. We found no report of a contractor being hit in this round, and no count of how many contractors run it.
+
+## Which versions are affected?
+
+| What you run | What PaperCut says | What to do |
+|---|---|---|
+| NG or MF 26.0.7 and earlier 26 versions | Still exposed | Block now, then install 26.0.8 |
+| NG or MF 25.0.14 and earlier 25 versions | Still exposed | Block now, then install 25.0.15 |
+| NG or MF 24 or older | No fix is coming for these | Block now, move to 26, then install 26.0.8 |
+| Hive, Pocket, Mobility Print, Print Deploy | Not affected | Confirm there's no NG or MF server alongside |
+
+## What should you do this weekend?
+
+1. **Call whoever runs your network.** Ask one question: "Can our PaperCut server be reached from the internet, by any route?" That includes port forwarding and reverse proxies.
+2. **Block inbound internet traffic to it at the firewall.** PaperCut says changing the port or hiding the address doesn't protect you. If remote staff or jobsite trailers need access, use a VPN.
+3. **Look for signs someone got in.** Check for admin accounts you don't recognize, unexplained restarts, plugin files nobody installed, and a server log that's missing or cut short.
+4. **Name the person who will install the fix.** PaperCut warns that bots can work backward from a fix to an attack within 24 to 48 hours. Waiting until the office is fully staffed in January is too long.
+
+If step 3 turns something up, don't just install the update. PaperCut says to secure your backups, wipe and rebuild the server, and restore from a clean backup made before the suspicious activity.
+
+## Will drawings still print?
+
+Ask before you block. PaperCut's notice doesn't spell out what keeps working. Printing from inside the office shouldn't normally depend on outsiders reaching the server, but every setup is different. Anyone who sends jobs from a trailer or from home without a VPN may lose access.
+
+If you have a drawing set due Monday or Tuesday, send a test sheet after the block goes in. Line up a reprographics shop as a backup.
+
+## What if your server was never online?
+
+The risk is lower, but PaperCut says it isn't zero, and those servers [need the update too](https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities). Verify it rather than assume it, because a server can be exposed by accident.
+
+## The takeaway
+
+Send your IT contact two questions today: do we run PaperCut NG or MF, and is it blocked from the internet? Get a written yes or no to both. Then put the update on someone's calendar for Monday at 6 p.m. Eastern, by name.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
