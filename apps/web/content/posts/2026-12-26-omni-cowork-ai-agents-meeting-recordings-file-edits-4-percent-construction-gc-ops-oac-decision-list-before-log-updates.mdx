@@ -1,0 +1,78 @@
+---
+title: "AI agents given a meeting recording got every file change right at most 4% of the time. A GC should have a person write the decision list before any agent updates the RFI log"
+date: "2026-12-26"
+excerpt: "A new test gave seven AI agents meeting recordings and asked them to make the agreed file changes. The best finished 4% of the human-recorded tasks, against 88% for people. A written list of decisions helped far more than a better transcript."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://arxiv.org/abs/2612.33997"
+  - "https://arxiv.org/pdf/2612.33997"
+  - "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/"
+faqs:
+  - q: "Can AI update an RFI log or submittal log from a meeting recording?"
+    a: "Not reliably without a person checking. In the Omni-CoWork test published in December 2026, the best AI agents made every agreed file change correctly on 4.0% of human-recorded meeting tasks, while people managed 87.9%. The test used general office files, not construction logs."
+  - q: "Why do AI agents get meeting decisions wrong?"
+    a: "The Omni-CoWork researchers found the main problem is working out what the group finally agreed to and which file it applies to. Success dropped as meetings included more rejected ideas, more agreed changes and more files."
+  - q: "Does a better transcript fix AI meeting follow-up?"
+    a: "Only partly. In one part of the Omni-CoWork study, adding a transcript raised Claude Opus 4.8's success from 4.9% to 33.6%. Written instructions listing each change and its location raised it to 96.3% on the same set of tasks."
+  - q: "How should a contractor use AI after an OAC meeting?"
+    a: "Let AI draft the notes, then have someone who was in the meeting write or correct a short list of final decisions, with the file, item number and new value for each. Give the agent that list instead of the recording, and check every changed row afterward."
+---
+
+Don't let an AI agent update your project logs straight from a meeting recording. In a new test of seven agents, the best ones made every agreed file change correctly on [4.0% of human-recorded tasks](https://arxiv.org/abs/2612.33997). People given the same job got 87.9%. For a GC, the practical fix is a short decision list, written by someone who was in the owner-architect-contractor (OAC) meeting, before an agent touches the RFI log.
+
+## What did the researchers test?
+
+The benchmark is called Omni-CoWork. It comes from Alibaba and three Chinese universities, and was posted December 21. Each agent got a recording of a group discussion and a folder of files. It had to work out what the group decided and make the edits, with no written instructions.
+
+A task passed only if every required change was made and everything that should stay the same did. The 124 human-recorded tasks averaged about 17 minutes, with three to six speakers.
+
+Partial credit looked better. Claude Opus 4.8 made 43.3% of the required edits on those tasks but finished none of them completely. With a half-updated log, someone still has to find out which half is right.
+
+## Why does this look like an OAC meeting?
+
+The larger set of 1,213 computer-generated tasks shows what trips agents up. These figures are for the five agents that read the recording through a second AI model:
+
+| What changed in the meeting | Success at the low end | Success at the high end |
+|---|---|---|
+| Agreed changes | 20.1% with 1–3 | 1.0% with 7–9, and 0% with 10 or more |
+| Ideas raised, then dropped | 17.9% with 1–2 | 3.1% with 5 or more |
+| Files involved | 19.2% with one | 3.4% with three or more |
+
+The two agents that could watch and listen directly did better, but also got worse as those numbers rose.
+
+Now picture a typical OAC meeting. The architect floats a ceiling height, the mechanical sub objects, and the owner settles on something else ten minutes later. That one decision may touch an RFI, a submittal and the schedule. An agent that picks up the first number has put a dropped idea into your project record.
+
+## Would a better transcript fix it?
+
+Only partly. The researchers ran a follow-up on 268 tasks that Claude had already shown it could do with clear instructions. With still frames from the recording, it finished 4.9%. Adding a transcript raised that to 33.6%. With written instructions naming each edit and where it goes, it reached 96.3%.
+
+On the harder human-recorded tasks, written instructions took Claude from 0% to 61.3%. More than a third of tasks still had at least one mistake, so you need the list and a check afterward.
+
+## What should go on the decision list?
+
+Have the project engineer write it right after the meeting, while people can still be asked. AI notes are a fine starting draft. Each line needs:
+
+1. **The file and item.** "RFI log, RFI 114," not "the ceiling RFI."
+2. **The exact change.** The field, the old value and the new value.
+3. **Who decided it.** Name the person with authority to make that call.
+4. **What was dropped.** A note that a 9-foot-6 ceiling was discussed and rejected helps keep it out of the log.
+5. **What must not change.** For example, leave the original due date alone.
+
+The PM approves the list, and only then does the agent make the edits. Afterward, compare the log before and after, and look at every changed row. Don't ask the agent to grade itself. When shown partly edited files, Claude spotted only 22.7% of the wrong edits.
+
+Keep anything that carries cost or time out of this routine. A verbal "go ahead" in a meeting still has to follow the change order and notice terms in your contract.
+
+## What are the limits of this study?
+
+- **It didn't test construction files.** There were no RFI logs, drawings or Procore projects. The OAC comparison is ours.
+- **The meetings were scripted.** The dialogue was in Chinese with computer-generated voices, even in the human-recorded set, where people operated the screen.
+- **The models aren't the newest.** It tested Claude Opus 4.8, for example, and [Opus 5.6 is already out](/posts/2026-12-22-anthropic-claude-opus-5-6-sketchpro-36-percent-known-drawing-issues-construction-estimator-drawing-review-second-check-not-clean-bill). Newer models may score higher.
+
+The study also says nothing about whether AI meeting notes are useful. It tested the next step, where the agent acts on them. We covered [who should allow a note-taker into an OAC meeting](/posts/2026-11-12-anthropic-claude-meetings-leaves-external-guests-construction-gc-ops-oac-meeting-minutes-internal-meetings-first) separately.
+
+## The takeaway
+
+Try this on one internal meeting that has already happened. Make two copies of the RFI log. Give an agent the recording and one copy, then start a fresh session with your written decision list and the other. Count the missed, wrong and extra edits in each. If a vendor says its agent updates logs directly from meetings, ask it to run the same test on your files.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
