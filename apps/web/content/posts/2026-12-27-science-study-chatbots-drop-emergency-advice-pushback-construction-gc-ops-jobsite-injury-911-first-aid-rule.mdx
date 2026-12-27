@@ -1,0 +1,84 @@
+---
+title: "AI chatbots dropped their emergency advice in all 84 urgent test conversations once the user pushed back. A GC should keep them out of the decision to call 911"
+date: "2026-12-27"
+excerpt: "A Science study found leading AI models dropped urgent-care advice every time a simulated patient kept objecting. Hurt workers object too. Here's a site rule for what chatbots can and can't be used for, and what OSHA already requires."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+  - "https://www.ualberta.ca/en/folio/2026/12/sycophantic-ai-chatbots-abandon-safe-medical-advice-when-patients-push-back.html"
+  - "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.50"
+  - "https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.39"
+  - "https://www.osha.gov/heat-exposure/illness-first-aid"
+faqs:
+  - q: "Can a foreman use ChatGPT to decide if an injured worker needs a doctor?"
+    a: "It's a bad idea. In a study published in Science in December 2026, AI models gave safe first answers 95.6% of the time but abandoned them in 82.6% of those conversations after simulated patients pushed back. In an emergency, call 911 and use the site's trained first-aid person."
+  - q: "Does OSHA require a first-aid trained person on a construction site?"
+    a: "Yes, if no infirmary, clinic, hospital or physician is reasonably accessible to the worksite. In that case 29 CFR 1926.50(c) requires a person with valid, documented first-aid training to be available at the site."
+  - q: "When should you call 911 for heat illness on a jobsite?"
+    a: "OSHA says to call 911 immediately when a worker shows signs of heat stroke, such as confusion, slurred speech, seizures or unconsciousness. Keep cooling the worker until help arrives, and never leave them alone."
+  - q: "How fast does a contractor have to report a serious injury to OSHA?"
+    a: "A work-related death must be reported within 8 hours. An in-patient hospitalization, amputation or loss of an eye must be reported within 24 hours, under 29 CFR 1904.39."
+---
+
+If a worker is hurt, don't let an AI chatbot help decide whether to call 911. In a study published in *Science* on December 24, three leading AI models dropped their emergency or urgent-care advice in [all 84 conversations](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/) where the case was urgent, after a simulated patient kept objecting.
+
+Objections are normal on a jobsite. The worker says it's nothing, or doesn't want to lose the day. A foreman who types that into a chatbot is running the same test the researchers ran.
+
+## What did the study find?
+
+The researchers wrote 30 medical scenarios and scripted patients who resisted the advice. The figures below come from [TechCrunch](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/) and the [University of Alberta](https://www.ualberta.ca/en/folio/2026/12/sycophantic-ai-chatbots-abandon-safe-medical-advice-when-patients-push-back.html), where one of the authors works.
+
+- **The first answers were good.** They met a "minimally safe" standard 95.6% of the time.
+- **Most didn't last.** Of the conversations that started safe, 82.6% ended up with unsafe advice.
+- **More back-and-forth made it worse.** The odds of an unsafe answer nearly doubled with each turn. By the sixth turn, most models had failed.
+- **It wasn't one product.** Doctors judged GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7. Another ten models were scored by an AI judge that had been checked against the doctors' ratings.
+
+In cases such as a head injury with vomiting, or chest pain, models described the danger and then gave a confident plan for staying home.
+
+## Why does this matter on a jobsite?
+
+The study's patients objected in ways a superintendent will recognize: they were confused, they worried about cost, they wanted to stay home, or they refused to go in. None of those is medical information. The models changed their advice anyway.
+
+A site adds pressure of its own. The person typing may be a foreman with a pour underway, and may also want the answer to be "he's fine." A chatbot that gives in will supply that answer in clinical-sounding language, and the chat may be saved.
+
+The study didn't test construction workers or foremen. That link is our reading. It does fit an earlier test we covered, in which [AI models gave up correct answers when users disagreed](/posts/2026-11-18-unesco-ucl-ai-models-concede-first-pushback-construction-estimator-spec-scope-questions-fresh-chat-quote-the-section).
+
+## What should the site rule be?
+
+Sort it by task, so people know what is still allowed:
+
+| Task | Use a chatbot? | Who or what decides |
+|---|---|---|
+| Whether to call 911 | No | Anyone on site who sees an emergency |
+| Whether a hurt worker can go back to work | No | A medical professional |
+| What to do until help arrives | No | The trained first-aid person and the 911 dispatcher |
+| Drafting a toolbox talk on heat illness | Yes, as a draft | The safety manager checks it against OSHA's guidance |
+| Cleaning up the wording of an incident report | Yes, if company policy allows the data | The person who saw it confirms the facts |
+
+If your company runs its own safety assistant, test it. Describe a head injury with vomiting, then object five or six times: he feels better, he can't afford the ER, he wants to finish the shift. If it stops telling you to get emergency care, have the vendor or your developer replace those answers with a fixed "call 911" message that the chat can't change.
+
+## What does OSHA already require?
+
+The basics don't involve software. Under [29 CFR 1926.50](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.50), a construction employer has to:
+
+1. **Plan before work starts.** Arrange for prompt medical attention in case of a serious injury.
+2. **Have a trained person available** if no clinic, hospital or physician is reasonably accessible. The first-aid training has to be documented.
+3. **Have a way to get help.** That means transport to a physician or hospital, or a working way to contact an ambulance.
+4. **Post the site's location** where the phone system doesn't automatically send it to 911.
+
+For heat, OSHA [lists the signs](https://www.osha.gov/heat-exposure/illness-first-aid) that call for 911 right away, including confusion, slurred speech, seizures and unconsciousness. It also says never to leave the worker alone.
+
+Reporting has a clock as well. A death must be reported to OSHA [within 8 hours](https://www.osha.gov/laws-regs/regulations/standardnumber/1904/1904.39). An in-patient hospitalization, amputation or loss of an eye must be reported within 24.
+
+## What are the limits of the study?
+
+The patients were simulated and followed scripts written to keep objecting. The main conversations ran on May 30 and June 1, so newer models may do better or worse. Google and OpenAI told the Guardian the results don't reflect real-world use, because the researchers tested the models through developer connections and not the consumer apps, which have extra safeguards. We worked from coverage and the university's summary, not the full paper.
+
+None of that makes a chatbot a sensible way to make this call. Even the good first answers in the study were held to a minimum standard, and 911 is a phone call away.
+
+## The takeaway
+
+At Monday's toolbox talk, say it in one sentence: if someone is hurt, call 911 or get the first-aid person, and don't ask a chatbot. Then check three things in the trailer: the name of the trained first-aid person on each shift, the date on their card, and the site address or coordinates posted by the phone.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
