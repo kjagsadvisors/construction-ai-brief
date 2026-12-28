@@ -1,0 +1,79 @@
+---
+title: "Hackers using AI reportedly sent fake payments through companies' own accounting software in China. A sub should make someone approve every payment at the bank, not just in the software"
+date: "2026-12-28"
+excerpt: "Caixin reports that hackers using AI tools broke into companies' accounting systems in China and sent payment orders straight to their banks. A trade sub should ask its bank to hold every ACH and wire until a second person approves it outside the accounting software."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://theedgemalaysia.com/node/831072"
+  - "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
+  - "https://dailypioneer.com/business/over-50-chinese-payment-firms-hit-with-ai-powered-cyberattack-caixin-reports"
+  - "https://blog.pebblous.ai/blog/china-payment-erp-ai-hack-caixin/en/"
+  - "https://claconnect.com/en/resources/blogs/sage/accounts-payable-enabling-vendor-ach-payments-with-sage-intacct"
+  - "https://caselaw.findlaw.com/us-1st-circuit/1605230.html"
+  - "https://caselaw.findlaw.com/us-8th-circuit/1669494.html"
+faqs:
+  - q: "Can hackers send payments from a contractor's accounting software?"
+    a: "It can happen if the software is allowed to send payment orders to the bank. In December 2026, Caixin reported that attackers in China broke into companies' accounting systems, changed the code and sent unauthorized payment instructions through the direct bank connection."
+  - q: "What is dual control for business bank payments?"
+    a: "Dual control means one person enters a payment and a second person, with a separate user ID and password, approves it before the bank processes it. It works best when the second approval happens at the bank rather than only in the accounting software."
+  - q: "Is the bank liable if a hacker sends an ACH or wire from my business account?"
+    a: "It depends on the bank's security and your agreement. In a 2014 federal appeals case, a business that had declined dual control bore a $440,000 loss. In a 2012 case, an appeals court found a bank's security for a contractor's account commercially unreasonable."
+  - q: "Should a contractor turn off the bank connection in its accounting software?"
+    a: "Not necessarily. Kingdee, a Chinese software maker, told customers to suspend direct bank payments until extra verification was in place. A US contractor can start by asking its bank to hold every payment for a second person's approval, and pause the connection if the bank can't do that."
+---
+
+If your accounting software can send payments straight to your bank, a hacker who gets into the software may be able to send them too. That's what reportedly happened in China on Christmas Eve, in attacks tied to [more than 50 payment companies](https://theedgemalaysia.com/node/831072). For a trade sub, the fix is to have a second person approve every ACH and wire at the bank, on the bank's own site or app.
+
+## What happened in China?
+
+The Chinese business outlet Caixin reported on December 26 that hackers using AI tools got into companies' accounting and office systems. They [changed the code and sent unauthorized payment instructions](https://dailypioneer.com/business/over-50-chinese-payment-firms-hit-with-ai-powered-cyberattack-caixin-reports) to banks. At least one company lost several million yuan, or hundreds of thousands of dollars.
+
+Most of the companies hit used software from Kingdee or Yonyou, two big Chinese vendors. The path in was a direct connection that lets the accounting system send payment orders to the bank [without a separate login](https://blog.pebblous.ai/blog/china-payment-erp-ai-hack-caixin/en/).
+
+Kingdee told customers to suspend those direct payments until extra verification was in place. It also reportedly recommended [a second approval, a list of allowed payees and dollar limits](https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html).
+
+## Does this apply to a sub's accounting software?
+
+The reports don't name any US construction software. What matters is how your payments leave the building, and there are two common setups:
+
+| Setup | How the money moves | Where to put the check |
+|---|---|---|
+| Payment file | Software makes a file and a person sends it to the bank. [Sage Intacct's ACH file process](https://claconnect.com/en/resources/blogs/sage/accounts-payable-enabling-vendor-ach-payments-with-sage-intacct) works this way | Second person compares the bank's total and payees with the approved list |
+| Direct connection or payment service | You approve in the software and the payment goes out | Second person approves at the bank, or in the payment service under a separate login |
+
+The file setup is safer only if someone looks. An attacker could change a vendor's account number before the file is made. An approval inside the software has the same weakness: if someone has altered the software, you can't count on its approval screen.
+
+## Who pays if the money is gone?
+
+It can turn on what you agreed to with the bank. Two older federal appeals cases show both sides:
+
+- **Patco Construction, 2012.** Thieves took [$588,851 from this Maine contractor](https://caselaw.findlaw.com/us-1st-circuit/1605230.html) in six ACH withdrawals over a week, and about $243,000 was blocked or recovered. The bank's system scored the payments as high risk, but nobody reviewed them. The court found the bank's security commercially unreasonable, though it didn't settle the whole case.
+- **Choice Escrow, 2014.** This title company [turned down dual control](https://caselaw.findlaw.com/us-8th-circuit/1669494.html), meaning a second user must approve each payment. It signed a waiver, partly because often only one person was in the office. It then lost $440,000 to a fraudulent wire, and the court left the loss with the company.
+
+If your office turned down dual control when it opened the account, find that form. Your own bank agreement and state law will decide your case, so ask your attorney what it says.
+
+## What should a sub do before the next payment run?
+
+1. **Ask your bank to turn on dual control for ACH and wires.** The owner can be the second person, using their own login and their own device.
+2. **Ask whether any software can send payments without a bank login.**
+3. **Set daily and per-payment limits** near your normal supplier run and payroll.
+4. **Limit who can be paid.** Ask if the bank can hold a first payment to any new account.
+5. **Compare the bank's list with the approved list.** Check the payee, amount and last four digits of the account. Work from a copy saved outside the accounting system.
+6. **Turn on alerts** for every outgoing ACH and wire, sent to two phones.
+
+If your bank can't hold software-sent payments for approval, we'd pause the connection and go back to uploading a file until it can.
+
+These steps also help when the software is fine but [an AI agent is preparing the payments](/posts/2026-11-20-banks-ai-agent-liability-citi-pnc-citizens-wells-fargo-construction-trade-sub-office-manager-supplier-payments-bank-login).
+
+## What don't we know yet?
+
+Nearly all of this traces back to Caixin, which relied on unnamed industry sources, and we read it through other outlets' coverage. It didn't name the companies hit. Nobody has published which flaws were used, how much the AI tools actually did, or the total loss.
+
+A second approval has limits as well. It won't help if the approver clicks through without reading, or if both logins live on the same infected computer.
+
+## The takeaway
+
+Call your bank Monday and ask one question: "Can any payment leave our account without a second person approving it on your site?" If the answer is yes, get that changed before the next supplier run.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
