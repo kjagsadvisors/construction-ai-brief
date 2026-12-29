@@ -1,0 +1,83 @@
+---
+title: "Claude's desktop app had a hidden check that could inspect the PC it ran on. A GC should update every office computer and ask what was collected"
+date: "2026-12-29"
+excerpt: "Anthropic turned off an undisclosed device check in Claude Desktop after researchers found it. A GC with Claude on office PCs should update to a version without it, look for traces, and ask Anthropic in writing whether its account was in the test."
+pillar: "trend"
+audience: "gc_ops"
+sources:
+  - "https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html"
+  - "https://github.com/LiteLoaderCC/claude-risk-control-report"
+  - "https://github.com/LayoutXML/Umber-Finch-check"
+  - "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/"
+  - "https://superpowerdaily.com/posts/anthropic-disables-hidden-claude-desktop-device-checks-after-researchers-findings"
+  - "https://www.unite.ai/liteloadercc-verifies-umber-finch-removal-from-claude-desktop/"
+  - "https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/"
+  - "https://support.claude.com/en/articles/12622667-enterprise-configuration"
+  - "https://www.anthropic.com/legal/privacy"
+faqs:
+  - q: "Which versions of Claude Desktop had the hidden device check?"
+    a: "A developer who reviewed the app's code says the module shipped between December 15 and 28, 2026, in builds of the 19.28495, 19.39161, 19.56994 and 20.3155 series. It was removed in 19.39161.8 and 20.3155.2. Having an affected version doesn't mean the check ran."
+  - q: "Did Claude Desktop read chats or record what people typed?"
+    a: "Anthropic's Addy Osmani said the test didn't read chats. Researchers found it could count keyboard and mouse events over five seconds, but they found no evidence that it recorded actual keystrokes."
+  - q: "How can a company tell if the Claude device check ran on its computers?"
+    a: "A free script on GitHub looks for records the check left on a computer. It can't prove the check didn't run, can't show what was sent, and hasn't been tested on Windows. Anthropic is the only one who can say whether an account was in the test."
+  - q: "Should a contractor uninstall Claude Desktop?"
+    a: "Not necessarily. The current version no longer contains the module, according to researchers who examined it. A contractor with strict owner or federal data rules can keep the desktop app off those computers until Anthropic answers its questions."
+---
+
+If your office uses the Claude desktop app, update it on every computer today. Anthropic has switched off and removed a hidden check, called Umber Finch, that could collect details about the PC it ran on. It hasn't said how many accounts were tested or what happened to the data, so a GC with owner confidentiality terms should also ask in writing whether its account was included.
+
+## What did the hidden check collect?
+
+Researchers found it in an encrypted file inside the app. In their offline test on Windows, it ran [153 system checks and produced a report with 136 fields](https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html).
+
+That shows what the code could do, not what your computers sent. In the one live exchange the researchers captured, Anthropic's server [asked for 26 items](https://github.com/LiteLoaderCC/claude-risk-control-report).
+
+| What it could look at | What nobody has shown |
+|---|---|
+| Usernames, admin names and folder paths | That it read drawings, bids or other project files |
+| Antivirus, disk encryption and Secure Boot status | That it recorded what anyone typed |
+| Network ports and local addresses | How Anthropic stored or used the results |
+| A count of key presses and mouse activity over five seconds | How many real computers sent a report |
+
+Folder paths deserve a look. If your folders are named after owners or unannounced projects, a path can reveal a job without anyone opening a file. We haven't seen evidence that this happened.
+
+## What has Anthropic said?
+
+Addy Osmani, who works on Claude Code at Anthropic, called it "[a test on some Claude Desktop accounts](https://superpowerdaily.com/posts/anthropic-disables-hidden-claude-desktop-device-checks-after-researchers-findings)" meant to catch account farms and people reselling access. "It didn't read your chats and we've turned off the test," he wrote. He also said he [wasn't involved and pushed to shut it down](https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/).
+
+The problem for customers is that the test wasn't disclosed. Anthropic's [privacy policy](https://www.anthropic.com/legal/privacy) mentions device identifiers, but it [says nothing about antivirus checks or counting key presses](https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/).
+
+## What should a GC's office do this week?
+
+1. **List every computer with the app.** Include estimating PCs, trailer laptops and personal machines used for work.
+2. **Check the version.** The module was removed in [19.39161.8 and 20.3155.2](https://github.com/LayoutXML/Umber-Finch-check). Version 20.3155.1, released December 24, still had it.
+3. **Find out who controls updates.** Admins can [turn off automatic updates](https://support.claude.com/en/articles/12622667-enterprise-configuration) for Claude Desktop. If your IT provider did that, your PCs may still be on an older version.
+4. **Look for traces, if IT is comfortable doing it.** The same developer who listed the versions published a script that searches for records the check left behind. It hasn't been tested on Windows, and finding nothing doesn't prove nothing ran. Have IT read the code before running it.
+5. **Write to Anthropic.** Ask whether your organization was in the test, which fields were received, how long they're kept, and whether anything replaced the check.
+
+## Do you need to tell the owner?
+
+We wouldn't send a notice based on the news reports alone. Start with the contract. Some owners restrict what software can run on machines holding their documents, or want to hear about unapproved data collection. Have your attorney or compliance lead read those sections for your most sensitive jobs against the table above.
+
+For those jobs, you can also keep the desktop app off the computers involved until you have an answer. Using Claude in a browser is one alternative, since a web page can't inspect a PC the way an installed program can. Anything you upload still goes to Anthropic, so the owner's rules on AI use still apply.
+
+## Is this only a Claude problem?
+
+This module was, but the question applies to any installed program, including takeoff, scheduling and meeting apps. Add three questions to your software approval form:
+
+- What does the app collect about the computer, apart from what we type or upload?
+- Can you turn on new collection remotely, and will you tell us first?
+- Can our admin turn it off?
+
+We raised a similar point about [approving AI agent skills before anyone installs them](/posts/2026-12-23-jfrog-fake-ai-agent-skills-skills-sh-windows-infostealer-10000-listings-construction-gc-ops-approve-skills-before-office-installs). This time the code came from the vendor itself, so approving a trusted name once isn't enough.
+
+## What don't we know yet?
+
+The technical findings come mostly from outside developers who took the app apart. They [couldn't see Anthropic's servers](https://www.unite.ai/liteloadercc-verifies-umber-finch-removal-from-claude-desktop/), and they don't know whether another check has replaced this one. The coverage we read also doesn't say whether company plans were treated differently from personal ones.
+
+## The takeaway
+
+Ask your IT provider for one list by the end of the week: each computer with Claude Desktop, its version number, and whether it holds restricted owner documents. Update the old ones first, then send Anthropic the questions in step 5 and save the reply with your software approvals.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
