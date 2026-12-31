@@ -1,0 +1,83 @@
+---
+title: "A ceramics maker cut kiln-load planning from three hours to 10 minutes. A sub with a prefab shop could try the same approach on truck loads, once its loading rules are on paper"
+date: "2026-12-31"
+excerpt: "NGK put its experienced workers' placement rules into software that drafts each kiln load. Most of the time saved came from ending back-and-forth between departments. Here's how a prefab shop could test the idea on delivery trucks."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.mynewsdesk.com/ngk/pressreleases/ngk-develops-ai-based-system-to-optimize-product-placement-in-firing-kilns-3491058"
+  - "https://roboticsandautomationnews.com/2026/12/29/ngk-says-ai-reduces-industrial-kiln-loading-planning-time-by-approximately-95-percent/109434/"
+  - "https://developers.google.com/optimization"
+  - "https://developers.google.com/optimization/pack"
+  - "https://developers.google.com/optimization/pack/bin_packing"
+faqs:
+  - q: "Can AI plan truck loads for a prefab shop?"
+    a: "Software can draft a load plan if you give it accurate sizes, weights and loading rules. Google's open source OR-Tools includes a truck-loading example, but that example only checks weight. Shape, stacking and unload order have to be added, and a person should still approve the load."
+  - q: "What did NGK's kiln-loading system do?"
+    a: "It drafts where ceramic parts should sit in a firing kiln, using rules taken from experienced workers. NGK says planning fell from about three hours to 10 minutes per load. The kiln's firing time didn't change."
+  - q: "What is mathematical optimization?"
+    a: "It's a method where you give software a goal, such as using the fewest trucks, and a set of rules it can't break, such as a weight limit. The software then searches for the best arrangement that follows the rules."
+  - q: "Does a prefab shop need a chatbot to plan loads?"
+    a: "No. NGK describes its system as mathematical optimization, which works from set rules and a goal. An AI chatbot may help write down the rules or draft the code, but the plan should be checked against the actual limits."
+---
+
+A sub that ships prefab from its own shop can have software draft truck loads, but someone has to write down the loading rules first. That's the useful part of a result from NGK, a Japanese ceramics maker that says it cut kiln-load planning from about three hours to 10 minutes.
+
+A kiln and a flatbed pose a similar problem. Odd-shaped pieces have to fit a fixed space, some can only go in certain spots, and often one experienced person knows how to do it.
+
+## What did NGK change?
+
+NGK [announced the system on December 24](https://www.mynewsdesk.com/ngk/pressreleases/ngk-develops-ai-based-system-to-optimize-product-placement-in-firing-kilns-3491058). It has been running since October at a site that makes insulator-related products.
+
+Before, the planning department picked the parts for a firing and sent the list to the plant. Experienced workers there drew up the layout. If the parts didn't work together, the list went back for changes.
+
+Now the software holds those workers' rules, such as grouping parts of the same size or shape and putting parts with special fixtures in the right area. Planners see a proposed layout while they're still choosing parts.
+
+| Step | Before | After |
+|---|---|---|
+| Drawing the layout | About 1 hour | 10 minutes |
+| Back-and-forth between departments | About 2 hours | No longer needed, NGK says |
+
+By our math, about 70% of the time saved came from ending the back-and-forth. The faster drawing was the smaller part.
+
+## What didn't NGK report?
+
+These are the company's own numbers. The savings cover planning and coordination, [not the firing itself](https://roboticsandautomationnews.com/2026/12/29/ngk-says-ai-reduces-industrial-kiln-loading-planning-time-by-approximately-95-percent/109434/). The announcement doesn't give a system cost, a scrap rate or a count of layouts that people had to fix.
+
+NGK calls it an AI-based system. The method is mathematical optimization: you set a goal and the rules that can't be broken, and the software looks for the best fit. It isn't a chatbot.
+
+## Where would this fit in a prefab shop?
+
+Truck loading is a good first test. Picture a mechanical sub sending duct, pipe spools and racks to a job. The project manager releases a list, the shop foreman says it won't fit or will come off in the wrong order, and the list goes back.
+
+Other shop jobs have the same shape:
+
+- Grouping parts for a paint or curing batch
+- Choosing which spools share a welding station that day
+- Deciding which racks go on which delivery when hoist time is short
+
+If your loads are mostly the same every week, skip this. A standard load sheet will do.
+
+## Can a sub build this without buying a big system?
+
+Possibly a small version. Google's OR-Tools is an [open source optimization package](https://developers.google.com/optimization), and its guide uses [loading delivery trucks](https://developers.google.com/optimization/pack) as an example. Someone comfortable with Python could start there, perhaps with an AI coding tool's help.
+
+The limit matters, though. The [basic example](https://developers.google.com/optimization/pack/bin_packing) checks only weight. It knows nothing about a 20-foot duct section, a rack that can't be stacked or a valve assembly that has to come off first. You'd have to add each of those rules, and your piece list needs correct dimensions and weights.
+
+Software also shouldn't have the last word on axle weights, tie-downs or rigging. The people responsible for those still check every load.
+
+## How should you test it?
+
+1. **Write the rules.** Sit with whoever loads trucks now and ask what can't be stacked, what ships upright and what comes off first. Ask why the last three loads got redone.
+2. **Time the current process.** Track drawing time and back-and-forth separately for 10 loads. If there's little back-and-forth, expect a smaller gain than NGK's.
+3. **Rerun old loads.** Give the software the piece lists from those 10 loads and have the foreman mark every plan that wouldn't work.
+4. **Turn each miss into a rule.** If the foreman is still rejecting plans after a few rounds, stop.
+5. **Show the plan early.** Let the project manager see the draft load before releasing the list. That's the change that saved NGK the most time.
+
+If you're being pitched a finished product, ask the vendor to do step 3 with your loads. Our piece on [testing one machine on an overnight shift](/posts/2026-11-24-procter-gamble-unattended-factory-shifts-15-sites-construction-trade-sub-prefab-shop-overnight-one-machine-test) takes a similar start-small approach.
+
+## The takeaway
+
+Have your best loader spend an hour next week listing the rules they use. You'll need that list for any software, and it's worth having on the day they're out.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
