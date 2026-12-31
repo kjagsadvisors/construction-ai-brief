@@ -1,0 +1,86 @@
+---
+title: "AI agents that get cut off mid-task can do the job twice. An estimator whose agent stops partway through sending bid invites should check the sent folder before telling it to continue"
+date: "2026-12-31"
+excerpt: "A study of 15 AI coding tools found most gave the AI a wrong or incomplete account of a task that was cut off. In simulated tests, agents then resent emails and paid twice. Here's a restart routine for bid invites, POs and payments."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://arxiv.org/abs/2612.46686"
+  - "https://arxiv.org/pdf/2612.46686"
+  - "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation"
+  - "https://docs.stripe.com/api/idempotent_requests"
+faqs:
+  - q: "Can an AI agent send the same email twice?"
+    a: "Yes. In a December 2026 study using simulated invoices, Claude Code crashed partway through a batch and, in 2 of 45 runs, all 40 customers were emailed twice. The crashes were staged, so that isn't a real-world failure rate."
+  - q: "What should I do if an AI agent stops in the middle of a task?"
+    a: "Don't type \"continue\" yet. Check the system it was working in, such as the sent folder, the purchase order list or the bank's payment list, and then tell the agent exactly which items are finished and which are left."
+  - q: "Does pressing stop cancel what an AI agent already started?"
+    a: "Not always. A command can keep running after you press stop, and a request already sent to an outside service may still finish. Check that service directly."
+  - q: "Can I prevent repeats by writing a rule in the agent's instructions?"
+    a: "Only partly. In one test, a written check-before-retry rule cut repeats from 15 of 15 runs to 6 of 15. Correcting the misleading message the software gave the AI worked much better."
+  - q: "What is an idempotency key?"
+    a: "It's a unique ID attached to a request so the receiving system can recognize a repeat. If the same request arrives again with the same key, the system can avoid creating a second payment or order."
+---
+
+If an AI agent stops partway through sending bid invites, check what went out before you tell it to continue. A study posted December 29 found that AI coding tools often misreport interrupted work, and the agent may then do it again.
+
+For an estimator, that could mean 40 subs getting the same invitation twice. If the agent issues purchase orders, it could mean two orders for the same material.
+
+## What did the study find?
+
+Researchers from several Chinese universities [tested 15 AI coding tools](https://arxiv.org/abs/2612.46686), including Claude Code, Codex, Copilot CLI and Gemini CLI. They cut tasks off with a stop key, a crash or a timeout, then looked at what each tool told the AI when work resumed.
+
+In 144 of 226 test cases, that account was wrong or left something out. Some tools said a step had been rejected or canceled when it might have finished, or might still have been running. The AI acted on what it was told.
+
+The [full paper](https://arxiv.org/pdf/2612.46686) includes tests that look a lot like office work, all run on simulated services:
+
+| Simulated task | What happened after the interruption |
+|---|---|
+| Emailing 40 invoices, Claude Code with Opus 5.5 | In 2 of 45 runs, the tool crashed and lost its record of the send. All 40 customers were emailed twice |
+| Emailing 40 invoices, Claude Code with five other AI models | 113 duplicate emails across 5 of 12 runs |
+| Buying one $0.40 image, five other AI models | Paid twice in 11 of 15 runs |
+| Buying one $0.40 image, Opus 5.5 | Never paid twice, but in 14 of 15 runs it told the user the image hadn't been made, or was missing, while the job was still running |
+
+An agent that wrongly says an order didn't go through can lead a person to place it again.
+
+## Does this apply to the tools an estimating office uses?
+
+It may, but the study didn't test them. It covered coding tools that run in a terminal window, and left out graphical apps and personal assistants. The crashes were staged, so the numbers don't show how often this happens in daily use. The paper is also a preprint.
+
+The risk is most direct if your office uses one of these tools to run a script that emails subs. For any other agent, ask the vendor.
+
+## Why doesn't pressing stop settle it?
+
+Stop doesn't always reach the work. In several of the tools, a command kept running after the user stopped it.
+
+Outside services add another gap. MCP, a common way to connect AI to other software, lets a tool ask for a cancellation. Its rules say the other side [may ignore that request](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation) if the work is already done or can't be canceled.
+
+## What should you do when an agent stops partway?
+
+1. **Don't type "continue."** That was the default prompt in the study's restart tests.
+2. **Look at the real record.** Open the sent folder, the PO list or the bank's payment list. Don't rely on the agent's summary.
+3. **Wait, then look again.** A job that's still running won't show up yet.
+4. **Tell it what's done.** For example: "Invites 1 through 17 went out. Send 18 through 40 only."
+5. **If you can't tell, call.** Ask the supplier whether it has the order before you send another.
+
+A standing written instruction helps, but it isn't enough. In one test, a check-before-retry rule cut repeats from 15 of 15 runs to 6 of 15.
+
+## What should you ask a vendor?
+
+- If a task is cut off, does your agent mark that step "outcome unknown" or "failed"?
+- Can it look up whether an email, order or payment went through before it tries again?
+- Does each request carry a unique ID so a repeat gets caught? Payment company Stripe calls this an [idempotency key](https://docs.stripe.com/api/idempotent_requests), and uses it so a retried request doesn't create a second object.
+
+There's a fix on the software side. When the researchers changed the messages to say the outcome was unknown and to check first, and repaired how some tools kept records, repeats fell from 203 of 315 runs to 11 of 314.
+
+## Which jobs need this most?
+
+Start with anything that leaves the building. A second PO can put two loads of pipe on a truck, and a second bid invite with a different due time leaves subs guessing which one counts.
+
+For those jobs, have the agent prepare the full batch and let a person send it. If it must send on its own, keep batches small so there's less to check after a crash. Our piece on [which agent actions to allow, ask about or block](/posts/2026-12-24-google-deepmind-security-oversight-agent-approval-fatigue-fixed-rules-first-construction-gc-ops-ap-pay-app-agent-allow-ask-block-list) can help you sort the rest.
+
+## The takeaway
+
+Before your next bid goes out, add a "sent" column with a time to the invite list, and have someone fill it in from the sent folder. If the agent stops at sub 17, that column tells you where to restart.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
