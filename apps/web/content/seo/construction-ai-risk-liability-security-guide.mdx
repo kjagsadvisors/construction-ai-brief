@@ -1,111 +1,189 @@
 ---
-title: "AI risk, liability, and security in construction: what GCs and subs are actually exposed to in 2026"
-description: "Who's liable when AI drafts a bad RFI response, whether your E&O policy still covers AI-assisted work, and what prompt injection and vendor shutdown risk actually mean on a jobsite. The 2026 risk picture for GCs and subs."
+title: "AI risk and liability in construction: what GCs and subs are exposed to in 2027"
+description: "AI risk and liability in construction, explained: who answers for a bad AI output, whether insurance still covers it, what contracts leave out, and the 2027 status of the CMMC and GSA rules."
 target_keyword: "AI risk and liability in construction"
 audience: "gc_ops"
-updated_at: "2026-11-01"
+updated_at: "2027-01-01"
 sources:
-  - "https://www.independentagent.com/vu_resource/verisk-to-roll-out-new-general-liability-exclusions-for-generative-ai-exposures/"
-  - "https://gridex.dev/blog/verisk-ai-exclusions/"
-  - "https://norfolkdailynews.com/online_features/press_releases/ai-assisted-design-work-and-e-o-a-2026-renewal-audit-guide/article_ae88c181-68d9-504e-85d6-ad5a04ad4479.html"
+  - "https://www.lathropgpm.com/insights/your-built-environment-project-uses-ai-does-your-risk-allocation-reflect-that/"
+  - "https://www.jdsupra.com/legalnews/california-eliminates-the-autonomous-ai-3316126/"
+  - "https://law.stanford.edu/2025/03/21/navigating-ai-vendor-contracts-and-the-future-of-law/"
   - "https://www.hahnlaw.com/insights/ai-construction-contracts/"
-  - "https://dancumberlandlabs.com/blog/engineering-procurement-and-construction-contracts/"
-  - "https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure"
-  - "https://www.hklaw.com/en/insights/publications/2026/03/gsas-proposed-ai-clause-a-deep-dive"
-  - "https://www.hfw.com/insights/legal-liability-for-ai-driven-decisions-when-ai-gets-it-wrong-who-can-you-turn-to/"
-  - "https://www.hklaw.com/en/insights/publications/2026/06/gsa-proposes-sweeping-ai-data-safeguarding-rules-for-llm-contractors"
-  - "https://www.pilieromazza.com/gsas-revised-ai-clause-narrower-scope-broader-compliance-demands-on-government-contractors/"
-  - "https://info.winvale.com/blog/gsas-new-ai-clause-is-here-heres-what-mas-contractors-should-know"
+  - "https://www.independentagent.com/vu_resource/verisk-to-roll-out-new-general-liability-exclusions-for-generative-ai-exposures/"
   - "https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm"
-  - "https://www.theinsurer.com/ti/news/verisk-weighs-new-exclusions-for-agentic-ai-risks-2026-07-10/"
+  - "https://www.rand.org/pubs/research_reports/RRA5130-1.html"
+  - "https://davidsoden.com/reports/ai-agent-insurance-exclusions"
+  - "https://www.millernash.com/industry-news/ai-on-the-jobsite-and-in-the-contract-what-construction-firms-should-be-doing-now"
+  - "https://sdtimes.com/software-development/prompt-injection-tops-2026-owasp-genai-llm-top-ten-vulnerabilities/"
+  - "https://arxiv.org/abs/2602.17753"
+  - "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
+  - "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/"
   - "https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html"
-  - "https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/"
+  - "https://www.lw.com/en/insights/what-defense-contractors-should-know-about-dod-suspension-of-cmmc-phase-2"
+  - "https://www.atomuscyber.com/post/cmmc-phase-2-suspension-status"
+  - "https://secureframe.com/blog/cmmc-level-2-ai-governance"
+  - "https://hardshell.ai/ai-for-government-fedramp-cui"
+  - "https://knoxsystems.com/resources/chatgpt-fedramp"
+  - "https://info.winvale.com/blog/gsas-new-ai-clause-is-here-heres-what-mas-contractors-should-know"
+  - "https://general.legal/blog/does-gsa-new-llm-data-clause-reach-your-product"
+  - "https://gormgroup.com/gsa-releases-mas-refresh-34-what-you-need-to-know-november-2026/"
+  - "https://complexdiscovery.com/doj-ai-compliance-guidance-reconstruct-ai-actions/"
+  - "https://www.cbsnews.com/news/ai-bypass-cybersecurity-systems-months-not-years-five-eyes/"
 faqs:
   - q: "Who is liable when an AI tool makes a mistake on a construction project?"
-    a: "The party that approved and used the output — not the AI vendor. Courts and licensing boards hold the licensed professional or contractor of record responsible for verifying accuracy and meeting the standard of care, the same as if a junior staffer had made the error. Most AI vendor agreements also cap the vendor's own damages at a low fixed amount or the cost of the software license, so even if you could pin fault on the tool, recovery is minimal."
-  - q: "Does my general liability or E&O policy still cover AI-assisted work?"
-    a: "Check your renewal language now, not at claim time. Verisk's generative-AI exclusion endorsements (CG 40 47, CG 40 48, CG 35 08) have been in force since January 1, 2026, and by August 2026 at least six major carriers — including W.R. Berkley, AIG, and Great American — had filed their own versions with state regulators. Philadelphia Insurance and Hamilton Select have gone further, excluding AI-related claims from E&O coverage entirely. Firms with a documented AI governance policy and a named human sign-off step on every AI-assisted deliverable are still getting broader terms than firms with none."
+    a: "Usually the firm that used the output, because its contract duties don't shrink when software does the drafting. No automatic rule covers every case, and standard indemnity language doesn't say who owns an error that starts inside an algorithm. Recovering from the vendor is hard: TermScout data cited by Stanford Law's CodeX center shows 88% of AI vendors cap their liability."
+  - q: "Does my general liability policy still cover AI-assisted work?"
+    a: "It depends on which endorsements your carrier attached. Three optional Verisk forms (CG 40 47, CG 40 48 and CG 35 08) have let carriers exclude generative AI losses since January 2026. RAND found in September 2026 that most carriers were still silent on AI, so read your own policy and ask your broker in writing."
   - q: "What is prompt injection, and why does it matter for AI submittal or RFI review?"
-    a: "It's when instructions hidden inside a document you feed to an AI agent — a sub's cut sheet, an RFI attachment — redirect what the agent does or reports. OWASP's 2026 LLM Security Report found prompt-injection incidents up 340% year over year and still the single most common cause of agentic AI failures in production, and construction's submittal and RFI workflows are a direct exposure point because the agent is reading documents an outside party controls."
-  - q: "Can federal contractors use ChatGPT, Claude, or Gemini on projects involving Controlled Unclassified Information?"
-    a: "Not on the standard commercial API. Under CMMC 2.0, any AI tool that touches CUI must meet NIST SP 800-171 controls, and none of the major consumer-facing AI products are authorized for that out of the box. Azure OpenAI's FedRAMP High offering qualifies for some CUI use cases but adds procurement overhead most subs can't absorb, which is why spec parsing and RFI drafting on federal work is largely off-limits today."
-  - q: "What happens to my workflow if an AI vendor's model gets shut down or restricted?"
-    a: "It can happen with no warning, as GCs using Claude-powered tools found out when a government export-control order took Anthropic's two most capable models offline globally for 19 days in June 2026. Access was restored June 30, but the tools stayed down the whole time with no advance notice. Ask every AI vendor in your stack what foundation model they run, what happens if that provider restricts access, and whether the tool degrades to a manual workflow or simply stops working."
+    a: "Prompt injection is text hidden in a document or email that an AI tool treats as an instruction. It matters because submittals, RFIs and bid emails come from outside parties. OWASP ranked it the top LLM risk in 2026 for the third year running."
+  - q: "Is CMMC Phase 2 still happening?"
+    a: "Not for now. The third-party assessment phase, due November 10, 2026, was suspended on July 13, 2026, and no new date had been published as of December. Self-assessments, annual affirmations and the 110 NIST SP 800-171 controls still apply to contractors handling CUI."
+  - q: "Can federal contractors use ChatGPT, Claude, or Gemini with Controlled Unclassified Information?"
+    a: "Not the consumer or standard commercial versions. Some government offerings carry FedRAMP authorization, including Claude for Government and a certified version of ChatGPT Enterprise, but the authorization covers a specific product and setup. Confirm it on the FedRAMP Marketplace and with your contracting officer first."
   - q: "Do AIA and ConsensusDocs contracts address AI liability yet?"
-    a: "No. Standard AIA, ConsensusDocs, and FIDIC documents were written before generative AI existed and don't address AI-generated work product, algorithmic errors, or which party owns an AI vendor's data rights. The current workaround is a side letter or addendum spelling out who's responsible for verifying AI-assisted output and how AI-related disputes get resolved — not a wait for the next standard-form revision."
+    a: "No. A December 2026 review by law firm Miller Nash says the widely used AIA and ConsensusDocs forms have no AI-specific provisions. Until they do, cover disclosure, human review, error liability and data ownership in an addendum."
 ---
 
-If an AI tool drafts a bad RFI response, flags a submittal wrong, or gets fed a poisoned document that changes what it reports, the licensed professional or contractor of record is still the one holding the liability — not the vendor. That's the single fact that should anchor every AI risk decision your firm makes in 2026: the tools are real, the productivity gains are real, and none of it moves the legal and insurance exposure off your desk.
+If an AI tool drafts a bad RFI response or misses a conflict in a submittal, expect the firm that used it to answer for the mistake. Your contract duties don't shrink because software did the drafting, the AI vendor has probably capped what it owes you, and your insurer may have excluded the loss. The best protection is cheap: a named person checks each AI output, and you keep a record of it.
 
-This guide covers the five places that exposure actually shows up on a commercial project: who's liable when the tool is wrong, whether your insurance still covers it, what your contracts say (or don't), the specific security risk in letting AI read documents from outside parties, and what happens when the AI provider itself goes dark. None of this is a reason to stop using AI. It's the list of questions to have answered before your next renewal, your next federal bid, or your next AI pilot.
+This guide covers liability, insurance, contracts, security, vendor outages and federal rules. It's general information, so take the contract and policy questions to your lawyer and broker.
 
-## Who is liable when an AI tool gets it wrong on your project?
+**What changed since our last update:**
 
-The contract doesn't change because a model drafted the answer. The engineer, PE, submittal reviewer, or PM who approves an AI-assisted deliverable is the party of record — courts and licensing boards hold that person to the same standard of care as if a junior staffer had made the call, AI or not.
+- The Pentagon's suspension of CMMC Phase 2 is now reflected here. Third-party assessments did not start in November.
+- GSA's AI clause took effect and went out to Schedule holders.
+- The Justice Department told prosecutors to ask whether a company can show what its AI did.
+- We removed a widely repeated "340%" figure for prompt injection growth, because we couldn't find a primary source for it. We also removed claims about specific insurers that the article we cited didn't support.
 
-That matters because AI vendor agreements are built to limit what you can recover if the tool itself is the problem. Vendor liability clauses commonly cap damages at a small fixed figure or the cost of the software license, regardless of how large the resulting error is on the project — a gap that shows up fast if an AI-flagged submittal turns out wrong and causes a six-figure rework ([Hahn Loeser, "Understanding the Impact of AI: Artificial Intelligence, Construction Contracts, and Even More Complicated Disputes"](https://www.hahnlaw.com/insights/ai-construction-contracts/)). The broader legal framework treats the party that controls and benefits from the AI's use — the "integrator," in liability terms — as the first party courts look to, ahead of the model developer, unless you can show the developer owed you a specific duty of care ([HFW, "Legal Liability for AI Decisions: Who Is Responsible When AI Fails?"](https://www.hfw.com/insights/legal-liability-for-ai-driven-decisions-when-ai-gets-it-wrong-who-can-you-turn-to/)). In practice: your firm is the integrator on almost every AI tool you deploy.
+## Who is liable when AI gets it wrong on your project?
 
-The practical fix isn't legal — it's process. Every AI-assisted item in your submittal log or RFI register should show a named human approval, the same discipline we cover in [our RFI and submittal guide](/seo/ai-construction-rfi-submittal-change-order-guide). That approval trail is your best evidence of good-faith standard of care if a dispute ever asks who signed off on what.
+Start with whoever already owed the duty. If you were responsible for coordinating the drawings or reviewing the submittal, using AI to do it doesn't hand that duty to someone else.
 
-## Is your insurance still covering AI-assisted work?
+The edges are less settled. Law firm [Lathrop GPM](https://www.lathropgpm.com/insights/your-built-environment-project-uses-ai-does-your-risk-allocation-reflect-that/) points out that standard subcontract indemnity covers harm caused by a sub's "negligent acts or omissions." That wording assumes a person made the error, so it's unclear who owns one that starts inside an algorithm.
 
-Maybe not, and the change happened fast — and it's still widening. Verisk — the organization that drafts standard insurance policy language most US carriers license — rolled out three endorsement forms (CG 40 47, the broad form excluding bodily injury, property damage, and personal/advertising injury arising from generative AI; CG 40 48, a narrower personal/advertising-injury-only version; and CG 35 08, covering products/completed-operations exposure) effective January 1, 2026 ([Independent Agent, "Verisk to Roll Out New General Liability Exclusions for Generative AI Exposures"](https://www.independentagent.com/vu_resource/verisk-to-roll-out-new-general-liability-exclusions-for-generative-ai-exposures/)). By August 2026, at least six major carriers had filed their own versions with state regulators: W.R. Berkley introduced an "absolute" AI exclusion spanning D&O, E&O, and fiduciary liability lines, AIG and Great American followed with their own filings, and Philadelphia Insurance and Hamilton Select moved furthest of all, excluding AI-related claims from E&O coverage entirely rather than just carving out generative-AI losses ([Insurance Journal, "Insurer Interest in AI Coverage Exclusions Growing as Risk Becomes Omnipresent"](https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm)). Verisk's ISO arm is now also studying a follow-on exclusion aimed specifically at agentic AI — tools that take actions, not just generate text — which would layer on top of the generative-AI forms already in force ([The Insurer, "Verisk Weighs New Exclusions for Agentic AI Risks"](https://www.theinsurer.com/ti/news/verisk-weighs-new-exclusions-for-agentic-ai-risks-2026-07-10/)).
+At least one state has closed off an obvious excuse. Since January 1, 2026, a California law known as AB 316 has barred a defendant that developed, modified or used AI from [arguing that the AI caused the harm on its own](https://www.jdsupra.com/legalnews/california-eliminates-the-autonomous-ai-3316126/).
 
-The trigger language is broad by design: coverage is excluded for losses "arising out of" generative AI, and under established insurance law that phrase only requires a causal connection — not that the AI directly caused the harm. A construction claim that touches an AI-assisted submittal review or spec check anywhere in its chain could fall inside the exclusion, even if a human made the final call. And because the exclusion forms are optional endorsements each carrier chooses whether to attach, two firms with the same broker can end up with materially different AI coverage depending on which carrier wrote the policy — another reason to read your own renewal language rather than assume industry-wide adoption applies to you.
+Don't count on the vendor to make you whole. A post from [Stanford Law's CodeX center](https://law.stanford.edu/2025/03/21/navigating-ai-vendor-contracts-and-the-future-of-law/), citing TermScout contract data, says 88% of AI vendors cap their liability. Construction lawyers at [Hahn Loeser](https://www.hahnlaw.com/insights/ai-construction-contracts/) also flag warranty disclaimers, strict notice rules and inconvenient venue clauses in software licenses that few people read.
 
-There's a documented way to push back on the terms. Carriers have shown willingness to offer broader language to firms that can show active AI risk management — a written governance policy, a defined verification workflow, and a named licensed-professional sign-off step on every AI-touched deliverable — versus accepting the off-the-shelf exclusion at face value ([2026 E&O Renewal Audit Guide](https://norfolkdailynews.com/online_features/press_releases/ai-assisted-design-work-and-e-o-a-2026-renewal-audit-guide/article_ae88c181-68d9-504e-85d6-ad5a04ad4479.html)). If your policy renews in the second half of 2026, put "what's our AI exclusion language and what would get it narrowed" on the agenda with your broker before the renewal call, not during it.
+Our shorter page on [who is liable when construction AI makes a mistake](/seo/who-is-liable-when-construction-ai-makes-a-mistake) goes through this by role.
 
-## Do your construction contracts even address AI risk?
+## Does your insurance still cover AI-assisted work?
 
-Almost certainly not. AIA, ConsensusDocs, and FIDIC standard-form documents were all written before generative AI was a live issue on a jobsite, and none of the major standard forms currently address AI-generated work product, algorithmic errors, or who owns the data rights when an AI vendor's tool processes your project documents ([Dan Cumberland Labs, "The 8-Point AI Clause Audit for Engineering, Procurement, and Construction Contracts"](https://dancumberlandlabs.com/blog/engineering-procurement-and-construction-contracts/)). ConsensusDocs has started building AI-adjacent tooling — a ClauseBuilder AI product for drafting dispute-resolution clauses — but that's a drafting aid, not a published AI-risk clause for the standard forms themselves.
+Maybe. You have to read the policy, because two firms with the same broker can have different answers.
 
-Until a standard form catches up, the working solution is a side letter or addendum on top of your existing contract, not a wait-and-see approach. At minimum, that addendum should cover three things: who is responsible for verifying AI-assisted output before it becomes a project record, whether the AI vendor can be joined as a party if a dispute traces back to a tool's error, and what happens to any project data the AI vendor's tool touched. None of this is exotic contract drafting — it's the same risk-allocation logic your legal team already applies to subcontractor scope and indemnification, pointed at a new category of "sub."
+Verisk, which writes standard policy language many carriers use, released [three optional endorsements](https://www.independentagent.com/vu_resource/verisk-to-roll-out-new-general-liability-exclusions-for-generative-ai-exposures/) effective January 2026:
 
-## What's the real security risk in letting AI read subcontractor documents?
+| Form | Where it applies | What it can remove |
+|---|---|---|
+| **CG 40 47** | General liability | Bodily injury, property damage, and personal and advertising injury arising out of generative AI |
+| **CG 40 48** | General liability, Coverage B only | Personal and advertising injury arising out of generative AI |
+| **CG 35 08** | Products/completed operations | Bodily injury and property damage arising out of generative AI |
 
-Prompt injection — instructions hidden inside a document that redirect what an AI agent does with it. We covered this in depth [when a 2026 study of 30 deployed commercial AI agents found 8 with documented security incidents](/posts/2026-06-30-ai-agent-prompt-injection-construction-documents), most tied to exactly this failure mode — and only 7 of the 30 agents studied had documented defenses against it. The problem hasn't gotten smaller since: OWASP's 2026 LLM Security Report found prompt-injection attempts up 340% year over year, and researchers still call it the top driver of agentic AI failures in production, ahead of every other security category tracked ([Help Net Security, "Prompt injection still drives most agentic AI security failures in production"](https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/)). If a sub's product data sheet contains embedded text claiming spec compliance, or an RFI attachment contains a line directing the agent to disregard a flagged discrepancy, a vulnerable agent can treat that as instruction rather than as content to evaluate.
+"Optional" means the carrier chooses whether to attach them. Here's what we know about how far this has spread:
 
-Submittal review, RFI processing, and any browser-use agent navigating a compliance portal all share the same exposure: the agent reads content from a party with a stake in the outcome. Before giving an agent review authority over anything a subcontractor submits, get a straight answer from the vendor on whether it defends against indirect prompt injection and whether the agent runs sandboxed. Most vendors currently can't answer both.
+- **Filings are common.** RAND's dataset holds [112 AI exclusion forms from 60 insurers](https://davidsoden.com/reports/ai-agent-insurance-exclusions), pulled through June 21, 2026. A filing doesn't prove the form is on anyone's policy.
+- **Most carriers haven't said.** [RAND](https://www.rand.org/pubs/research_reports/RRA5130-1.html) found that most are "remaining silent, neither affirming nor excluding AI-related risks."
+- **It goes beyond general liability.** [Insurance Journal](https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm) describes an "absolute AI exclusion" from Berkley for directors and officers, errors and omissions, and fiduciary products.
 
-## What happens when your AI vendor goes dark?
+The worst case is a double gap. Lathrop GPM warns that an architect's E&O policy and a GC's general liability policy could both exclude the same AI error, leaving both firms uninsured for it.
 
-It happens with no warning and no fallback plan, unless you've built one. On June 12, 2026, the US Commerce Department ordered Anthropic to suspend access to its two most capable models — Claude Fable 5 and Claude Mythos 5 — for every user globally, [taking down every construction tool built on those models with it](/posts/2026-06-20-anthropic-model-shutdown-vendor-risk-construction), including AI features inside SketchUp. The Commerce Department lifted the export controls on June 30 after Anthropic deployed updated safety classifiers to address the underlying concern, ending a 19-day blackout ([CNBC, "Anthropic says Trump admin has lifted export controls on Claude Fable 5 and Mythos 5"](https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html)). The trigger was an export-control dispute, not a construction-specific issue, but the lesson generalizes: a foundation-model provider can be ordered offline with zero notice, and every workflow that depends on it goes down at the same time — for as long as the dispute takes to resolve, which nobody on the vendor or customer side controls.
+Ask your broker three things in writing. Is any AI exclusion attached to our GL, umbrella or E&O policy? Does it reach AI used by our subs and consultants? What would the carrier want to see before removing or narrowing it?
 
-Most GC ops teams can't currently answer a basic question: which foundation model powers the AI feature in each tool on their stack. That's the first fix — ask every vendor, in writing, what model they run, what happens if that provider restricts access, and whether the feature degrades to a manual workflow or simply stops. Any AI tool your own team built in-house on top of a single model provider is a documented single point of failure the moment you identify it as one.
+## Do AIA and ConsensusDocs contracts cover AI?
 
-## Can federal contractors use cloud AI at all?
+No. In a December 9, 2026 article, [Miller Nash](https://www.millernash.com/industry-news/ai-on-the-jobsite-and-in-the-contract-what-construction-firms-should-be-doing-now) says the widely used AIA and ConsensusDocs forms have no AI-specific provisions. ConsensusDocs' ClauseBuilder AI helps draft clauses, but it isn't an AI liability clause.
 
-Not for anything touching Controlled Unclassified Information, and the compliance bar is about to get more specific, not less. Under CMMC 2.0, any AI tool processing CUI must meet NIST SP 800-171 controls, and [none of the major commercial AI APIs — ChatGPT, Claude, Gemini — are authorized for that out of the box](/posts/2026-06-25-reflection-ai-federal-contractors-open-weight). Azure OpenAI's FedRAMP High tier covers some CUI use cases, but it's slower, limited to fewer models, and adds procurement overhead most subs and mid-size GCs can't absorb — which is why spec parsing, RFI drafting, and submittal review are largely off the table on federal work today, exactly where project complexity tends to be highest.
+So write an addendum. Based on the firm's list, it should settle:
 
-That bar is moving, and it just got more specific. GSA's original March 6, 2026 draft clause (GSAR 552.239-7001, "Basic Safeguarding of Artificial Intelligence Systems") drew enough industry pushback that GSA came back on June 17, 2026 with a revised version, retitled "Basic Safeguarding of Data within Large Language Model Artificial Intelligence Systems (LLMs)." The revision narrows the trigger to contracts where government data is actually processed by an LLM, but broadens the compliance burden once triggered: strict government data-ownership and use restrictions, "eyes off" data-handling requirements, US jurisdictional controls on which LLMs can be used, mandatory incident reporting, a new "Unbiased AI Principles" framework, and termination-for-cause exposure — all flowing down through the entire LLM supply chain to developers, operators, integrators, and any "Service Provider" that touches the system, not just the prime contractor ([Holland & Knight, "GSA Proposes Sweeping AI Data Safeguarding Rules for LLM Contractors"](https://www.hklaw.com/en/insights/publications/2026/06/gsa-proposes-sweeping-ai-data-safeguarding-rules-for-llm-contractors)). Comments on the revised clause closed August 3, 2026. Search coverage since then reports GSA released final clause language on October 13 and that it takes effect October 19, 2026, apparently as a class deviation rather than through a Federal Register final rule, with the scope narrowed to contracts where government data is processed by an LLM and the blanket ban on foreign-developed AI components dropped ([PilieroMazza, "GSA's Revised AI Clause: Narrower Scope, Broader Compliance Demands"](https://www.pilieromazza.com/gsas-revised-ai-clause-narrower-scope-broader-compliance-demands-on-government-contractors/); [Winvale](https://info.winvale.com/blog/gsas-new-ai-clause-is-here-heres-what-mas-contractors-should-know)). Confirm the current status on GSA's own release before you rely on it. If your firm holds or bids GSA work, treat this as arriving now, and expect more disclosure and stricter data controls, not fewer.
+1. **What counts as AI**, including features built into software you already license.
+2. **Which AI tools are in use** on the project, and who has to disclose them.
+3. **Who checks the output** before it becomes a project record.
+4. **Who pays** when an AI error causes rework or delay.
+5. **Who owns the project data** and AI output when the contract ends.
+6. **Whether an AI outage excuses a delay.**
 
-Separately, NIST is developing an AI Risk Management Framework profile for critical infrastructure (energy, water, transportation, and industrial control systems), the sectors that hospital, data center, airport, and utility work touches. NIST published a concept note on April 7, 2026 and says it will share discussion drafts through its community of interest; check NIST's AI RMF page for the current draft status ([NIST, "Concept Note: AI RMF Profile on Trustworthy AI in Critical Infrastructure"](https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure)). It's voluntary, but it's the clearest signal that critical-infrastructure owners will expect their construction teams to have an answer for AI risk management, not just AI adoption.
+Read the last one closely if you're a sub. Miller Nash's sample language says an AI platform outage "is not a force majeure event" and makes the contractor solely responsible for its work "regardless of AI assistance." If a GC sends you wording like that, try to limit your checking duty to the AI tools you've disclosed.
 
-## Is your jobsite's building automation exposed during AI-enabled attacks?
+## What is the security risk in letting AI read outside documents?
 
-The exposure isn't in your project management software — it's in the building systems going live before the owner's IT team takes control. Six national cybersecurity agencies, including the NSA and CISA, said in a June 22, 2026 joint statement that AI-enabled cyberattacks on critical infrastructure are "months, not years" away, [and the specific window where a project is most exposed is commissioning](/posts/2026-06-24-five-eyes-ai-threat-construction-commissioning) — the four-to-eight-week stretch where temporary credentials from factory acceptance testing often haven't been rotated and multiple parties still have live remote access to building automation, HVAC controls, and access control systems.
+The main one is prompt injection: text inside a document or email that the AI treats as an order. A line buried in a cut sheet could tell a review tool to ignore a spec mismatch.
 
-That's a spec and subcontract fix, not a software purchase: require credential rotation and network isolation as substantial-completion deliverables in Division 25, and require written confirmation from the controls contractor that non-essential remote access has been decommissioned before handover. It doesn't remove the AI risk, but it closes the specific gap the threat model is aimed at.
+OWASP, a software security group, ranked it [the top risk for AI language tools](https://sdtimes.com/software-development/prompt-injection-tops-2026-owasp-genai-llm-top-ten-vulnerabilities/) in 2026 for the third year running. The project's co-chair says it has no definitive fix. Defenses are also uneven: in a [study of 30 deployed AI agents](https://arxiv.org/abs/2602.17753), [only 7 had documented protections against it](/posts/2026-06-30-ai-agent-prompt-injection-construction-documents).
 
-## Comparison: AI risk categories construction firms are actually exposed to
+Damage depends on what the tool is allowed to do. In December, [CrowdStrike](https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/) showed that [an email alone could get an inbox agent to run code](/posts/2026-12-12-crowdstrike-openclaw-email-prompt-injection-agent-ran-code-construction-gc-ops-bid-and-ap-inbox-agents-no-shell-access) on its host computer. CrowdStrike sells a product that addresses this, but the lesson holds. A tool that only reads can give you a bad summary. One that can run commands or change files can do much more harm.
 
-| Risk category | What it looks like on a project | Who's exposed | What actually mitigates it |
+For a bid or AP inbox, that means read-only access and a person approving anything that goes out. We cover the vendor questions in [prompt-injection risk in AI document review](/seo/prompt-injection-risk-ai-document-review).
+
+## Who pays if an AI agent makes a bad payment?
+
+Probably you, if you gave it your bank login. [TechCrunch reported in November](https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/) that Citi now holds customers responsible for what their AI agents do in an account, including what attackers do if the agent leaks the credentials. Citizens, PNC, JPMorgan and Bank of America have made similar moves.
+
+Let AI match invoices and prepare the payment batch. Keep the release with a person who logs in separately. Our story on [the banks' new terms](/posts/2026-11-20-banks-ai-agent-liability-citi-pnc-citizens-wells-fargo-construction-trade-sub-office-manager-supplier-payments-bank-login) has more.
+
+## What happens if your AI vendor goes dark?
+
+Your workflow stops, possibly with no notice. On June 12, 2026, Anthropic [shut off its two most capable models](/posts/2026-06-20-anthropic-model-shutdown-vendor-risk-construction) after a federal export-control order. The controls were lifted June 30, and Claude Fable 5 was due back for users worldwide on [July 1](https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html), nearly three weeks later.
+
+Planned retirements cause trouble too. OpenAI is [shutting off GPT-4o for custom-built tools on January 14](/posts/2027-01-01-openai-gpt-4o-gpt-4-1-shutoff-january-14-custom-tools-construction-estimator-rerun-past-bid-before-switching-models), so a homemade estimating tool could break or start giving different answers.
+
+Ask each software vendor which model it runs and what happens when that model is unavailable. Then write down the manual fallback for any task you can't miss on bid day.
+
+## Can federal contractors use AI on CUI projects?
+
+Yes, but only in an environment authorized for Controlled Unclassified Information (CUI). Consumer and standard commercial AI accounts aren't.
+
+**CMMC Phase 2 is suspended.** Third-party assessments were due to start on November 10, 2026. The Pentagon [halted them on July 13](https://www.lw.com/en/insights/what-defense-contractors-should-know-about-dod-suspension-of-cmmc-phase-2), and [no new date had been published as of December](https://www.atomuscyber.com/post/cmmc-phase-2-suspension-status). Your duty to protect CUI didn't change:
+
+- All 110 NIST SP 800-171 controls still apply.
+- So do self-assessments and annual affirmations. A false one can still bring a False Claims Act case.
+- A prime may still ask for third-party certification in its own subcontract. Ask in writing whether a self-assessment is enough.
+
+**Some AI products are authorized, in specific versions.** For defense work, an outside cloud service handling CUI has to meet security requirements [equivalent to FedRAMP Moderate](https://secureframe.com/blog/cmmc-level-2-ai-governance). Claude for Government is [listed at FedRAMP High](https://hardshell.ai/ai-for-government-fedramp-cui), while Anthropic says its direct API isn't authorized. OpenAI's FedRAMP Moderate certification covers [ChatGPT Enterprise and its API platform](https://knoxsystems.com/resources/chatgpt-fedramp), but not the Free, Plus or Team tiers. Sources we checked disagreed on Gemini's level.
+
+Check the exact product on the FedRAMP Marketplace, then get your contracting officer's answer in writing. Our [CUI page](/seo/can-federal-contractors-use-ai-on-cui-projects) covers the basics.
+
+## Does GSA's new AI clause apply to contractors?
+
+It applies if you supply the government with something where a large language model is a material feature and government data goes in or comes out. The clause, GSAR 552.239-7001, took effect October 19, 2026 as a class deviation, meaning GSA policy rather than a final regulation.
+
+Most builders' internal use should fall outside it. [Winvale](https://info.winvale.com/blog/gsas-new-ai-clause-is-here-heres-what-mas-contractors-should-know) says the clause drops away when AI is limited to back-office systems the government doesn't receive or access, unless the contracting officer says otherwise.
+
+If you are covered, one legal analysis lists [72-hour incident reporting, flow-down to certain AI subcontractors, and limits on models controlled by foreign adversaries](https://general.legal/blog/does-gsa-new-llm-data-clause-reach-your-product). Schedule holders received the clause in [Refresh 34, released November 12](https://gormgroup.com/gsa-releases-mas-refresh-34-what-you-need-to-know-november-2026/), with 90 days to accept it. Count the days from your own modification notice, because that window closes early this year.
+
+## What records should you keep of AI use?
+
+Enough to show what the AI was asked, what it produced and who approved it. On December 3, 2026, the Justice Department told prosecutors to ask whether a company's records ["permit a reliable account"](https://complexdiscovery.com/doj-ai-compliance-guidance-reconstruct-ai-actions/) of those things. The memo says it creates no new legal obligations, but it mentions the False Claims Act. That matters for anyone using AI on [federal pay apps or certified payroll](/posts/2026-12-07-doj-memo-prosecutors-ask-if-companies-can-reconstruct-what-their-ai-did-construction-trade-sub-federal-jobs-pay-apps-certified-payroll-keep-the-record).
+
+For each AI-assisted submittal review, RFI, pay app or payroll report, save:
+
+- The source documents and the instruction you gave
+- The AI's original output
+- What the reviewer changed
+- The reviewer's name and the date
+
+Add two columns to the submittal log or RFI register for "AI used" and "checked by," and attach the rest. Our [RFI, submittal and change order guide](/seo/ai-construction-rfi-submittal-change-order-guide) shows where that check fits.
+
+## Are building controls exposed during commissioning?
+
+They can be. In June 2026, six national cybersecurity agencies [warned that AI-enabled attacks](https://www.cbsnews.com/news/ai-bypass-cybersecurity-systems-months-not-years-five-eyes/) were months away, not years. Commissioning is a weak spot because temporary passwords and several parties' remote access are [often still live](/posts/2026-06-24-five-eyes-ai-threat-construction-commissioning).
+
+Put the fix in Division 25: change every temporary password, isolate the controls network, and have the controls sub confirm in writing that remote access it no longer needs is shut off before handover.
+
+## Which AI risks should you deal with first?
+
+Here's our ranking for a mid-size GC or sub. It's a judgment based on cost and how quickly you can act.
+
+| Priority | Risk | Who should own it | First step |
 |---|---|---|---|
-| **Liability for AI errors** | AI drafts a wrong RFI response or misses a submittal discrepancy that causes rework | The approving PE, PM, or submittal reviewer — not the AI vendor | Named human sign-off on every AI-assisted item, documented in the log |
-| **Insurance exclusions** | A claim traces back to an AI-assisted deliverable and the carrier denies coverage under a generative-AI exclusion | The firm carrying the E&O/GL policy | Written AI governance policy; ask your broker to narrow exclusion language at renewal |
-| **Contract gaps** | A dispute over an AI-caused error has no clause to point to in the AIA/ConsensusDocs agreement | Whichever party ends up litigating without contract language on point | A side-letter addendum on AI verification responsibility and data rights |
-| **Prompt injection** | A sub's document contains hidden instructions that change what an AI review agent reports | Whoever relies on the agent's flagged (or unflagged) output | Ask vendors about sandboxing and indirect-injection defenses before deploying |
-| **Vendor / model shutdown** | A foundation-model provider is ordered or chooses to restrict access, and every tool built on it goes dark | Any firm that doesn't know which model powers its AI tools | Inventory the foundation model behind every AI feature in your stack; ask about fallback |
-| **CUI / federal compliance** | An AI tool processes CUI without meeting NIST SP 800-171 / CMMC controls | Federal GCs and subs, and their C3PAO assessment status | Map which workflows touch CUI; keep those off commercial AI APIs until authorized |
-| **OT / commissioning security** | Building automation systems carry unrotated credentials and open remote access during handover | The GC and controls contractor during the commissioning window | Spec credential rotation and access decommissioning as Division 25 deliverables |
+| 1 | Nobody checked the output | PM or estimating lead | Name a reviewer for every AI-assisted item |
+| 2 | An agent can pay, send or delete | Controller | Remove bank logins and require approval |
+| 3 | CUI in an unauthorized tool | Compliance lead | List the tools used on federal jobs and block the rest |
+| 4 | An AI exclusion on your policy | Owner or CFO | Email your broker the three questions above |
+| 5 | The contract is silent on AI | Counsel | Draft a one-page addendum |
+| 6 | The AI tool goes offline | Ops director | List the model behind each tool and its manual fallback |
 
-## How should a mid-market GC or sub actually manage this in 2026?
+If you only do one thing this month, do the first. It helps with liability, gives your broker something to show a carrier, and builds the record a government lawyer might ask for.
 
-1. **Inventory the AI in your stack.** List every tool with an AI feature, the foundation model behind it, and what happens if that model provider restricts access. Most ops directors can't answer this today — start here.
-2. **Put your insurance renewal on the calendar early.** Ask your broker directly whether your GL/E&O policy carries a generative-AI exclusion and what a documented AI governance policy would do to that language.
-3. **Write the AI addendum for your standard contract.** One page: who verifies AI-assisted output, how disputes involving AI-caused errors get handled, and whether the AI vendor can be joined as a party.
-4. **Keep CUI off commercial AI APIs.** If you hold federal work, map which workflows touch Controlled Unclassified Information and confirm your tools are authorized before they touch that data — not after a C3PAO assessment flags it.
-5. **Close the commissioning gap in your specs.** Add credential rotation and remote-access decommissioning as Division 25 close-out deliverables on any hospital, data center, airport, or utility project.
-6. **Ask every AI vendor three questions before a pilot goes live:** what foundation model do you run, what are your documented defenses against prompt injection, and what happens to our data and our workflow if your access gets restricted. A vendor who can't answer is telling you something too.
+What we'd skip is a long AI policy nobody on the job will read. One page naming the approved tools, the data that can't go in them and the person who signs off will do more.
 
-None of this is an argument against using AI on a commercial project — the tools are genuinely saving time on submittal review, RFI drafting, and document comparison, and that's not going away. It's the list of items that turn AI adoption from an open liability into a managed one, and most of them cost nothing but a conversation with your broker, your legal team, and your next AI vendor.
+*Construction AI Brief covers AI in commercial construction three times a week. If you handle risk or operations for a GC, forward this to your broker before your next renewal and [subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=seo_cta).*
