@@ -1,0 +1,87 @@
+---
+title: "AI labs found weaknesses in encryption that secure building controls rely on, and NIST now rules it out after 2027. A controls sub bidding federal work should ask what replaces it before sending submittals"
+date: "2027-01-01"
+excerpt: "NIST moved up the cutoff for P-256, an encryption method every BACnet Secure Connect device has to support. Nothing in a building has been shown to be broken, but a federal job submitted this year could turn over after the date. Here's what to ask the manufacturer."
+pillar: "trend"
+audience: "trade_sub"
+sources:
+  - "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+  - "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+  - "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+  - "https://bacnet.org/wp-content/uploads/sites/4/2022/08/Add-135-2020cd.pdf"
+  - "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2025%2005%2011.pdf"
+  - "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+  - "https://thefactum.ai/articles/1cab2d9e-7130-4989-8e92-5e0e86efc0aa"
+  - "https://www.encryptionconsulting.com/march-15-2027-certificate-changes-find-fix-tls/"
+faqs:
+  - q: "Does BACnet Secure Connect use P-256 encryption?"
+    a: "Yes. ASHRAE's Addendum cd to Standard 135-2020 requires BACnet/SC devices to support P-256, also written secp256r1, for digital signatures and key exchange. Devices can support other methods too, and the manufacturer has to list them in the product's conformance statement."
+  - q: "When does NIST stop allowing P-256?"
+    a: "NIST lists P-256 as deprecated now and disallowed for new signatures and new key exchange after December 31, 2027. Checking signatures that already exist is still allowed after that as legacy use."
+  - q: "Do NIST's encryption dates apply to private construction projects?"
+    a: "Not directly. The dates bind federal systems, not private companies. A private owner can still write them into a spec, so check the controls and cybersecurity sections."
+  - q: "Is BACnet Secure Connect broken?"
+    a: "No break has been shown publicly. Federal agencies say the AI lab findings don't present an immediate and widespread threat, and the details haven't been published."
+---
+
+If you're bidding building controls on a federal job, ask the manufacturer now what its secure BACnet devices will use in place of an encryption method called P-256. NIST says P-256 can't be used on its own for new secure connections after December 31, 2027, and a job you submit on this year could turn over after that.
+
+Nothing in a building has been shown to be broken, so you don't need to pull any controllers.
+
+## What changed this week?
+
+On December 30, NSA, CISA, NIST and two other federal offices [told organizations to move off older encryption with more urgency](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography). The reason is math discovered by frontier AI labs. The agencies say it puts some widely used methods at risk, though [not as an immediate and widespread threat](https://thefactum.ai/articles/1cab2d9e-7130-4989-8e92-5e0e86efc0aa). Nobody has published the details.
+
+The same day, [NIST put out a faster schedule](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition):
+
+| Method | Status now | Cutoff for new use |
+|---|---|---|
+| P-256 and Ed25519 | Deprecated (allowed, with some risk) | After December 31, 2027 |
+| P-384 and RSA (2048-bit and up) | Acceptable through 2028, then deprecated | After December 31, 2032 |
+
+When we [covered the first warning in December](/posts/2026-12-04-nsa-big-tech-post-quantum-encryption-warning-anthropic-lattice-research-construction-gc-ops-vpn-jobsite-gear-vendor-questions), the job was listing old gear. Now there's a named method and a date.
+
+## Why does this matter for building controls?
+
+BACnet is the language many building controllers use to talk to each other. BACnet Secure Connect, or BACnet/SC, is the encrypted version, and its rules name P-256.
+
+[ASHRAE's addendum](https://bacnet.org/wp-content/uploads/sites/4/2022/08/Add-135-2020cd.pdf) says every BACnet/SC device has to support P-256 for both digital signatures and key exchange, the step where two devices set up a secure connection. Supporting anything stronger is optional. We didn't find an ASHRAE update that changes this.
+
+So a controller can meet the BACnet/SC requirement and still have nothing but P-256 to offer. On a job that has to follow NIST's schedule, those two requirements pull against each other.
+
+## Which jobs does it affect?
+
+**Federal work comes first.** NIST's dates are [mandatory for federal systems](https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/), not for private companies. The Defense Department's [guide spec for control system cybersecurity](https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2025%2005%2011.pdf) has optional language requiring BACnet devices to support Secure Connect. Check whether your project spec kept it.
+
+**Private work depends on the spec.** An owner can write NIST's dates into a contract. Read the controls and cybersecurity sections before you assume it didn't.
+
+There's an open question even on federal jobs. NIST [hasn't said what happens to already validated encryption modules](https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/) that use P-256. We also haven't seen guidance on building controls specifically. That's why you want the agency's answer in writing, not your own guess.
+
+## What should you ask the manufacturer?
+
+1. **What does this model support besides P-256?** Ask for the PICS, the conformance statement that comes with a BACnet product. The addendum requires extra methods to be listed there.
+2. **Can P-256 be turned off?** If so, ask whether the device still talks to the other brands on the job.
+3. **Will the fix be a firmware update or new hardware?** Get a date. If there isn't one, get that in writing too.
+4. **Who pays for the update, and who installs it?** Updating every controller in an occupied building takes labor somebody has to carry.
+
+Ask about the whole path, including the hub, the operator workstation and any gateway. Two devices need a method in common to connect, so one older controller can hold the rest back.
+
+## What should you send the GC?
+
+Send an RFI before the controls submittal if the job is federal and turnover could land in 2028 or close to it. You could write:
+
+> "The specified BACnet/SC devices are required by ASHRAE 135-2020 Addendum cd to support P-256. NIST disallows P-256 for new signatures and key establishment after December 31, 2027. Please confirm whether the system must operate without P-256 at turnover, and which methods are acceptable."
+
+If you're still bidding, list your assumption in the proposal. Say which methods your price covers and that later encryption changes are extra. Have your lawyer check the wording.
+
+Don't swap in plain, unencrypted BACnet to get around the question. P-256 is still allowed today, and dropping encryption would be a step backward.
+
+## Will browsers lock you out of the controls front end?
+
+Probably not because of this, if the site uses its own internal certificates. Chrome and Edge will stop trusting public certificate authorities that use P-256 on March 15, but [internal ones aren't covered by that rule](https://www.encryptionconsulting.com/march-15-2027-certificate-changes-find-fix-tls/). If your front end uses a public certificate, have IT check it before then.
+
+## The takeaway
+
+Pick the federal controls job with the latest turnover date. Pull the PICS for each BACnet/SC device on it and look for anything beyond P-256. If nothing is listed, send the manufacturer the four questions and the GC the RFI before the submittal goes out.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
