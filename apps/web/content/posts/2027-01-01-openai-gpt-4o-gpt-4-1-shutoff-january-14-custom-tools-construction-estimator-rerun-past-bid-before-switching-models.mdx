@@ -1,0 +1,87 @@
+---
+title: "OpenAI shuts off GPT-4o for custom-built tools on January 14. An estimator with a homemade takeoff or quote tool should find out which model it uses and test the replacement on a past bid"
+date: "2027-01-01"
+excerpt: "Four older OpenAI models stop answering outside software in two weeks, and a scan published this week found GPT-4o still named in 86 of 193 public AI projects. Here's how to check your own tools and test a new model before it touches a live bid."
+pillar: "trend"
+audience: "estimator"
+sources:
+  - "https://developers.openai.com/api/docs/deprecations"
+  - "https://liebreichsoftware.com/studien/openai-jan-2027-deprecation-census"
+  - "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
+  - "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements"
+  - "https://tray.ai/blog/ai-model-retirements-2027/"
+  - "https://github.com/masterytv/profound-archive/pull/144"
+  - "https://dev.to/mdfifty50boop/openai-is-retiring-gpt-4o-on-14-jan-2027-what-breaks-in-your-n8nmakezapier-automations-and-how-40fb"
+faqs:
+  - q: "When does OpenAI shut off GPT-4o for custom tools?"
+    a: "January 14, 2027. OpenAI's deprecations page lists GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini for shutdown in its API that day, and names gpt-6-luna as the replacement for all four."
+  - q: "Will my estimating spreadsheet stop working when GPT-4o is retired?"
+    a: "Only the AI steps are at risk, and only if they call one of the retired models through OpenAI's API. Those steps will fail after January 14, 2027 unless someone changes the model. Ordinary formulas aren't affected."
+  - q: "Does the January 14 GPT-4o shutdown apply to Microsoft Azure?"
+    a: "Only to one version. Microsoft lists GPT-4o version 2024-05-13 for retirement on January 14, 2027, and the two later GPT-4o versions, GPT-4o mini, GPT-4.1 and GPT-4.1 mini for April 14, 2027."
+  - q: "Can I just change the model name from GPT-4o to GPT-6 Luna?"
+    a: "Not safely without a test. One developer's published migration notes say gpt-6-luna rejected two settings their older code used. Newer models can also change the format and length of answers, so compare results on work you've already checked."
+---
+
+If someone built your company an AI tool that reads quotes, specs or takeoffs, find out this week whether it runs on GPT-4o or GPT-4.1. OpenAI stops serving those models to outside software on January 14, and any step that still depends on one will fail.
+
+Getting the tool running again may take only a small change. Making sure it still pulls the right numbers takes longer, so start before you have a bid due.
+
+## What is OpenAI shutting off?
+
+[OpenAI's schedule](https://developers.openai.com/api/docs/deprecations) lists four models for January 14: GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini. It names one replacement for all of them, gpt-6-luna. Custom versions trained on those models go away with them.
+
+This covers the API, the connection other software uses to reach OpenAI's models. It's separate from the ChatGPT app your staff might open in a browser.
+
+The notice went out October 14, so it isn't new. But plenty of code still names the old models. A [scan run on December 31](https://liebreichsoftware.com/studien/openai-jan-2027-deprecation-census) found GPT-4o in 86 of 193 public AI projects it checked. That doesn't prove those projects will break, since the name could sit in a test file or a help page. It also wasn't a random sample, and none of this measures contractors.
+
+## Which estimating tools could break?
+
+Look at anything that was built for you, not bought:
+
+- A spreadsheet with a script that reads vendor quotes
+- An automation in Zapier, Make or n8n that sorts bid invites
+- A small web app that pulls requirements out of spec sections
+- Anything a former employee, intern or consultant set up
+
+OpenAI says it emails affected customers. If the account belongs to a consultant or someone who left, that email may not have reached you.
+
+For software you pay for, the vendor should handle the switch. Ask them anyway, because the model reading your documents may be about to change.
+
+## What if it runs through Microsoft?
+
+The dates are different, and so is the risk. [Microsoft's schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) breaks it out by version:
+
+| Where the tool gets its model | Cutoff |
+|---|---|
+| OpenAI directly: all four models | January 14 |
+| Microsoft Azure: GPT-4o version 2024-05-13 | January 14 |
+| Microsoft Azure: later GPT-4o versions, GPT-4o mini, GPT-4.1, GPT-4.1 mini | April 14 |
+
+Some Azure setups [move to a newer model automatically](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements). That keeps the tool running, but it also means a different model could be reading your quotes without anyone in estimating knowing. Ask whoever manages the account whether automatic upgrades are on.
+
+## Can you just swap the model name?
+
+Don't count on it. [One developer's notes](https://github.com/masterytv/profound-archive/pull/144) say gpt-6-luna rejected two settings their older code used, including the one that controls how much answers vary.
+
+An error is at least easy to spot. Newer models can also [change the format, length and tone of an answer](https://tray.ai/blog/ai-model-retirements-2027/), which can trip up the next step. Picture a quote reader that used to return "excluded" for freight and now returns a sentence. If your spreadsheet is looking for that one word, freight could drop off the comparison.
+
+## How should an estimator test the replacement?
+
+Use a bid you've already finished and checked by hand.
+
+1. **Find the model name.** Have whoever maintains the tool check the code, the settings and every AI step. Automation exports [may not show a model left at its default](https://dev.to/mdfifty50boop/openai-is-retiring-gpt-4o-on-14-jan-2027-what-breaks-in-your-n8nmakezapier-automations-and-how-40fb), so open each step.
+2. **Pick five to 10 documents.** Include a bad scan, a quote with alternates and one with exclusions buried in the notes.
+3. **Run the old and new models on the same files.** You can only do this while the old one still answers. Save its results before January 14.
+4. **Compare against your checked numbers.** Look at quantities, units, totals, exclusions and addenda. The old model's answer isn't the standard, because it may have been wrong too.
+5. **Switch, then check by hand for the first few live bids.**
+
+That will catch obvious problems. It won't prove the tool is accurate, and someone still has to review scope before a number goes out.
+
+If nobody can make the change in time, turn the tool off and go back to the manual process. We covered [how to write that fallback](/posts/2026-09-30-sora-api-shutdown-claude-outage-construction-ai-vendor-dependency) when OpenAI shut down Sora.
+
+## The takeaway
+
+Send this to whoever built or maintains your tool: "Which AI model does this use, does it come from OpenAI or Microsoft, and what happens to it on January 14?" If the answer is one of the four, pull a finished bid and run the test next week.
+
+*Construction AI Brief covers what each week's AI news means for GCs, subs and estimators, three times a week. [Subscribe at constructionaibrief.com](https://constructionaibrief.com/?utm_source=cab&utm_medium=web&utm_campaign=trend_cta).*
